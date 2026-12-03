@@ -5734,3 +5734,5612 @@ These are the concepts you should be able to explain without looking at notes.
 | File descriptor    | Reference to an open resource          |
 | Monitor            | Higher-level synchronization construct |
 | ASLR               | Randomizes memory layout               |
+
+
+
+## **DBMS: Fundamentals and Database Architecture**
+
+Let's start from zero. First, understand why databases exist and what problem a DBMS solves.
+
+### **What is data?**
+
+Data means raw facts or information.
+
+For an employee management system, data might look like this:
+
+| Employee ID | Name  | Department  | Salary |
+| ----------- | ----- | ----------- | ------ |
+| 101         | Ravi  | Engineering | 60000  |
+| 102         | Priya | HR          | 45000  |
+| 103         | Arjun | Engineering | 55000  |
+
+Each value is data. Together, these records form useful information about employees.
+
+### **What is a database?**
+
+A database is an organized collection of data stored so that you can access, manage, update and retrieve it efficiently.
+
+For example, an employee database stores:
+
+- Employee details
+- Department information
+- Salary records
+- Attendance details
+- Project assignments
+
+Without a database, an application might store information in ordinary files such as text files or spreadsheets. As the application grows, managing those files becomes difficult.
+
+### **What is a DBMS?**
+
+DBMS stands for Database Management System.
+
+A DBMS is software that helps you create, store, retrieve, update and manage data in a database.
+
+Think of it this way:
+
+- Database = The organized collection of data.
+- DBMS = The software that manages that data.
+
+Examples:
+
+**MySQL**
+
+Relational database management system.
+
+**PostgreSQL**
+
+Relational database management system.
+
+**Oracle Database**
+
+Relational database management system.
+
+**MongoDB**
+
+Document-oriented database system.
+
+### **Why do we need a DBMS?**
+
+Suppose an employee management application has 10,000 employees.
+
+You need to:
+
+- Add a new employee.
+- Find an employee using their ID.
+- Update an employee's salary.
+- Delete an employee who left.
+- Prevent unauthorized users from accessing salary information.
+- Ensure two users updating the same record do not accidentally overwrite each other's changes.
+
+A DBMS provides features to handle these operations.
+
+Important responsibilities include:
+
+| Responsibility    | What it means                         |
+| ----------------- | ------------------------------------- |
+| Data storage      | Stores data in an organized way       |
+| Data retrieval    | Finds requested records               |
+| Data manipulation | Inserts, updates and deletes records  |
+| Security          | Controls access to data               |
+| Integrity         | Enforces rules to keep data valid     |
+| Concurrency       | Handles multiple users accessing data |
+| Recovery          | Helps restore data after failures     |
+| Transactions      | Groups operations into reliable units |
+
+### **What is an RDBMS?**
+
+RDBMS stands for Relational Database Management System.
+
+It is a type of DBMS that stores data in tables and establishes relationships between those tables.
+
+For example, instead of storing everything in one large table, we can create separate tables.
+
+**Employees table**
+
+| Employee ID | Name  | Department ID |
+| ----------- | ----- | ------------- |
+| 101         | Ravi  | 10            |
+| 102         | Priya | 20            |
+| 103         | Arjun | 10            |
+
+**Departments table**
+
+| Department ID | Department Name |
+| ------------- | --------------- |
+| 10            | Engineering     |
+| 20            | HR              |
+
+The Department ID connects the two tables.
+
+This relationship helps avoid repeating department names in every employee record.
+
+Examples of RDBMS:
+
+- MySQL
+- PostgreSQL
+- Oracle Database
+- Microsoft SQL Server
+
+### **DBMS vs RDBMS**
+
+| DBMS                                          | RDBMS                                      |
+| --------------------------------------------- | ------------------------------------------ |
+| General database management system            | Relational database management system      |
+| Can use different data models                 | Uses the relational model                  |
+| Relationships depend on the data model        | Relationships are represented through keys |
+| May or may not support relational constraints | Supports relational constraints            |
+
+Important: An RDBMS is a type of DBMS. The two terms are not competing categories.
+
+## **How does an application communicate with a database?**
+
+Consider your Vue employee management application.
+
+When you click "View Employees", the flow looks like this:
+
+**Vue frontend**
+
+User clicks View Employees
+
+**Backend server**
+
+Receives the API request
+
+**DBMS**
+
+Executes the SQL query
+
+**Database**
+
+Returns employee records
+
+For example, the backend sends this SQL query:
+
+```
+SELECT * FROM Employees;
+```
+
+The DBMS executes the query and returns the matching records.
+
+The backend then sends the results to your Vue frontend, usually as JSON.
+
+Remember: Vue does not normally connect directly to the database. A backend service handles database communication.
+
+## **Database architecture**
+
+Now let's understand how a DBMS organizes its internal structure.
+
+A traditional DBMS architecture has three levels.
+
+**External Level**
+
+What each user or application sees
+
+**Conceptual Level**
+
+The overall logical structure of the database
+
+**Internal Level**
+
+How data is physically stored
+
+### **External level**
+
+This is the user-facing view of the database.
+
+Different users see different portions of the same database.
+
+Example:
+
+- HR sees employee names, departments and salaries.
+- A team manager sees employee names and project assignments.
+- An employee sees their own profile.
+
+They do not need access to every piece of information.
+
+### **Conceptual level**
+
+This describes the complete logical structure of the database.
+
+It defines:
+
+- Tables
+- Columns
+- Relationships
+- Constraints
+- Data types
+
+For example:
+
+```
+Employees
+---------
+employee_id
+name
+salary
+department_id
+
+Departments
+-----------
+department_id
+department_name
+```
+
+It describes how the data is organized, not where the database stores the actual bytes.
+
+### **Internal level**
+
+This describes how the DBMS physically stores and accesses data.
+
+It involves:
+
+- Data files
+- Storage blocks
+- Index structures
+- Record organization
+- Access paths
+
+For example, the DBMS might use an index to locate an employee record without scanning every row.
+
+### **Data independence**
+
+This is an important interview concept.
+
+Data independence means changing one level of the database without requiring changes at the next higher level.
+
+There are two types.
+
+**Physical data independence**
+
+You change the physical storage without changing the logical database structure.
+
+Example:
+
+- You add an index to improve query performance.
+- You change how database files are organized.
+- Your application continues using the same tables and SQL queries.
+
+**Logical data independence**
+
+You change the logical database structure without requiring changes to user views or application programs.
+
+Example:
+
+- You add a new column to an employee table.
+- Existing application features continue working because their views and queries remain compatible.
+
+Logical data independence is generally harder to achieve than physical data independence.
+
+## **Interview questions with answers**
+
+**What is the difference between a database and a DBMS?**
+
+A database is an organized collection of data. A DBMS is the software used to manage that data.
+
+**Is every RDBMS a DBMS?**
+
+Yes. RDBMS is a specialized type of DBMS based on the relational model.
+
+**What is the main purpose of the three-schema architecture?**
+
+It separates user views, the logical database structure and physical storage. This separation supports data abstraction and data independence.
+
+**Which type of data independence allows you to add an index without changing application queries?**
+
+Physical data independence.
+
+**Which type is harder to achieve?**
+
+Logical data independence, because changes to the logical structure can affect user views and application programs.
+
+## **Check your understanding**
+
+Read each question and its answer.
+
+**What happens when you add an index to a database table?**
+
+Answer: The physical storage and access structures change. The logical table structure remains the same.
+
+**Can two users see different views of the same database?**
+
+Answer: Yes. The external level supports different views based on user roles and requirements.
+
+**Does the Vue frontend usually execute SQL queries directly against the database?**
+
+Answer: No. The backend usually communicates with the DBMS and sends the results to Vue.
+
+## **DBMS: The Relational Model**
+
+In the previous lesson, we learned that an RDBMS stores data in tables and connects those tables through relationships.
+
+Now let's understand how those tables work.
+
+### **What is the relational model?**
+
+The relational model is a way of organizing data into tables called relations.
+
+Each table contains:
+
+- Rows representing individual records.
+- Columns representing attributes of those records.
+- Relationships connecting records across tables.
+
+Consider an employee database.
+
+**Employees table**
+
+| employee_id | name  | age | department_id |
+| ----------- | ----- | --- | ------------- |
+| 101         | Ravi  | 25  | 10            |
+| 102         | Priya | 28  | 20            |
+| 103         | Arjun | 26  | 10            |
+| 104         | Sneha | 30  | 30            |
+
+**Departments table**
+
+| department_id | department_name |
+| ------------- | --------------- |
+| 10            | Engineering     |
+| 20            | HR              |
+| 30            | Finance         |
+
+### **Understand the terminology**
+
+| Term        | Meaning                         | Example                        |
+| ----------- | ------------------------------- | ------------------------------ |
+| Relation    | A table                         | Employees                      |
+| Tuple       | A row or record                 | Ravi's complete record         |
+| Attribute   | A column                        | employee_id                    |
+| Domain      | Allowed values for an attribute | Age must be a positive integer |
+| Degree      | Number of columns               | 4 in Employees                 |
+| Cardinality | Number of rows                  | 4 in Employees                 |
+
+Important distinction:
+
+- Degree = Number of columns.
+- Cardinality = Number of rows.
+
+If you add another employee, cardinality increases. If you add a new column such as email, degree increases.
+
+### **What are relationships?**
+
+Relationships connect data stored in different tables.
+
+For example, `department_id` connects Employees and Departments.
+
+**Employees**
+
+| employee_id | department_id |
+| ----------- | ------------- |
+| 101         | 10            |
+| 102         | 20            |
+| 103         | 10            |
+
+department_id
+
+**Departments**
+
+| department_id | department_name |
+| ------------- | --------------- |
+| 10            | Engineering     |
+| 20            | HR              |
+
+There are three common relationship types.
+
+### **One-to-one relationship (1:1)**
+
+One record in Table A connects to one record in Table B.
+
+Example:
+
+- One person has one passport.
+- One passport belongs to one person.
+
+### **One-to-many relationship (1:N)**
+
+One record in Table A connects to multiple records in Table B.
+
+Example:
+
+- One department has many employees.
+- Each employee belongs to one department.
+
+This is the relationship between our Employees and Departments tables.
+
+### **Many-to-many relationship (M:N)**
+
+Multiple records in Table A connect to multiple records in Table B.
+
+Example:
+
+- One employee works on multiple projects.
+- One project has multiple employees.
+
+We handle this using an intermediate table.
+
+**Employees**
+
+| employee_id | name  |
+| ----------- | ----- |
+| 101         | Ravi  |
+| 102         | Priya |
+
+**Projects**
+
+| project_id | project_name |
+| ---------- | ------------ |
+| 501        | Website      |
+| 502        | Mobile App   |
+
+**Employee_Projects**
+
+| employee_id | project_id |
+| ----------- | ---------- |
+| 101         | 501        |
+| 101         | 502        |
+| 102         | 501        |
+
+The intermediate table connects employees and projects.
+
+### **What are database constraints?**
+
+Constraints are rules that protect the accuracy and validity of data.
+
+Consider these important constraints:
+
+| Constraint  | Purpose                               |
+| ----------- | ------------------------------------- |
+| NOT NULL    | Prevents missing values               |
+| UNIQUE      | Prevents duplicate values             |
+| PRIMARY KEY | Uniquely identifies each row          |
+| FOREIGN KEY | Enforces relationships between tables |
+| CHECK       | Validates a condition                 |
+| DEFAULT     | Supplies a default value              |
+
+Example:
+
+```
+CREATE TABLE Employees (
+    employee_id INT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    age INT CHECK (age >= 18),
+    email VARCHAR(150) UNIQUE,
+    salary DECIMAL(10, 2) DEFAULT 30000,
+    department_id INT
+);
+```
+
+Explanation:
+
+- `employee_id` uniquely identifies each employee.
+- `name` must have a value.
+- `age` must be at least 18.
+- `email` must be unique.
+- `salary` defaults to 30000 if no value is supplied.
+
+We will study primary keys and foreign keys in more detail in the next lesson.
+
+### **What is NULL?**
+
+NULL represents a missing or unknown value.
+
+Suppose an employee has not provided an email address.
+
+| employee_id | name  | email             |
+| ----------- | ----- | ----------------- |
+| 101         | Ravi  | ravi\@example.com |
+| 102         | Priya | NULL              |
+
+NULL is different from:
+
+- `0`, which is a numeric value.
+- `''`, which is an empty string.
+- `'NULL'`, which is ordinary text.
+
+You cannot check NULL using ordinary equality.
+
+Incorrect:
+
+```
+SELECT * FROM Employees
+WHERE email = NULL;
+```
+
+Correct:
+
+```
+SELECT * FROM Employees
+WHERE email IS NULL;
+```
+
+To find employees whose email is available:
+
+```
+SELECT * FROM Employees
+WHERE email IS NOT NULL;
+```
+
+Remember this for interviews: NULL represents an unknown or missing value, so comparisons involving NULL generally produce UNKNOWN rather than TRUE or FALSE.
+
+## **Solved interview questions**
+
+**What is the difference between degree and cardinality?**
+
+Answer:
+
+- Degree is the number of columns.
+- Cardinality is the number of rows.
+
+A table with 5 columns and 100 rows has degree 5 and cardinality 100.
+
+**What is the difference between a tuple and an attribute?**
+
+Answer:
+
+- Tuple means a row.
+- Attribute means a column.
+
+**Why do we need an intermediate table for a many-to-many relationship?**
+
+Answer: Because one row in either table can be associated with multiple rows in the other. The intermediate table stores each association separately.
+
+**Can a table have multiple NULL values in a column?**
+
+Answer: Generally, yes, if the column allows NULL. However, behavior for UNIQUE constraints varies between database systems.
+
+**Can a foreign key contain NULL?**
+
+Answer: Yes, unless the column also has a NOT NULL constraint. NULL means the relationship is currently unspecified.
+
+**What happens if you insert an employee with a department ID that does not exist?**
+
+Answer: If a foreign key constraint enforces the relationship, the database rejects the insert.
+
+## **Quick revision**
+
+- Relation = Table.
+- Tuple = Row.
+- Attribute = Column.
+- Degree = Number of columns.
+- Cardinality = Number of rows.
+- Domain = Allowed values.
+- 1:1 = One-to-one.
+- 1:N = One-to-many.
+- M:N = Many-to-many.
+- Constraints = Rules that protect data integrity.
+- NULL = Missing or unknown value.
+
+## **DBMS: Database Keys**
+
+Database keys help identify records and establish relationships between tables.
+
+They are among the most important DBMS interview topics. They also form the foundation for SQL joins and database design.
+
+Let's use one employee table throughout this lesson.
+
+### **Sample Employees table**
+
+| employee_id | email            | phone      | name  | department_id |
+| ----------- | ---------------- | ---------- | ----- | ------------- |
+| 101         | ravi\@gmail.com  | 9876543210 | Ravi  | 10            |
+| 102         | priya\@gmail.com | 9876543211 | Priya | 20            |
+| 103         | arjun\@gmail.com | 9876543212 | Arjun | 10            |
+| 104         | sneha\@gmail.com | 9876543213 | Sneha | 30            |
+
+Assume:
+
+- Every employee has a unique employee ID.
+- Every employee has a unique email.
+- Every employee has a unique phone number.
+
+## **Super key**
+
+A super key is any column or combination of columns that uniquely identifies a row.
+
+In our table, these are super keys:
+
+- `employee_id`
+- `email`
+- `phone`
+- `employee_id + name`
+- `email + phone`
+- `employee_id + email + phone`
+
+Why is `employee_id + name` a super key?
+
+Because employee_id already identifies the employee uniquely. Adding name does not remove that uniqueness.
+
+A super key can contain unnecessary columns.
+
+## **Candidate key**
+
+A candidate key is a minimal super key.
+
+Minimal means you cannot remove any column from it without losing its uniqueness.
+
+In our example:
+
+- `employee_id`
+- `email`
+- `phone`
+
+These are candidate keys.
+
+But `employee_id + name` is not a candidate key because employee_id alone is enough.
+
+**Remember: Every candidate key is a super key, but every super key is not a candidate key.**
+
+## **Primary key**
+
+A primary key is the candidate key selected to identify each row in a table.
+
+Suppose we select `employee_id`.
+
+```
+CREATE TABLE Employees (
+    employee_id INT PRIMARY KEY,
+    email VARCHAR(100) UNIQUE,
+    name VARCHAR(100)
+);
+```
+
+Important properties:
+
+- Must be unique.
+- Cannot contain NULL.
+- A table has only one primary key constraint.
+- It can consist of multiple columns.
+
+Why choose employee_id instead of email?
+
+Employee IDs are often stable. Email addresses can change.
+
+## **Alternate key**
+
+An alternate key is a candidate key that was not selected as the primary key.
+
+In our example:
+
+- Primary key: `employee_id`
+- Alternate keys: `email`, `phone`
+
+Both could uniquely identify employees, but we selected employee_id.
+
+## **Foreign key**
+
+A foreign key is a column or combination of columns that references a candidate key, usually the primary key, in another table.
+
+Consider these tables.
+
+**Departments**
+
+| department_id | department_name |
+| ------------- | --------------- |
+| 10            | Engineering     |
+| 20            | HR              |
+| 30            | Finance         |
+
+**Employees**
+
+| employee_id | name  | department_id |
+| ----------- | ----- | ------------- |
+| 101         | Ravi  | 10            |
+| 102         | Priya | 20            |
+| 103         | Arjun | 10            |
+| 104         | Sneha | 30            |
+
+Here:
+
+- `Departments.department_id` is the primary key.
+- `Employees.department_id` is the foreign key.
+
+SQL implementation:
+
+```
+CREATE TABLE Departments (
+    department_id INT PRIMARY KEY,
+    department_name VARCHAR(100)
+);
+
+CREATE TABLE Employees (
+    employee_id INT PRIMARY KEY,
+    name VARCHAR(100),
+    department_id INT,
+    FOREIGN KEY (department_id)
+        REFERENCES Departments(department_id)
+);
+```
+
+What does this foreign key achieve?
+
+It prevents an employee from being assigned to a department that does not exist.
+
+For example:
+
+```
+INSERT INTO Employees
+VALUES (105, 'Kiran', 99);
+```
+
+This insert fails because department 99 does not exist.
+
+### **Can a foreign key contain duplicate values?**
+
+Yes.
+
+Look at the Employees table:
+
+| employee_id | name  | department_id |
+| ----------- | ----- | ------------- |
+| 101         | Ravi  | 10            |
+| 102         | Priya | 20            |
+| 103         | Arjun | 10            |
+
+Department ID 10 appears twice.
+
+This is valid because multiple employees can belong to the same department.
+
+A foreign key does not need to be unique.
+
+### **Can a foreign key contain NULL?**
+
+Yes, unless you define it as NOT NULL.
+
+For example, an employee might not yet have an assigned department.
+
+```
+department_id INT NULL
+```
+
+The foreign key constraint still applies to non-NULL values.
+
+## **Composite key**
+
+A composite key consists of two or more columns that together uniquely identify a row.
+
+Consider an Employee_Projects table.
+
+| employee_id | project_id | assigned_date |
+| ----------- | ---------- | ------------- |
+| 101         | 501        | 2026-01-10    |
+| 101         | 502        | 2026-01-15    |
+| 102         | 501        | 2026-01-12    |
+
+Neither column alone is unique.
+
+- employee_id 101 appears twice.
+- project_id 501 appears twice.
+
+But the combination is unique.
+
+```
+CREATE TABLE Employee_Projects (
+    employee_id INT,
+    project_id INT,
+    assigned_date DATE,
+    PRIMARY KEY (employee_id, project_id)
+);
+```
+
+Here, `(employee_id, project_id)` is the composite primary key.
+
+This also illustrates an important point: a composite key is not a separate alternative to a primary key. It describes a key made from multiple columns.
+
+## **Natural key vs surrogate key**
+
+These are also common interview terms.
+
+**Natural key**
+
+A key that has real-world meaning.
+
+Examples:
+
+- Email address
+- Passport number
+- Employee identification number issued by an organization
+
+**Surrogate key**
+
+An artificial identifier created specifically for database records.
+
+Example:
+
+```
+employee_id INT AUTO_INCREMENT PRIMARY KEY
+```
+
+The database generates the employee ID automatically.
+
+Comparison:
+
+| Natural key                | Surrogate key                    |
+| -------------------------- | -------------------------------- |
+| Has business meaning       | Has no inherent business meaning |
+| Comes from real-world data | Generated for database use       |
+| Might change               | Usually remains stable           |
+| Example: email             | Example: generated employee ID   |
+
+A surrogate key is often preferred when natural identifiers might change or are large and complicated.
+
+## **Complete key comparison**
+
+| Key           | Main purpose                      |
+| ------------- | --------------------------------- |
+| Super key     | Uniquely identifies a row         |
+| Candidate key | Minimal super key                 |
+| Primary key   | Selected candidate key            |
+| Alternate key | Candidate key not selected        |
+| Foreign key   | References a key in another table |
+| Composite key | Uses multiple columns             |
+| Natural key   | Uses meaningful real-world data   |
+| Surrogate key | Uses an artificial identifier     |
+
+## **Solved Google interview questions**
+
+**Can a table have multiple candidate keys?**
+
+Answer: Yes. A table can have multiple candidate keys, but only one primary key constraint.
+
+**Can a primary key contain NULL?**
+
+Answer: No. A primary key must uniquely identify every row and cannot contain NULL.
+
+**Can a foreign key contain duplicate values?**
+
+Answer: Yes. Multiple employees can reference the same department.
+
+**Can a foreign key reference a column other than the primary key?**
+
+Answer: Yes. It can reference another candidate key, typically one enforced by a UNIQUE constraint. Exact requirements depend on the DBMS.
+
+**What is the difference between a candidate key and a primary key?**
+
+Answer: A candidate key is any minimal unique identifier. A primary key is the candidate key selected as the main identifier.
+
+**Can a composite primary key contain three columns?**
+
+Answer: Yes. A primary key can consist of two or more columns.
+
+**Why use a surrogate key instead of an email address as a primary key?**
+
+Answer: Email addresses can change. A generated identifier is generally more stable and easier to reference.
+
+**Can a table have both a composite primary key and other unique constraints?**
+
+Answer: Yes. A table can have one primary key constraint made from multiple columns and additional UNIQUE constraints on other columns.
+
+## **One important concept: ON DELETE behavior**
+
+Suppose a department has several employees. What happens if someone deletes the department?
+
+A foreign key lets you define the behavior.
+
+```
+FOREIGN KEY (department_id)
+REFERENCES Departments(department_id)
+ON DELETE CASCADE
+```
+
+CASCADE means deleting the department also deletes employees referencing it.
+
+Other common options:
+
+- RESTRICT or NO ACTION: Prevent deletion while dependent records exist, subject to database-specific timing rules.
+- SET NULL: Set the foreign key to NULL when the referenced row is deleted, if the column allows NULL.
+- SET DEFAULT: Set the foreign key to its default value, where supported.
+
+Be careful with CASCADE. Deleting one parent record might delete many child records.
+
+## **Revision example**
+
+Given this table:
+
+| student_id | email        | course_id |
+| ---------- | ------------ | --------- |
+| 1          | a\@gmail.com | 10        |
+| 2          | b\@gmail.com | 10        |
+| 3          | c\@gmail.com | 20        |
+
+Assume student_id and email are each unique, and course_id references a Courses table.
+
+- Super keys: `student_id`, `email`, and combinations containing either.
+- Candidate keys: `student_id`, `email`.
+- If student_id is selected, it is the primary key.
+- Email is an alternate key.
+- Course_id is a foreign key.
+- Course_id can contain duplicates.
+
+## **DBMS: SQL Fundamentals**
+
+Now we'll start SQL, one of the most important practical areas in DBMS interviews.
+
+### **What is SQL?**
+
+SQL stands for Structured Query Language.
+
+It is a language used to communicate with relational databases.
+
+You use SQL to:
+
+- Create tables.
+- Insert records.
+- Retrieve data.
+- Update records.
+- Delete records.
+- Control access.
+- Manage transactions.
+
+For example, suppose you want to retrieve all employees from a database.
+
+```
+SELECT * FROM Employees;
+```
+
+This is an SQL query.
+
+### **What is a query?**
+
+A query is a request sent to a database to perform an operation or retrieve information.
+
+Examples:
+
+```
+SELECT * FROM Employees;
+```
+
+Retrieves employee records.
+
+```
+DELETE FROM Employees
+WHERE employee_id = 101;
+```
+
+Deletes the employee whose ID is 101.
+
+### **SQL command categories**
+
+SQL commands are commonly divided into five categories.
+
+**DDL**
+
+Data Definition Language
+
+Defines database structures.
+
+Commands: CREATE, ALTER, DROP, TRUNCATE
+
+**DML**
+
+Data Manipulation Language
+
+Changes the data stored in tables.
+
+Commands: INSERT, UPDATE, DELETE
+
+**DQL**
+
+Data Query Language
+
+Retrieves data.
+
+Commands: SELECT
+
+**DCL**
+
+Data Control Language
+
+Controls database permissions.
+
+Commands: GRANT, REVOKE
+
+**TCL**
+
+Transaction Control Language
+
+Controls transactions.
+
+Commands: COMMIT, ROLLBACK, SAVEPOINT
+
+Let's understand each category with examples.
+
+## **DDL: Data Definition Language**
+
+DDL commands define or modify database structures.
+
+### **CREATE**
+
+Creates a new database object, such as a table.
+
+```
+CREATE TABLE Employees (
+    employee_id INT PRIMARY KEY,
+    name VARCHAR(100),
+    age INT,
+    salary DECIMAL(10, 2)
+);
+```
+
+Explanation:
+
+- `CREATE TABLE Employees` creates a table named Employees.
+- `employee_id INT` creates an integer column.
+- `name VARCHAR(100)` stores text up to 100 characters.
+- `salary DECIMAL(10, 2)` stores numbers with two digits after the decimal point.
+
+### **ALTER**
+
+Changes the structure of an existing table.
+
+Add a column:
+
+```
+ALTER TABLE Employees
+ADD email VARCHAR(150);
+```
+
+Change a column's data type:
+
+```
+ALTER TABLE Employees
+ALTER COLUMN name TYPE VARCHAR(150);
+```
+
+The syntax for changing a column's type differs between database systems. The example above uses PostgreSQL syntax.
+
+### **DROP**
+
+Deletes a database object, including its structure.
+
+```
+DROP TABLE Employees;
+```
+
+The table itself is removed.
+
+### **TRUNCATE**
+
+Removes all records from a table while keeping the table structure.
+
+```
+TRUNCATE TABLE Employees;
+```
+
+After truncation:
+
+- The table still exists.
+- Its columns remain.
+- Its records are removed.
+
+## **DML: Data Manipulation Language**
+
+DML commands modify the records inside tables.
+
+### **INSERT**
+
+Adds new records.
+
+```
+INSERT INTO Employees
+(employee_id, name, age, salary)
+VALUES
+(101, 'Ravi', 25, 60000);
+```
+
+You can insert multiple records in one statement:
+
+```
+INSERT INTO Employees
+(employee_id, name, age, salary)
+VALUES
+(102, 'Priya', 28, 45000),
+(103, 'Arjun', 26, 55000),
+(104, 'Sneha', 30, 65000);
+```
+
+### **UPDATE**
+
+Modifies existing records.
+
+```
+UPDATE Employees
+SET salary = 70000
+WHERE employee_id = 101;
+```
+
+This changes Ravi's salary to 70000.
+
+Important: Always understand the WHERE condition before executing an UPDATE.
+
+Without WHERE:
+
+```
+UPDATE Employees
+SET salary = 70000;
+```
+
+Every employee's salary becomes 70000.
+
+### **DELETE**
+
+Removes selected records.
+
+```
+DELETE FROM Employees
+WHERE employee_id = 103;
+```
+
+This deletes Arjun's record.
+
+Without WHERE:
+
+```
+DELETE FROM Employees;
+```
+
+All records are deleted, but the table structure remains.
+
+## **DQL: Data Query Language**
+
+### **SELECT**
+
+Retrieves data from a table.
+
+Retrieve all columns:
+
+```
+SELECT * FROM Employees;
+```
+
+Retrieve selected columns:
+
+```
+SELECT name, salary
+FROM Employees;
+```
+
+Retrieve employees earning more than 50000:
+
+```
+SELECT *
+FROM Employees
+WHERE salary > 50000;
+```
+
+We'll study filtering, sorting, grouping and joins in detail in upcoming lessons.
+
+## **DCL: Data Control Language**
+
+DCL controls permissions.
+
+### **GRANT**
+
+Gives a user permission.
+
+```
+GRANT SELECT
+ON Employees
+TO analyst;
+```
+
+This grants the analyst permission to read employee records, subject to the DBMS's permission model.
+
+### **REVOKE**
+
+Removes a permission.
+
+```
+REVOKE SELECT
+ON Employees
+FROM analyst;
+```
+
+## **TCL: Transaction Control Language**
+
+TCL manages transactions.
+
+A transaction is a group of database operations treated as one logical unit.
+
+Common commands:
+
+- COMMIT: Saves transaction changes.
+- ROLLBACK: Undoes uncommitted changes.
+- SAVEPOINT: Creates a point to which you can roll back.
+
+Example:
+
+```
+BEGIN;
+
+UPDATE Employees
+SET salary = 75000
+WHERE employee_id = 101;
+
+SAVEPOINT salary_updated;
+
+UPDATE Employees
+SET salary = 80000
+WHERE employee_id = 102;
+
+ROLLBACK TO SAVEPOINT salary_updated;
+
+COMMIT;
+```
+
+What happens?
+
+1. A transaction begins.
+2. Ravi's salary changes to 75000.
+3. A savepoint is created.
+4. Priya's salary changes to 80000.
+5. The second update is rolled back.
+6. The transaction commits.
+
+Final result:
+
+- Ravi's salary change is saved.
+- Priya's salary change is undone.
+
+Exact transaction syntax and savepoint behavior vary by DBMS.
+
+## **DELETE vs TRUNCATE vs DROP**
+
+This is a common interview question.
+
+| Feature                 | DELETE                  | TRUNCATE      | DROP             |
+| ----------------------- | ----------------------- | ------------- | ---------------- |
+| Removes records         | Yes                     | Yes, all      | Yes              |
+| Removes table structure | No                      | No            | Yes              |
+| Supports WHERE          | Yes                     | No            | No               |
+| Removes selected rows   | Yes                     | No            | No               |
+| Typical purpose         | Remove specific records | Empty a table | Remove the table |
+
+A few important qualifications:
+
+- DELETE is a DML command.
+- TRUNCATE and DROP are DDL commands in common SQL classifications.
+- Rollback behavior for TRUNCATE and DDL depends on the DBMS.
+- TRUNCATE often resets identity counters, but this behavior varies.
+
+### **Example to understand the difference**
+
+Suppose Employees contains 100 records.
+
+```
+DELETE FROM Employees
+WHERE employee_id = 101;
+```
+
+Result: One matching employee is removed.
+
+```
+TRUNCATE TABLE Employees;
+```
+
+Result: All 100 records are removed. The table remains.
+
+```
+DROP TABLE Employees;
+```
+
+Result: The entire table is removed.
+
+## **SQL execution example**
+
+Let's use the following table.
+
+**Employees**
+
+| employee_id | name  | age | salary |
+| ----------- | ----- | --- | ------ |
+| 101         | Ravi  | 25  | 60000  |
+| 102         | Priya | 28  | 45000  |
+| 103         | Arjun | 26  | 55000  |
+| 104         | Sneha | 30  | 65000  |
+
+Query:
+
+```
+SELECT name, salary
+FROM Employees
+WHERE salary > 50000;
+```
+
+Result:
+
+| name  | salary |
+| ----- | ------ |
+| Ravi  | 60000  |
+| Arjun | 55000  |
+| Sneha | 65000  |
+
+The database:
+
+1. Reads the Employees table.
+2. Checks which records satisfy `salary > 50000`.
+3. Returns only the requested columns.
+
+This is a simplified explanation. Actual query execution involves parsing, planning and execution, which we'll study later.
+
+## **Solved interview questions**
+
+**What is the difference between SQL and MySQL?**
+
+SQL is a language. MySQL is a relational database management system that uses SQL.
+
+**Which SQL command retrieves data?**
+
+SELECT.
+
+**Which command removes all rows but keeps the table?**
+
+TRUNCATE.
+
+**Which command removes the table itself?**
+
+DROP.
+
+**What happens when UPDATE is executed without WHERE?**
+
+Every row in the table gets updated.
+
+**What is the difference between DDL and DML?**
+
+DDL changes database structures. DML changes the records stored inside those structures.
+
+**What is COMMIT?**
+
+COMMIT permanently saves the current transaction's changes according to the database's transaction rules.
+
+**What is ROLLBACK?**
+
+ROLLBACK undoes uncommitted changes in the current transaction.
+
+## **Important revision**
+
+| Command  | Category | Purpose                |
+| -------- | -------- | ---------------------- |
+| CREATE   | DDL      | Create a table         |
+| ALTER    | DDL      | Modify table structure |
+| DROP     | DDL      | Remove a table         |
+| TRUNCATE | DDL      | Remove all rows        |
+| INSERT   | DML      | Add records            |
+| UPDATE   | DML      | Modify records         |
+| DELETE   | DML      | Remove records         |
+| SELECT   | DQL      | Retrieve records       |
+| GRANT    | DCL      | Give permissions       |
+| REVOKE   | DCL      | Remove permissions     |
+| COMMIT   | TCL      | Save transaction       |
+| ROLLBACK | TCL      | Undo transaction       |
+
+## **DBMS: SQL Filtering and Sorting**
+
+In the previous lesson, we learned how to create tables, insert records and retrieve data.
+
+Now we'll learn how to retrieve specific records based on conditions.
+
+We'll use this Employees table throughout the lesson.
+
+### **Sample Employees table**
+
+| employee_id | name  | department  | age | salary |
+| ----------- | ----- | ----------- | --- | ------ |
+| 101         | Ravi  | Engineering | 25  | 60000  |
+| 102         | Priya | HR          | 28  | 45000  |
+| 103         | Arjun | Engineering | 26  | 55000  |
+| 104         | Sneha | Finance     | 30  | 65000  |
+| 105         | Kiran | HR          | 24  | 40000  |
+| 106         | Meera | Engineering | 29  | 75000  |
+
+## **WHERE clause**
+
+WHERE filters records based on a condition.
+
+Example: Find employees earning more than 55000.
+
+```
+SELECT *
+FROM Employees
+WHERE salary > 55000;
+```
+
+Result:
+
+| employee_id | name  | department  | salary |
+| ----------- | ----- | ----------- | ------ |
+| 101         | Ravi  | Engineering | 60000  |
+| 104         | Sneha | Finance     | 65000  |
+| 106         | Meera | Engineering | 75000  |
+
+The database checks each row and returns only rows satisfying the condition.
+
+### **Comparison operators**
+
+SQL supports these common comparison operators.
+
+| Operator | Meaning  |
+| -------- | -------- |
+| =        | Equal to |
+
+\|&#x20;
+
+or != | Not equal to |
+
+| >  | Greater than             |
+| -- | ------------------------ |
+| >= | Greater than or equal to |
+
+\|  'HR';
+
+````
+
+Find employees earning at least 60000:
+
+```sql
+SELECT *
+FROM Employees
+WHERE salary >= 60000;
+````
+
+## **Logical operators**
+
+Logical operators combine multiple conditions.
+
+### **AND**
+
+Both conditions must be TRUE.
+
+Find Engineering employees earning more than 55000.
+
+```
+SELECT *
+FROM Employees
+WHERE department = 'Engineering'
+AND salary > 55000;
+```
+
+Result:
+
+| name  | department  | salary |
+| ----- | ----------- | ------ |
+| Ravi  | Engineering | 60000  |
+| Meera | Engineering | 75000  |
+
+### **OR**
+
+At least one condition must be TRUE.
+
+Find employees from HR or Finance.
+
+```
+SELECT *
+FROM Employees
+WHERE department = 'HR'
+OR department = 'Finance';
+```
+
+Result:
+
+| name  | department |
+| ----- | ---------- |
+| Priya | HR         |
+| Sneha | Finance    |
+| Kiran | HR         |
+
+### **NOT**
+
+Reverses a condition.
+
+Find employees who are not from Engineering.
+
+```
+SELECT *
+FROM Employees
+WHERE NOT department = 'Engineering';
+```
+
+This is equivalent to:
+
+```
+SELECT *
+FROM Employees
+WHERE department <> 'Engineering';
+```
+
+### **Combining AND and OR**
+
+Suppose you want:
+
+- Employees from Engineering earning more than 55000.
+- Or employees from HR earning more than 40000.
+
+```
+SELECT *
+FROM Employees
+WHERE (department = 'Engineering' AND salary > 55000)
+OR (department = 'HR' AND salary > 40000);
+```
+
+Use parentheses to make the intended logic clear.
+
+Without parentheses, AND has higher precedence than OR in SQL.
+
+## **IN operator**
+
+IN checks whether a value matches any value in a specified list.
+
+Instead of writing:
+
+```
+SELECT *
+FROM Employees
+WHERE department = 'HR'
+OR department = 'Finance'
+OR department = 'Engineering';
+```
+
+You can write:
+
+```
+SELECT *
+FROM Employees
+WHERE department IN ('HR', 'Finance', 'Engineering');
+```
+
+This is shorter and easier to maintain.
+
+### **NOT IN**
+
+Find employees who are not in HR or Finance.
+
+```
+SELECT *
+FROM Employees
+WHERE department NOT IN ('HR', 'Finance');
+```
+
+Result:
+
+| name  | department  |
+| ----- | ----------- |
+| Ravi  | Engineering |
+| Arjun | Engineering |
+| Meera | Engineering |
+
+Important: NULL values in a NOT IN list can cause the condition to evaluate to UNKNOWN for all rows. Be careful when the list comes from a subquery that might return NULL.
+
+## **BETWEEN operator**
+
+BETWEEN checks whether a value falls within an inclusive range.
+
+Find employees earning between 50000 and 65000.
+
+```
+SELECT *
+FROM Employees
+WHERE salary BETWEEN 50000 AND 65000;
+```
+
+Result:
+
+| name  | salary |
+| ----- | ------ |
+| Ravi  | 60000  |
+| Arjun | 55000  |
+| Sneha | 65000  |
+
+Notice that both 50000 and 65000 are included.
+
+BETWEEN is equivalent to:
+
+```
+WHERE salary >= 50000
+AND salary <= 65000;
+```
+
+NOT BETWEEN:
+
+```
+SELECT *
+FROM Employees
+WHERE salary NOT BETWEEN 50000 AND 65000;
+```
+
+## **LIKE operator**
+
+LIKE searches for patterns in text.
+
+It uses two important wildcards:
+
+| Wildcard | Meaning                 |
+| -------- | ----------------------- |
+| `%`      | Zero or more characters |
+| `_`      | Exactly one character   |
+
+### **Find names starting with R**
+
+```
+SELECT *
+FROM Employees
+WHERE name LIKE 'R%';
+```
+
+Result: Ravi.
+
+### **Find names ending with a**
+
+```
+SELECT *
+FROM Employees
+WHERE name LIKE '%a';
+```
+
+Result: Priya and Meera.
+
+### **Find names containing ee**
+
+```
+SELECT *
+FROM Employees
+WHERE name LIKE '%ee%';
+```
+
+Result: Meera.
+
+### **Find names with exactly four characters**
+
+```
+SELECT *
+FROM Employees
+WHERE name LIKE '____';
+```
+
+Each underscore represents one character.
+
+Result: Ravi.
+
+Note: Case sensitivity depends on the database system and its collation settings.
+
+## **NULL filtering**
+
+NULL represents missing or unknown information.
+
+Suppose the table contains:
+
+| employee_id | name  | email            |
+| ----------- | ----- | ---------------- |
+| 101         | Ravi  | ravi\@gmail.com  |
+| 102         | Priya | NULL             |
+| 103         | Arjun | arjun\@gmail.com |
+
+To find employees without email addresses:
+
+```
+SELECT *
+FROM Employees
+WHERE email IS NULL;
+```
+
+To find employees with email addresses:
+
+```
+SELECT *
+FROM Employees
+WHERE email IS NOT NULL;
+```
+
+Never use `= NULL` or `<> NULL`.
+
+Why?
+
+SQL uses three-valued logic:
+
+- TRUE
+- FALSE
+- UNKNOWN
+
+A comparison involving NULL usually produces UNKNOWN.
+
+WHERE returns rows only when the condition is TRUE.
+
+## **ORDER BY clause**
+
+ORDER BY sorts query results.
+
+### **Ascending order**
+
+Find employees ordered by salary from lowest to highest.
+
+```
+SELECT *
+FROM Employees
+ORDER BY salary ASC;
+```
+
+ASC means ascending. It is the default.
+
+### **Descending order**
+
+Find employees ordered by salary from highest to lowest.
+
+```
+SELECT *
+FROM Employees
+ORDER BY salary DESC;
+```
+
+Result:
+
+| name  | salary |
+| ----- | ------ |
+| Meera | 75000  |
+| Sneha | 65000  |
+| Ravi  | 60000  |
+| Arjun | 55000  |
+| Priya | 45000  |
+| Kiran | 40000  |
+
+### **Sorting by multiple columns**
+
+Suppose you want to sort employees:
+
+- First by department alphabetically.
+- Then by salary from highest to lowest within each department.
+
+```
+SELECT *
+FROM Employees
+ORDER BY department ASC, salary DESC;
+```
+
+The database sorts using the first column. When department values are equal, it uses salary to determine the order.
+
+## **LIMIT clause**
+
+LIMIT restricts how many rows a query returns.
+
+Find the top three highest-paid employees.
+
+```
+SELECT *
+FROM Employees
+ORDER BY salary DESC
+LIMIT 3;
+```
+
+Result:
+
+| name  | salary |
+| ----- | ------ |
+| Meera | 75000  |
+| Sneha | 65000  |
+| Ravi  | 60000  |
+
+Important: LIMIT without ORDER BY does not guarantee which records you receive.
+
+### **OFFSET**
+
+OFFSET skips a specified number of rows.
+
+Example:
+
+```
+SELECT *
+FROM Employees
+ORDER BY salary DESC
+LIMIT 2 OFFSET 2;
+```
+
+How does this work?
+
+1. Sort employees by salary descending.
+2. Skip the first two records.
+3. Return the next two records.
+
+Result:
+
+| name  | salary |
+| ----- | ------ |
+| Ravi  | 60000  |
+| Arjun | 55000  |
+
+This is commonly used for pagination.
+
+Syntax varies across databases. For example, SQL Server uses `OFFSET ... FETCH`, while Oracle supports `OFFSET ... FETCH`.
+
+## **SQL execution order**
+
+This is an important interview concept.
+
+Consider:
+
+```
+SELECT name, salary
+FROM Employees
+WHERE salary > 50000
+ORDER BY salary DESC
+LIMIT 3;
+```
+
+The logical processing order is:
+
+**1**
+
+**FROM**
+
+Identify the source table.
+
+**2**
+
+**WHERE**
+
+Filter records.
+
+**3**
+
+**SELECT**
+
+Choose the requested columns.
+
+**4**
+
+**ORDER BY**
+
+Sort the result.
+
+**5**
+
+**LIMIT**
+
+Restrict the number of rows.
+
+This is the logical order, not necessarily the physical order in which the database engine executes operations.
+
+Why is this important?
+
+Because WHERE executes before SELECT in logical processing. Therefore, you generally cannot use a SELECT alias directly in WHERE.
+
+Example:
+
+```
+SELECT salary * 12 AS annual_salary
+FROM Employees
+WHERE annual_salary > 600000;
+```
+
+This generally fails because `annual_salary` is defined in SELECT, which logically occurs after WHERE.
+
+Instead:
+
+```
+SELECT salary * 12 AS annual_salary
+FROM Employees
+WHERE salary * 12 > 600000;
+```
+
+## **Solved interview questions**
+
+**What is the difference between WHERE and ORDER BY?**
+
+WHERE filters records. ORDER BY sorts the returned records.
+
+**What is the difference between AND and OR?**
+
+AND requires all conditions to be TRUE. OR requires at least one condition to be TRUE.
+
+**Is BETWEEN inclusive?**
+
+Yes. Both boundary values are included.
+
+**What is the difference between % and \_ in LIKE?**
+
+% matches zero or more characters. \_ matches exactly one character.
+
+**How do you find records with NULL values?**
+
+Use IS NULL.
+
+**How do you find the second-highest salary?**
+
+One approach:
+
+```
+SELECT DISTINCT salary
+FROM Employees
+ORDER BY salary DESC
+LIMIT 1 OFFSET 1;
+```
+
+This returns the second-highest distinct salary.
+
+**Why should you use ORDER BY with LIMIT?**
+
+Without ORDER BY, the database does not guarantee which records it returns.
+
+**What is the logical SQL execution order?**
+
+FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY, LIMIT.
+
+## **Practice queries with answers**
+
+Use the Employees table from this lesson.
+
+**Find all employees earning less than 50000.**
+
+```
+SELECT *
+FROM Employees
+WHERE salary < 50000;
+```
+
+Answer: Priya and Kiran.
+
+**Find Engineering employees aged between 25 and 29.**
+
+```
+SELECT *
+FROM Employees
+WHERE department = 'Engineering'
+AND age BETWEEN 25 AND 29;
+```
+
+Answer: Ravi, Arjun and Meera.
+
+**Find employees whose names start with A or S.**
+
+```
+SELECT *
+FROM Employees
+WHERE name LIKE 'A%'
+OR name LIKE 'S%';
+```
+
+Answer: Arjun and Sneha.
+
+**Find the three lowest-paid employees.**
+
+```
+SELECT *
+FROM Employees
+ORDER BY salary ASC
+LIMIT 3;
+```
+
+Answer: Kiran, Priya and Arjun.
+
+**Find employees who are not from HR and earn at least 60000.**
+
+```
+SELECT *
+FROM Employees
+WHERE department <> 'HR'
+AND salary >= 60000;
+```
+
+Answer: Ravi, Sneha and Meera.
+
+## **DBMS: Aggregate Functions and Grouping**
+
+So far, we have retrieved individual employee records using SELECT and WHERE.
+
+Now suppose your manager asks:
+
+- What is the total salary paid to all employees?
+- What is the average salary?
+- How many employees work in Engineering?
+- Which department has the highest average salary?
+
+Retrieving individual records is not enough. We need aggregate functions.
+
+## **Aggregate functions**
+
+Aggregate functions perform calculations on multiple rows and return a single result.
+
+We'll use this Employees table.
+
+| employee_id | name  | department  | salary |
+| ----------- | ----- | ----------- | ------ |
+| 101         | Ravi  | Engineering | 60000  |
+| 102         | Priya | HR          | 45000  |
+| 103         | Arjun | Engineering | 55000  |
+| 104         | Sneha | Finance     | 65000  |
+| 105         | Kiran | HR          | 40000  |
+| 106         | Meera | Engineering | 75000  |
+
+SQL provides five commonly used aggregate functions.
+
+### **COUNT()**
+
+Counts records or non-NULL values.
+
+Count all employees:
+
+```
+SELECT COUNT(*)
+FROM Employees;
+```
+
+Output:
+
+```
+6
+```
+
+Count employees with a salary value:
+
+```
+SELECT COUNT(salary)
+FROM Employees;
+```
+
+Output:
+
+```
+6
+```
+
+What's the difference?
+
+- COUNT(\*) counts all rows.
+- COUNT(column) counts only non-NULL values in that column.
+
+Suppose one employee's salary is NULL. COUNT(\*) still counts that employee, but COUNT(salary) does not.
+
+Count distinct departments:
+
+```
+SELECT COUNT(DISTINCT department)
+FROM Employees;
+```
+
+Output:
+
+```
+3
+```
+
+### **SUM()**
+
+Calculates the total of numeric values.
+
+```
+SELECT SUM(salary)
+FROM Employees;
+```
+
+Calculation:
+
+60,000 + 45,000 + 55,000 + 65,000 + 40,000 + 75,000
+
+Output:
+
+```
+340000
+```
+
+### **AVG()**
+
+Calculates the average of non-NULL numeric values.
+
+```
+SELECT AVG(salary)
+FROM Employees;
+```
+
+Calculation:
+
+\\[ \frac{340000}{6}=56666.67 \\]
+
+Output:
+
+```
+56666.67
+```
+
+### **MIN()**
+
+Returns the smallest value.
+
+```
+SELECT MIN(salary)
+FROM Employees;
+```
+
+Output:
+
+```
+40000
+```
+
+### **MAX()**
+
+Returns the largest value.
+
+```
+SELECT MAX(salary)
+FROM Employees;
+```
+
+Output:
+
+```
+75000
+```
+
+### **All five functions together**
+
+```
+SELECT
+    COUNT(*) AS total_employees,
+    SUM(salary) AS total_salary,
+    AVG(salary) AS average_salary,
+    MIN(salary) AS minimum_salary,
+    MAX(salary) AS maximum_salary
+FROM Employees;
+```
+
+Output:
+
+| total_employees | total_salary | average_salary | minimum_salary | maximum_salary |
+| --------------- | ------------ | -------------- | -------------- | -------------- |
+| 6               | 340000       | 56666.67       | 40000          | 75000          |
+
+Notice that we used aliases with AS.
+
+An alias gives a temporary name to a column or expression in the query result.
+
+## **GROUP BY**
+
+Aggregate functions calculate results across rows.
+
+But what if you want separate calculations for each department?
+
+For example:
+
+- Engineering total salary.
+- HR total salary.
+- Finance total salary.
+
+This is where GROUP BY comes in.
+
+GROUP BY groups rows that share the same value.
+
+```
+SELECT department, SUM(salary)
+FROM Employees
+GROUP BY department;
+```
+
+Output:
+
+| department  | sum    |
+| ----------- | ------ |
+| Engineering | 190000 |
+| HR          | 85000  |
+| Finance     | 65000  |
+
+Let's understand the calculation.
+
+Engineering:
+
+60,000 + 55,000 + 75,000 = 190,000
+
+HR:
+
+45,000 + 40,000 = 85,000
+
+Finance:
+
+65,000 = 65,000
+
+The database groups employees by department and calculates the sum for each group.
+
+### **Multiple aggregate functions with GROUP BY**
+
+```
+SELECT
+    department,
+    COUNT(*) AS employee_count,
+    SUM(salary) AS total_salary,
+    AVG(salary) AS average_salary
+FROM Employees
+GROUP BY department;
+```
+
+Output:
+
+| department  | employee_count | total_salary | average_salary |
+| ----------- | -------------- | ------------ | -------------- |
+| Engineering | 3              | 190000       | 63333.33       |
+| HR          | 2              | 85000        | 42500          |
+| Finance     | 1              | 65000        | 65000          |
+
+This is a common real-world reporting query.
+
+### **GROUP BY multiple columns**
+
+You can group using more than one column.
+
+Suppose you have:
+
+| employee_id | department  | city      | salary |
+| ----------- | ----------- | --------- | ------ |
+| 101         | Engineering | Hyderabad | 60000  |
+| 102         | HR          | Hyderabad | 45000  |
+| 103         | Engineering | Mumbai    | 55000  |
+| 104         | Finance     | Hyderabad | 65000  |
+| 105         | HR          | Mumbai    | 40000  |
+| 106         | Engineering | Hyderabad | 75000  |
+
+Query:
+
+```
+SELECT
+    department,
+    city,
+    COUNT(*) AS employee_count
+FROM Employees
+GROUP BY department, city;
+```
+
+Output:
+
+| department  | city      | employee_count |
+| ----------- | --------- | -------------- |
+| Engineering | Hyderabad | 2              |
+| Engineering | Mumbai    | 1              |
+| HR          | Hyderabad | 1              |
+| HR          | Mumbai    | 1              |
+| Finance     | Hyderabad | 1              |
+
+The database creates a separate group for each department-city combination.
+
+## **HAVING clause**
+
+Now suppose your manager asks:
+
+"Show only departments whose average salary is greater than 50000."
+
+We already know how to calculate average salary using GROUP BY.
+
+But we need to filter the groups.
+
+That's the purpose of HAVING.
+
+```
+SELECT
+    department,
+    AVG(salary) AS average_salary
+FROM Employees
+GROUP BY department
+HAVING AVG(salary) > 50000;
+```
+
+Output:
+
+| department  | average_salary |
+| ----------- | -------------- |
+| Engineering | 63333.33       |
+| Finance     | 65000          |
+
+HR is excluded because its average salary is 42500.
+
+### **WHERE vs HAVING**
+
+This is one of the most frequently asked DBMS interview questions.
+
+| WHERE                                                    | HAVING                                  |
+| -------------------------------------------------------- | --------------------------------------- |
+| Filters individual rows                                  | Filters groups                          |
+| Applied before grouping                                  | Applied after grouping                  |
+| Normally used for row conditions                         | Commonly used with aggregate conditions |
+| Cannot use aggregate functions directly in its condition | Supports aggregate conditions           |
+
+Example using WHERE:
+
+```
+SELECT *
+FROM Employees
+WHERE salary > 50000;
+```
+
+This filters individual employees.
+
+Example using HAVING:
+
+```
+SELECT department, AVG(salary)
+FROM Employees
+GROUP BY department
+HAVING AVG(salary) > 50000;
+```
+
+This filters departments after calculating their average salary.
+
+### **Can we use WHERE and HAVING together?**
+
+Yes.
+
+Suppose you want departments with an average salary greater than 50000, but only consider employees earning at least 50000.
+
+```
+SELECT
+    department,
+    AVG(salary) AS average_salary
+FROM Employees
+WHERE salary >= 50000
+GROUP BY department
+HAVING AVG(salary) > 50000;
+```
+
+Execution:
+
+- WHERE removes employees earning below 50000.
+- GROUP BY groups the remaining employees.
+- AVG calculates each department's average.
+- HAVING removes groups whose average is not greater than 50000.
+
+This distinction is important.
+
+## **Logical SQL execution order**
+
+Let's extend the SQL execution order we learned earlier.
+
+```
+SELECT department, AVG(salary) AS avg_salary
+FROM Employees
+WHERE salary >= 40000
+GROUP BY department
+HAVING AVG(salary) > 50000
+ORDER BY avg_salary DESC
+LIMIT 2;
+```
+
+The logical processing order is:
+
+**1**
+
+**FROM**
+
+Choose the source table.
+
+**2**
+
+**WHERE**
+
+Filter individual rows.
+
+**3**
+
+**GROUP BY**
+
+Create groups.
+
+**4**
+
+**HAVING**
+
+Filter groups.
+
+**5**
+
+**SELECT**
+
+Calculate and select output columns.
+
+**6**
+
+**ORDER BY**
+
+Sort the results.
+
+**7**
+
+**LIMIT**
+
+Restrict the output rows.
+
+This is the logical order. The database optimizer decides the physical execution plan.
+
+## **Important SQL interview problems**
+
+### **Find the total number of employees in each department**
+
+```
+SELECT department, COUNT(*) AS total_employees
+FROM Employees
+GROUP BY department;
+```
+
+Output:
+
+| department  | total_employees |
+| ----------- | --------------- |
+| Engineering | 3               |
+| HR          | 2               |
+| Finance     | 1               |
+
+### **Find the highest salary in each department**
+
+```
+SELECT department, MAX(salary) AS highest_salary
+FROM Employees
+GROUP BY department;
+```
+
+Output:
+
+| department  | highest_salary |
+| ----------- | -------------- |
+| Engineering | 75000          |
+| HR          | 45000          |
+| Finance     | 65000          |
+
+### **Find departments having at least two employees**
+
+```
+SELECT department, COUNT(*) AS employee_count
+FROM Employees
+GROUP BY department
+HAVING COUNT(*) >= 2;
+```
+
+Output:
+
+| department  | employee_count |
+| ----------- | -------------- |
+| Engineering | 3              |
+| HR          | 2              |
+
+### **Find the department with the highest total salary**
+
+```
+SELECT department, SUM(salary) AS total_salary
+FROM Employees
+GROUP BY department
+ORDER BY total_salary DESC
+LIMIT 1;
+```
+
+Output:
+
+| department  | total_salary |
+| ----------- | ------------ |
+| Engineering | 190000       |
+
+## **Solved interview questions**
+
+**What is an aggregate function?**
+
+A function that calculates a result from multiple rows, such as COUNT, SUM or AVG.
+
+**What is the difference between COUNT(\*) and COUNT(column)?**
+
+COUNT(\*) counts all rows. COUNT(column) excludes rows where that column is NULL.
+
+**Does AVG include NULL values?**
+
+No. AVG ignores NULL values.
+
+**Can GROUP BY work without aggregate functions?**
+
+Yes. It can group rows based on column values, often to return distinct combinations.
+
+**Can WHERE filter aggregate results?**
+
+No. Use HAVING to filter groups based on aggregate calculations.
+
+**Can HAVING be used without GROUP BY?**
+
+Yes. A query without GROUP BY is treated as one group for aggregate evaluation. HAVING can filter that group.
+
+**Can you select a column that is not included in GROUP BY or an aggregate function?**
+
+In standard SQL, generally no. Some database systems allow exceptions under specific functional-dependency rules.
+
+**What happens if you use GROUP BY department?**
+
+Rows with the same department value are placed into the same group. NULL department values, if present, form a group too.
+
+## **Key revision**
+
+| Concept  | Purpose                       |
+| -------- | ----------------------------- |
+| COUNT()  | Count rows or non-NULL values |
+| SUM()    | Calculate total               |
+| AVG()    | Calculate average             |
+| MIN()    | Find minimum                  |
+| MAX()    | Find maximum                  |
+| GROUP BY | Group matching records        |
+| HAVING   | Filter grouped results        |
+| WHERE    | Filter individual records     |
+
+## **DBMS: SQL Joins**
+
+Joins are one of the most important SQL interview topics.
+
+In real applications, data is usually stored across multiple related tables. Joins help you combine that data and retrieve meaningful results.
+
+Let's understand each join with practical examples.
+
+## **Sample database**
+
+We'll use two tables.
+
+**Employees**
+
+| employee_id | name  | department_id |
+| ----------- | ----- | ------------- |
+| 101         | Ravi  | 10            |
+| 102         | Priya | 20            |
+| 103         | Arjun | 10            |
+| 104         | Sneha | 30            |
+| 105         | Kiran | NULL          |
+
+**Departments**
+
+| department_id | department_name |
+| ------------- | --------------- |
+| 10            | Engineering     |
+| 20            | HR              |
+| 40            | Marketing       |
+
+Notice:
+
+- Ravi and Arjun belong to Engineering.
+- Priya belongs to HR.
+- Sneha belongs to department 30, which doesn't exist in Departments.
+- Kiran has no department assigned.
+- Marketing has no employees.
+
+These unmatched records will help us understand joins.
+
+## **What is a JOIN?**
+
+A JOIN combines rows from two or more tables based on a related column.
+
+Here, the matching column is `department_id`.
+
+Basic syntax:
+
+```
+SELECT columns
+FROM TableA
+JOIN TableB
+ON TableA.column = TableB.column;
+```
+
+Now let's study each type.
+
+## **INNER JOIN**
+
+INNER JOIN returns only rows with matching values in both tables.
+
+```
+SELECT
+    Employees.name,
+    Departments.department_name
+FROM Employees
+INNER JOIN Departments
+ON Employees.department_id = Departments.department_id;
+```
+
+Output:
+
+| name  | department_name |
+| ----- | --------------- |
+| Ravi  | Engineering     |
+| Priya | HR              |
+| Arjun | Engineering     |
+
+Why are Sneha and Kiran missing?
+
+- Sneha has department_id 30, which doesn't exist in Departments.
+- Kiran has NULL as department_id, so it doesn't match.
+- Marketing has no matching employee.
+
+Only matching records appear.
+
+Important: JOIN and INNER JOIN mean the same thing in common SQL syntax.
+
+## **LEFT JOIN**
+
+LEFT JOIN returns:
+
+- All rows from the left table.
+- Matching rows from the right table.
+- NULL values for right-table columns when no match exists.
+
+```
+SELECT
+    Employees.name,
+    Departments.department_name
+FROM Employees
+LEFT JOIN Departments
+ON Employees.department_id = Departments.department_id;
+```
+
+Output:
+
+| name  | department_name |
+| ----- | --------------- |
+| Ravi  | Engineering     |
+| Priya | HR              |
+| Arjun | Engineering     |
+| Sneha | NULL            |
+| Kiran | NULL            |
+
+Notice that every employee appears.
+
+Sneha and Kiran remain in the output even though they have no matching department.
+
+## **RIGHT JOIN**
+
+RIGHT JOIN returns:
+
+- All rows from the right table.
+- Matching rows from the left table.
+- NULL values for left-table columns when no match exists.
+
+```
+SELECT
+    Employees.name,
+    Departments.department_name
+FROM Employees
+RIGHT JOIN Departments
+ON Employees.department_id = Departments.department_id;
+```
+
+Output:
+
+| name  | department_name |
+| ----- | --------------- |
+| Ravi  | Engineering     |
+| Arjun | Engineering     |
+| Priya | HR              |
+| NULL  | Marketing       |
+
+Marketing appears because RIGHT JOIN preserves every row from the right table.
+
+Sneha and Kiran don't appear because their records have no matching department.
+
+## **FULL OUTER JOIN**
+
+FULL OUTER JOIN returns:
+
+- All matching rows.
+- All unmatched rows from the left table.
+- All unmatched rows from the right table.
+
+```
+SELECT
+    Employees.name,
+    Departments.department_name
+FROM Employees
+FULL OUTER JOIN Departments
+ON Employees.department_id = Departments.department_id;
+```
+
+Output:
+
+| name  | department_name |
+| ----- | --------------- |
+| Ravi  | Engineering     |
+| Priya | HR              |
+| Arjun | Engineering     |
+| Sneha | NULL            |
+| Kiran | NULL            |
+| NULL  | Marketing       |
+
+This includes every employee and every department.
+
+Note: MySQL does not directly support FULL OUTER JOIN. You can achieve similar results using a UNION of LEFT JOIN and RIGHT JOIN queries.
+
+## **CROSS JOIN**
+
+CROSS JOIN returns every possible combination of rows from both tables.
+
+Suppose we have:
+
+**Colors**
+
+| color |
+| ----- |
+| Red   |
+| Blue  |
+
+**Sizes**
+
+| size   |
+| ------ |
+| Small  |
+| Large  |
+| Medium |
+
+Query:
+
+```
+SELECT Colors.color, Sizes.size
+FROM Colors
+CROSS JOIN Sizes;
+```
+
+Output:
+
+| color | size   |
+| ----- | ------ |
+| Red   | Small  |
+| Red   | Large  |
+| Red   | Medium |
+| Blue  | Small  |
+| Blue  | Large  |
+| Blue  | Medium |
+
+There are:
+
+2 * 3 = 6 
+
+rows.
+
+If the first table has M rows and the second has N rows, a CROSS JOIN produces M × N combinations.
+
+## **SELF JOIN**
+
+A SELF JOIN joins a table with itself.
+
+Consider an Employees table with a manager relationship.
+
+| employee_id | name  | manager_id |
+| ----------- | ----- | ---------- |
+| 101         | Ravi  | NULL       |
+| 102         | Priya | 101        |
+| 103         | Arjun | 101        |
+| 104         | Sneha | 102        |
+
+Here:
+
+- Ravi is the manager of Priya and Arjun.
+- Priya is the manager of Sneha.
+
+We want to display each employee alongside their manager.
+
+```
+SELECT
+    E.name AS employee,
+    M.name AS manager
+FROM Employees E
+LEFT JOIN Employees M
+ON E.manager_id = M.employee_id;
+```
+
+Output:
+
+| employee | manager |
+| -------- | ------- |
+| Ravi     | NULL    |
+| Priya    | Ravi    |
+| Arjun    | Ravi    |
+| Sneha    | Priya   |
+
+Why do we use E and M?
+
+Both references point to the same Employees table, but they represent different roles.
+
+- E represents the employee.
+- M represents the manager.
+
+These are table aliases.
+
+## **Compare all JOIN types**
+
+| JOIN            | What it returns                       |
+| --------------- | ------------------------------------- |
+| INNER JOIN      | Only matching rows                    |
+| LEFT JOIN       | All left rows and matching right rows |
+| RIGHT JOIN      | All right rows and matching left rows |
+| FULL OUTER JOIN | All rows from both tables             |
+| CROSS JOIN      | Every possible combination            |
+| SELF JOIN       | A table joined with itself            |
+
+## **Important interview concept: ON vs WHERE**
+
+This is a common source of mistakes.
+
+Consider:
+
+```
+SELECT E.name, D.department_name
+FROM Employees E
+LEFT JOIN Departments D
+ON E.department_id = D.department_id
+WHERE D.department_name = 'Engineering';
+```
+
+Output:
+
+| name  | department_name |
+| ----- | --------------- |
+| Ravi  | Engineering     |
+| Arjun | Engineering     |
+
+Why are Sneha and Kiran missing?
+
+Because the WHERE condition removes rows where `department_name` is NULL.
+
+This makes the result behave like an INNER JOIN for this condition.
+
+Now compare:
+
+```
+SELECT E.name, D.department_name
+FROM Employees E
+LEFT JOIN Departments D
+ON E.department_id = D.department_id
+AND D.department_name = 'Engineering';
+```
+
+Output:
+
+| name  | department_name |
+| ----- | --------------- |
+| Ravi  | Engineering     |
+| Priya | NULL            |
+| Arjun | Engineering     |
+| Sneha | NULL            |
+| Kiran | NULL            |
+
+Here, all employees remain.
+
+The condition in ON controls which department rows match. It does not remove unmatched employee rows.
+
+Remember:
+
+- ON defines the matching condition.
+- WHERE filters the resulting rows.
+
+## **Find employees without a matching department**
+
+This is a frequently asked SQL interview problem.
+
+```
+SELECT E.*
+FROM Employees E
+LEFT JOIN Departments D
+ON E.department_id = D.department_id
+WHERE D.department_id IS NULL;
+```
+
+Output:
+
+| employee_id | name  | department_id |
+| ----------- | ----- | ------------- |
+| 104         | Sneha | 30            |
+| 105         | Kiran | NULL          |
+
+Why does this work?
+
+1. LEFT JOIN keeps all employees.
+2. Unmatched departments produce NULL values.
+3. WHERE selects rows with no matching department.
+
+Similarly, find departments without employees:
+
+```
+SELECT D.*
+FROM Departments D
+LEFT JOIN Employees E
+ON D.department_id = E.department_id
+WHERE E.employee_id IS NULL;
+```
+
+Output:
+
+| department_id | department_name |
+| ------------- | --------------- |
+| 40            | Marketing       |
+
+## **Solved Google interview questions**
+
+**What is the difference between INNER JOIN and LEFT JOIN?**
+
+INNER JOIN returns only matching rows. LEFT JOIN preserves all rows from the left table, even when no match exists.
+
+**Can we join more than two tables?**
+
+Yes. You can join multiple tables in a single query.
+
+Example:
+
+```
+SELECT E.name, D.department_name, P.project_name
+FROM Employees E
+JOIN Departments D
+    ON E.department_id = D.department_id
+JOIN Employee_Projects EP
+    ON E.employee_id = EP.employee_id
+JOIN Projects P
+    ON EP.project_id = P.project_id;
+```
+
+**What happens when a JOIN condition matches multiple rows?**
+
+The result contains a row for each matching combination.
+
+For example, if one department has 10 employees, joining that department to its employees produces 10 rows.
+
+**Does a JOIN automatically remove duplicate rows?**
+
+No. JOIN does not automatically remove duplicate rows. Use DISTINCT when you need unique output rows.
+
+**Can we join tables without a foreign key?**
+
+Yes. SQL JOIN only needs a matching condition. A declared foreign key is not mandatory.
+
+**What is the difference between SELF JOIN and INNER JOIN?**
+
+SELF JOIN describes joining a table to itself. INNER JOIN describes the matching behavior. A SELF JOIN can use INNER JOIN or LEFT JOIN.
+
+**Does FULL OUTER JOIN include matching rows only once?**
+
+Yes. Each matching pair appears once in the full outer join result, alongside unmatched rows from both sides.
+
+## **Practical SQL problems with answers**
+
+**Find the names of all employees and their department names, including employees without a department.**
+
+```
+SELECT E.name, D.department_name
+FROM Employees E
+LEFT JOIN Departments D
+ON E.department_id = D.department_id;
+```
+
+**Find only employees who have a valid department.**
+
+```
+SELECT E.name, D.department_name
+FROM Employees E
+INNER JOIN Departments D
+ON E.department_id = D.department_id;
+```
+
+**Find departments that have no employees.**
+
+```
+SELECT D.department_name
+FROM Departments D
+LEFT JOIN Employees E
+ON D.department_id = E.department_id
+WHERE E.employee_id IS NULL;
+```
+
+**Display each employee's name and manager's name.**
+
+```
+SELECT E.name AS employee, M.name AS manager
+FROM Employees E
+LEFT JOIN Employees M
+ON E.manager_id = M.employee_id;
+```
+
+**Find all employees who belong to Engineering.**
+
+```
+SELECT E.name
+FROM Employees E
+JOIN Departments D
+ON E.department_id = D.department_id
+WHERE D.department_name = 'Engineering';
+```
+
+## **What you should remember**
+
+- INNER JOIN returns matches.
+- LEFT JOIN preserves the left table.
+- RIGHT JOIN preserves the right table.
+- FULL OUTER JOIN preserves both tables.
+- CROSS JOIN creates combinations.
+- SELF JOIN joins a table with itself.
+- ON defines matching conditions.
+- WHERE filters the result.
+- LEFT JOIN plus IS NULL helps find unmatched records.
+
+## **DBMS: Subqueries and Nested SQL Queries**
+
+In the previous lesson, we learned how to combine tables using JOINs.
+
+Now let's learn another important SQL concept: Subqueries.
+
+### **What is a subquery?**
+
+A subquery is a SQL query written inside another SQL query.
+
+The inner query executes to provide information used by the outer query.
+
+Consider this Employees table:
+
+| employee_id | name  | department  | salary |
+| ----------- | ----- | ----------- | ------ |
+| 101         | Ravi  | Engineering | 60000  |
+| 102         | Priya | HR          | 45000  |
+| 103         | Arjun | Engineering | 55000  |
+| 104         | Sneha | Finance     | 65000  |
+| 105         | Kiran | HR          | 40000  |
+| 106         | Meera | Engineering | 75000  |
+
+Suppose you want to find employees earning more than the company's average salary.
+
+First, calculate the average:
+
+```
+SELECT AVG(salary)
+FROM Employees;
+```
+
+Output:
+
+```
+56666.67
+```
+
+Now find employees earning more than that amount:
+
+```
+SELECT *
+FROM Employees
+WHERE salary > 56666.67;
+```
+
+Output:
+
+| name  | salary |
+| ----- | ------ |
+| Ravi  | 60000  |
+| Sneha | 65000  |
+| Meera | 75000  |
+
+We can combine both queries using a subquery.
+
+```
+SELECT *
+FROM Employees
+WHERE salary > (
+    SELECT AVG(salary)
+    FROM Employees
+);
+```
+
+The inner query calculates the average salary. The outer query uses that result to filter employees.
+
+This is the basic idea behind subqueries.
+
+## **Types of subqueries**
+
+We'll study four important types.
+
+- Scalar subquery
+- Multi-row subquery
+- Multi-column subquery
+- Correlated subquery
+
+### **Scalar subquery**
+
+A scalar subquery returns exactly one value, meaning one row and one column.
+
+Example: Find employees earning more than the average salary.
+
+```
+SELECT name, salary
+FROM Employees
+WHERE salary > (
+    SELECT AVG(salary)
+    FROM Employees
+);
+```
+
+The inner query returns one value, 56666.67.
+
+The outer query compares each employee's salary against it.
+
+Other examples of scalar subqueries:
+
+```
+SELECT
+    name,
+    salary,
+    (SELECT AVG(salary) FROM Employees) AS average_salary
+FROM Employees;
+```
+
+This displays the company-wide average alongside every employee.
+
+### **Multi-row subquery**
+
+A multi-row subquery returns multiple rows.
+
+Suppose we want to find employees who belong to departments where at least one employee earns more than 60000.
+
+First, identify those departments:
+
+```
+SELECT department
+FROM Employees
+WHERE salary > 60000;
+```
+
+Output:
+
+| department  |
+| ----------- |
+| Finance     |
+| Engineering |
+
+Now find employees in those departments:
+
+```
+SELECT *
+FROM Employees
+WHERE department IN (
+    SELECT department
+    FROM Employees
+    WHERE salary > 60000
+);
+```
+
+Output:
+
+| name  | department  | salary |
+| ----- | ----------- | ------ |
+| Ravi  | Engineering | 60000  |
+| Arjun | Engineering | 55000  |
+| Sneha | Finance     | 65000  |
+| Meera | Engineering | 75000  |
+
+Why use IN?
+
+Because the inner query returns multiple department values. IN checks whether the outer row's department matches any value in that result.
+
+### **Multi-column subquery**
+
+A multi-column subquery returns more than one column.
+
+Example:
+
+```
+SELECT employee_id, name, department, salary
+FROM Employees
+WHERE (department, salary) IN (
+    SELECT department, MAX(salary)
+    FROM Employees
+    GROUP BY department
+);
+```
+
+Output:
+
+| employee_id | name  | department  | salary |
+| ----------- | ----- | ----------- | ------ |
+| 103         | Arjun | Engineering | 55000  |
+| 104         | Sneha | Finance     | 65000  |
+| 105         | Kiran | HR          | 40000  |
+| 106         | Meera | Engineering | 75000  |
+
+This example contains a problem: the inner query returns the maximum salary for each department, and the outer query returns employees matching any department-salary pair.
+
+For Engineering, only Meera's salary is the maximum, 75000. Arjun should not appear.
+
+The correct output is:
+
+| employee_id | name  | department  | salary |
+| ----------- | ----- | ----------- | ------ |
+| 104         | Sneha | Finance     | 65000  |
+| 105         | Kiran | HR          | 40000  |
+| 106         | Meera | Engineering | 75000  |
+
+This is a useful pattern for finding the highest-paid employee in each department. It also handles ties by returning every employee tied for the department maximum.
+
+Note: Row-value comparisons such as `(department, salary) IN (...)` are supported by PostgreSQL and several other databases. Syntax support varies.
+
+## **Correlated subquery**
+
+This is especially important for interviews.
+
+A correlated subquery depends on the outer query.
+
+Unlike an ordinary subquery, it references a column from the outer query.
+
+Suppose you want to find employees earning more than the average salary of their own department.
+
+First, understand the expected calculations:
+
+| Department  | Average salary |
+| ----------- | -------------- |
+| Engineering | 63333.33       |
+| HR          | 42500          |
+| Finance     | 65000          |
+
+Now consider this query:
+
+```
+SELECT E.name, E.department, E.salary
+FROM Employees E
+WHERE E.salary > (
+    SELECT AVG(E2.salary)
+    FROM Employees E2
+    WHERE E2.department = E.department
+);
+```
+
+Output:
+
+| name  | department  | salary |
+| ----- | ----------- | ------ |
+| Ravi  | Engineering | 60000? |
+| Meera | Engineering | 75000  |
+| Priya | HR          | 45000  |
+
+Let's correct that output by checking the conditions.
+
+- Ravi earns 60000, below Engineering's average of 63333.33.
+- Arjun earns 55000, below the average.
+- Meera earns 75000, above the average.
+- Priya earns 45000, above HR's average of 42500.
+- Kiran earns 40000, below HR's average.
+- Sneha earns 65000, equal to Finance's average, so she does not qualify.
+
+Correct output:
+
+| name  | department  | salary |
+| ----- | ----------- | ------ |
+| Meera | Engineering | 75000  |
+| Priya | HR          | 45000  |
+
+How does it work?
+
+1. The outer query considers an employee.
+2. The inner query finds that employee's department.
+3. It calculates the average salary for that department.
+4. The outer query compares the employee's salary with the department average.
+5. This comparison happens for each employee.
+
+The inner query depends on `E.department`, which comes from the outer query. That's why it is correlated.
+
+## **IN vs EXISTS**
+
+Both IN and EXISTS are used to test whether matching records exist.
+
+Consider two tables.
+
+**Employees**
+
+| employee_id | name  | department_id |
+| ----------- | ----- | ------------- |
+| 101         | Ravi  | 10            |
+| 102         | Priya | 20            |
+| 103         | Arjun | 10            |
+| 104         | Sneha | 30            |
+
+**Departments**
+
+| department_id | department_name |
+| ------------- | --------------- |
+| 10            | Engineering     |
+| 20            | HR              |
+
+### **IN**
+
+Find employees whose department exists in the Departments table.
+
+```
+SELECT *
+FROM Employees
+WHERE department_id IN (
+    SELECT department_id
+    FROM Departments
+);
+```
+
+Output: Ravi, Priya and Arjun.
+
+### **EXISTS**
+
+```
+SELECT *
+FROM Employees E
+WHERE EXISTS (
+    SELECT 1
+    FROM Departments D
+    WHERE D.department_id = E.department_id
+);
+```
+
+Output: Ravi, Priya and Arjun.
+
+How does EXISTS work?
+
+- It checks whether the inner query returns at least one row.
+- If a matching row exists, EXISTS returns TRUE.
+- If no matching row exists, EXISTS returns FALSE.
+
+Why write `SELECT 1`?
+
+Because EXISTS only checks whether a row exists. It does not need the actual column values.
+
+### **NOT EXISTS**
+
+Find employees whose department does not exist.
+
+```
+SELECT *
+FROM Employees E
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM Departments D
+    WHERE D.department_id = E.department_id
+);
+```
+
+Output:
+
+| employee_id | name  | department_id |
+| ----------- | ----- | ------------- |
+| 104         | Sneha | 30            |
+
+This is a common anti-join pattern.
+
+### **IN vs EXISTS comparison**
+
+| IN                                                                  | EXISTS                                                  |
+| ------------------------------------------------------------------- | ------------------------------------------------------- |
+| Checks whether a value matches a value in a result set              | Checks whether at least one matching row exists         |
+| Often used for value membership                                     | Often used for correlated existence checks              |
+| NULL values in the result require care, especially with NOT IN      | EXISTS checks row existence                             |
+| Optimizers often transform either form into similar execution plans | Performance depends on the query and database optimizer |
+
+Important interview point: Do not claim EXISTS is always faster than IN. Modern database optimizers often produce similar plans.
+
+## **ANY and ALL operators**
+
+These operators compare a value against multiple values returned by a subquery.
+
+We'll use this table:
+
+| employee_id | name  | department  | salary |
+| ----------- | ----- | ----------- | ------ |
+| 101         | Ravi  | Engineering | 60000  |
+| 102         | Priya | HR          | 45000  |
+| 103         | Arjun | Engineering | 55000  |
+| 104         | Sneha | Finance     | 65000  |
+| 105         | Kiran | HR          | 40000  |
+| 106         | Meera | Engineering | 75000  |
+
+### **ANY**
+
+ANY means the comparison must be TRUE for at least one value returned by the subquery.
+
+Example:
+
+```
+SELECT *
+FROM Employees
+WHERE salary > ANY (
+    SELECT salary
+    FROM Employees
+    WHERE department = 'HR'
+);
+```
+
+HR salaries are:
+
+```
+45000, 40000
+```
+
+The condition is:
+
+```
+salary > 45000 OR salary > 40000
+```
+
+It is enough for the salary to be greater than at least one HR salary.
+
+Output:
+
+| name  | salary |
+| ----- | ------ |
+| Ravi  | 60000  |
+| Arjun | 55000  |
+| Sneha | 65000  |
+| Meera | 75000  |
+
+### **ALL**
+
+ALL means the comparison must be TRUE for every value returned by the subquery.
+
+```
+SELECT *
+FROM Employees
+WHERE salary > ALL (
+    SELECT salary
+    FROM Employees
+    WHERE department = 'HR'
+);
+```
+
+The condition becomes:
+
+```
+salary > 45000 AND salary > 40000
+```
+
+The salary must be greater than both HR salaries.
+
+Output is again Ravi, Arjun, Sneha and Meera.
+
+In this example, ANY and ALL produce the same result because the highest HR salary is 45000 and every qualifying employee earns more than that.
+
+Let's make the distinction clearer.
+
+| Salary | Greater than ANY (45000, 40000) | Greater than ALL (45000, 40000) |
+| ------ | ------------------------------- | ------------------------------- |
+| 50000  | TRUE                            | TRUE                            |
+| 43000  | TRUE                            | FALSE                           |
+| 40000  | FALSE                           | FALSE                           |
+| 60000  | TRUE                            | TRUE                            |
+
+Remember:
+
+- `> ANY` means greater than at least one value.
+- `> ALL` means greater than every value.
+
+With an empty subquery result, ANY evaluates to FALSE and ALL evaluates to TRUE under SQL's quantified comparison rules.
+
+## **Subquery vs JOIN**
+
+Both can solve similar problems, but their structure differs.
+
+Find employees belonging to Engineering.
+
+Using a JOIN:
+
+```
+SELECT E.name
+FROM Employees E
+JOIN Departments D
+ON E.department_id = D.department_id
+WHERE D.department_name = 'Engineering';
+```
+
+Using a subquery:
+
+```
+SELECT name
+FROM Employees
+WHERE department_id = (
+    SELECT department_id
+    FROM Departments
+    WHERE department_name = 'Engineering'
+);
+```
+
+Both return the Engineering employees, assuming department_name is unique.
+
+Use JOIN when you need columns from multiple tables. Use a subquery when the result of one query naturally acts as a condition or input for another.
+
+## **Solved interview questions**
+
+**What is a subquery?**
+
+A query nested inside another SQL query.
+
+**What is the difference between a scalar and multi-row subquery?**
+
+A scalar subquery returns one value. A multi-row subquery returns multiple rows.
+
+**What is a correlated subquery?**
+
+A subquery that references a column from the outer query.
+
+**Does a correlated subquery always execute separately for every outer row?**
+
+Not necessarily. That is a useful conceptual way to understand it, but the database optimizer might transform it into a different execution plan.
+
+**What is the difference between IN and EXISTS?**
+
+IN checks value membership. EXISTS checks whether a matching row exists.
+
+**What is the difference between ANY and ALL?**
+
+ANY requires at least one comparison to be TRUE. ALL requires every comparison to be TRUE.
+
+**Why is NOT IN dangerous when a subquery returns NULL?**
+
+Because SQL's three-valued logic can make the comparison UNKNOWN, preventing expected rows from being returned. NOT EXISTS is often a safer alternative.
+
+## **Important interview queries**
+
+### **Find the second-highest distinct salary**
+
+```
+SELECT MAX(salary)
+FROM Employees
+WHERE salary < (
+    SELECT MAX(salary)
+    FROM Employees
+);
+```
+
+Explanation:
+
+- Inner query finds the highest salary.
+- Outer query finds the maximum salary below it.
+
+### **Find employees earning more than their department average**
+
+```
+SELECT E.name, E.salary, E.department
+FROM Employees E
+WHERE E.salary > (
+    SELECT AVG(E2.salary)
+    FROM Employees E2
+    WHERE E2.department = E.department
+);
+```
+
+### **Find departments that have at least one employee**
+
+```
+SELECT *
+FROM Departments D
+WHERE EXISTS (
+    SELECT 1
+    FROM Employees E
+    WHERE E.department_id = D.department_id
+);
+```
+
+### **Find employees who do not belong to any valid department**
+
+```
+SELECT *
+FROM Employees E
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM Departments D
+    WHERE D.department_id = E.department_id
+);
+```
+
+## **Revision**
+
+| Concept             | Meaning                         |
+| ------------------- | ------------------------------- |
+| Subquery            | Query inside another query      |
+| Scalar subquery     | Returns one value               |
+| Multi-row subquery  | Returns multiple rows           |
+| Correlated subquery | Depends on outer query          |
+| IN                  | Checks value membership         |
+| EXISTS              | Checks row existence            |
+| NOT EXISTS          | Checks absence of matching rows |
+| ANY                 | At least one comparison is TRUE |
+| ALL                 | Every comparison is TRUE        |
+
+## **DBMS: SQL Set Operations**
+
+Set operations combine the results of two or more SELECT queries into one result.
+
+For example, suppose you have two employee tables:
+
+- `CurrentEmployees`: employees currently working in the company.
+- `FormerEmployees`: employees who left the company.
+
+You want to combine their records. Set operations help you do this.
+
+### **Rules for set operations**
+
+Before combining query results, SQL checks a few conditions:
+
+- Both SELECT queries must return the same number of columns.
+- Corresponding columns must have compatible data types.
+- Columns must appear in the same order.
+- The column names in the final output generally come from the first SELECT query.
+
+Consider these tables.
+
+**CurrentEmployees**
+
+| employee_id | name  |
+| ----------- | ----- |
+| 101         | Ravi  |
+| 102         | Priya |
+| 103         | Arjun |
+
+**FormerEmployees**
+
+| employee_id | name  |
+| ----------- | ----- |
+| 102         | Priya |
+| 104         | Sneha |
+| 105         | Kiran |
+
+Notice that Priya appears in both tables.
+
+## **UNION**
+
+UNION combines results and removes duplicate rows.
+
+```
+SELECT employee_id, name
+FROM CurrentEmployees
+
+UNION
+
+SELECT employee_id, name
+FROM FormerEmployees;
+```
+
+Output:
+
+| employee_id | name  |
+| ----------- | ----- |
+| 101         | Ravi  |
+| 102         | Priya |
+| 103         | Arjun |
+| 104         | Sneha |
+| 105         | Kiran |
+
+Priya appears only once.
+
+Important: UNION removes duplicate rows based on the entire selected row, not only one column.
+
+For example, these are different rows:
+
+| employee_id | name  |
+| ----------- | ----- |
+| 102         | Priya |
+| 110         | Priya |
+
+Both remain in the UNION result because the complete rows differ.
+
+## **UNION ALL**
+
+UNION ALL combines results without removing duplicates.
+
+```
+SELECT employee_id, name
+FROM CurrentEmployees
+
+UNION ALL
+
+SELECT employee_id, name
+FROM FormerEmployees;
+```
+
+Output:
+
+| employee_id | name  |
+| ----------- | ----- |
+| 101         | Ravi  |
+| 102         | Priya |
+| 103         | Arjun |
+| 102         | Priya |
+| 104         | Sneha |
+| 105         | Kiran |
+
+Priya appears twice.
+
+### **UNION vs UNION ALL**
+
+| UNION                            | UNION ALL                                                 |
+| -------------------------------- | --------------------------------------------------------- |
+| Removes duplicate rows           | Keeps duplicate rows                                      |
+| Performs duplicate elimination   | Does not perform duplicate elimination                    |
+| Often requires more processing   | Often requires less processing                            |
+| Use when you need unique results | Use when duplicates are meaningful or should be preserved |
+
+Interview point: UNION ALL is often faster because the database does not need to eliminate duplicates. Actual performance depends on the database and execution plan.
+
+## **INTERSECT**
+
+INTERSECT returns only rows that appear in both query results.
+
+```
+SELECT employee_id, name
+FROM CurrentEmployees
+
+INTERSECT
+
+SELECT employee_id, name
+FROM FormerEmployees;
+```
+
+Output:
+
+| employee_id | name  |
+| ----------- | ----- |
+| 102         | Priya |
+
+Priya is the only complete row present in both results.
+
+Think of it as finding the common records.
+
+**Set relationship**
+
+The overlapping area represents the INTERSECT result.
+
+Note: INTERSECT is supported by PostgreSQL, SQL Server and Oracle. MySQL 8.0.31 and later also support it.
+
+## **EXCEPT**
+
+EXCEPT returns rows from the first query that do not appear in the second query.
+
+```
+SELECT employee_id, name
+FROM CurrentEmployees
+
+EXCEPT
+
+SELECT employee_id, name
+FROM FormerEmployees;
+```
+
+Output:
+
+| employee_id | name  |
+| ----------- | ----- |
+| 101         | Ravi  |
+| 103         | Arjun |
+
+These employees appear in CurrentEmployees but not in FormerEmployees.
+
+The order matters.
+
+Reverse the queries:
+
+```
+SELECT employee_id, name
+FROM FormerEmployees
+
+EXCEPT
+
+SELECT employee_id, name
+FROM CurrentEmployees;
+```
+
+Output:
+
+| employee_id | name  |
+| ----------- | ----- |
+| 104         | Sneha |
+| 105         | Kiran |
+
+The result changes because EXCEPT is directional.
+
+**Oracle terminology:** Oracle uses `MINUS` for this operation.
+
+## **Visual comparison**
+
+Using our two employee tables:
+
+| Operation             | Result                                  |
+| --------------------- | --------------------------------------- |
+| UNION                 | Ravi, Priya, Arjun, Sneha, Kiran        |
+| UNION ALL             | Ravi, Priya, Arjun, Priya, Sneha, Kiran |
+| INTERSECT             | Priya                                   |
+| Current EXCEPT Former | Ravi, Arjun                             |
+| Former EXCEPT Current | Sneha, Kiran                            |
+
+## **ORDER BY with set operations**
+
+You can sort the final combined result.
+
+```
+SELECT employee_id, name
+FROM CurrentEmployees
+
+UNION
+
+SELECT employee_id, name
+FROM FormerEmployees
+
+ORDER BY name ASC;
+```
+
+This sorts the combined result alphabetically.
+
+In general, put ORDER BY at the end of the complete set-operation query. If you need to sort individual parts, use subqueries or derived tables.
+
+## **Can we use WHERE with set operations?**
+
+Yes. Each SELECT query can have its own WHERE clause.
+
+Example: Combine employees with salaries above 50000 from two tables.
+
+```
+SELECT employee_id, name
+FROM CurrentEmployees
+WHERE salary > 50000
+
+UNION
+
+SELECT employee_id, name
+FROM FormerEmployees
+WHERE salary > 50000;
+```
+
+Each query filters its own rows before the results are combined.
+
+## **Set operations vs JOIN**
+
+This is a common interview distinction.
+
+JOIN combines columns from different tables by matching related rows.
+
+Set operations combine rows from different query results.
+
+| JOIN                                    | Set operations                                |
+| --------------------------------------- | --------------------------------------------- |
+| Combines columns horizontally           | Combines rows vertically                      |
+| Uses matching conditions such as ON     | Uses compatible SELECT results                |
+| Can return columns from multiple tables | Returns corresponding columns from each query |
+| Example: Employee with department name  | Example: Current and former employees         |
+
+Example of JOIN:
+
+```
+SELECT E.name, D.department_name
+FROM Employees E
+JOIN Departments D
+ON E.department_id = D.department_id;
+```
+
+Example of UNION:
+
+```
+SELECT name FROM CurrentEmployees
+UNION
+SELECT name FROM FormerEmployees;
+```
+
+## **Solved interview questions**
+
+**What is the difference between UNION and UNION ALL?**
+
+UNION removes duplicate rows. UNION ALL preserves them.
+
+**Does UNION remove duplicates based on one column or all selected columns?**
+
+It compares the entire selected row.
+
+**What happens if the two SELECT queries return different numbers of columns?**
+
+The database raises an error because the results are incompatible.
+
+**Does INTERSECT return duplicate rows?**
+
+By default, no. It returns distinct common rows. Some databases support `INTERSECT ALL` to preserve duplicate occurrences.
+
+**Is EXCEPT order-dependent?**
+
+Yes. `A EXCEPT B` differs from `B EXCEPT A`.
+
+**Can set operations combine tables with different column names?**
+
+Yes. Corresponding columns need compatible data types and positions, not identical names.
+
+**Which operation is generally faster, UNION or UNION ALL?**
+
+UNION ALL often requires less work because it does not eliminate duplicates.
+
+## **More solved SQL problems**
+
+### **Find employees appearing in both tables**
+
+```
+SELECT employee_id
+FROM CurrentEmployees
+
+INTERSECT
+
+SELECT employee_id
+FROM FormerEmployees;
+```
+
+### **Find employees appearing only in the current table**
+
+```
+SELECT employee_id
+FROM CurrentEmployees
+
+EXCEPT
+
+SELECT employee_id
+FROM FormerEmployees;
+```
+
+### **Combine customer email lists without duplicates**
+
+```
+SELECT email
+FROM Customers_2025
+
+UNION
+
+SELECT email
+FROM Customers_2026;
+```
+
+### **Combine sales records while preserving every occurrence**
+
+```
+SELECT product_id, amount
+FROM Sales_January
+
+UNION ALL
+
+SELECT product_id, amount
+FROM Sales_February;
+```
+
+This preserves repeated transactions, which matters when each row represents a separate sale.
+
+## **Quick revision**
+
+| Operation | Purpose                                   | Removes duplicates? |
+| --------- | ----------------------------------------- | ------------------- |
+| UNION     | Combines results                          | Yes                 |
+| UNION ALL | Combines results                          | No                  |
+| INTERSECT | Finds common rows                         | Yes, by default     |
+| EXCEPT    | Finds rows in first result but not second | Yes, by default     |
+| MINUS     | Oracle equivalent of EXCEPT               | Yes, by default     |
+
+## **DBMS: Database Normalization**
+
+Normalization is one of the most important DBMS topics for technical interviews.
+
+It helps you design databases without unnecessary data duplication.
+
+Let's understand it from the beginning.
+
+### **What is normalization?**
+
+Normalization is the process of organizing database tables to:
+
+- Reduce duplicate data.
+- Prevent data inconsistencies.
+- Improve data integrity.
+- Make insertions, updates and deletions safer.
+
+Consider this table:
+
+| student_id | student_name | course_id | course_name | instructor |
+| ---------- | ------------ | --------- | ----------- | ---------- |
+| 1          | Ravi         | C101      | Java        | Kumar      |
+| 2          | Priya        | C102      | Python      | Meena      |
+| 3          | Arjun        | C101      | Java        | Kumar      |
+| 4          | Sneha        | C103      | SQL         | Kumar      |
+
+Notice that Java and Kumar appear more than once.
+
+This creates unnecessary duplication.
+
+Suppose the instructor's name changes from Kumar to Kiran. You must update every row containing Kumar.
+
+If you miss one row, your database becomes inconsistent.
+
+Normalization helps prevent such problems.
+
+## **Database anomalies**
+
+Before learning normal forms, understand three problems caused by poorly designed tables.
+
+### **Update anomaly**
+
+The same information appears in multiple rows.
+
+If Kumar changes his name to Kiran, you must update every occurrence.
+
+If one row remains unchanged, the database contains inconsistent information.
+
+### **Insertion anomaly**
+
+You cannot insert certain information without inserting unrelated information.
+
+For example, suppose you want to add a new course, C104, but no student has enrolled yet.
+
+In a combined student-course table, you might be forced to insert NULL values for student details.
+
+This is an insertion anomaly.
+
+### **Deletion anomaly**
+
+Deleting one record accidentally removes other useful information.
+
+Suppose Sneha is the only student enrolled in SQL.
+
+If you delete Sneha's enrollment row, you also lose the only record of the SQL course and its instructor.
+
+This is a deletion anomaly.
+
+**Three database anomalies**
+
+**Update anomaly**
+
+The same fact needs multiple updates.
+
+**Insertion anomaly**
+
+You cannot add one fact independently.
+
+**Deletion anomaly**
+
+Deleting one fact removes another useful fact.
+
+## **Functional dependency**
+
+Functional dependency is the foundation of normalization.
+
+Suppose you have:
+
+| employee_id | employee_name | department  |
+| ----------- | ------------- | ----------- |
+| 101         | Ravi          | Engineering |
+| 102         | Priya         | HR          |
+| 103         | Arjun         | Engineering |
+
+Every employee ID identifies exactly one employee name and one department.
+
+We write:
+
+employee_id -> employee_name
+
+employee_id -> department
+
+The arrow means "determines".
+
+In simple words:
+
+If you know the employee ID, you know the employee's name and department.
+
+Here:
+
+- employee_id is the determinant.
+- employee_name and department are dependent attributes.
+
+Another example:
+
+| course_id | course_name | instructor |
+| --------- | ----------- | ---------- |
+| C101      | Java        | Kumar      |
+| C102      | Python      | Meena      |
+| C103      | SQL         | Kumar      |
+
+We can write:
+
+course_id -> course_name, instructor
+
+A course ID determines its course name and instructor, assuming each course has one instructor.
+
+### **Important functional dependency rules**
+
+Consider these examples:
+
+- `employee_id → employee_name`: valid if employee IDs are unique.
+- `course_id → instructor`: valid if each course has one instructor.
+- `employee_name → employee_id`: not necessarily valid because two employees might share a name.
+
+A functional dependency is based on the data model's rules, not merely the values you happen to see in a small sample.
+
+## **First Normal Form (1NF)**
+
+A table is in First Normal Form when:
+
+- Every cell contains a single atomic value.
+- There are no repeating groups or arrays inside a column.
+- Each row can be identified uniquely.
+
+Consider this table:
+
+| student_id | student_name | phone_numbers          |
+| ---------- | ------------ | ---------------------- |
+| 1          | Ravi         | 9876543210, 9123456780 |
+| 2          | Priya        | 9988776655             |
+
+The phone_numbers column contains multiple values in one cell.
+
+This violates 1NF.
+
+### **Convert it into 1NF**
+
+One approach is to create a separate row for each phone number.
+
+| student_id | student_name | phone_number |
+| ---------- | ------------ | ------------ |
+| 1          | Ravi         | 9876543210   |
+| 1          | Ravi         | 9123456780   |
+| 2          | Priya        | 9988776655   |
+
+Now each cell contains one value.
+
+However, this design repeats student information. We can improve it by separating the data into two tables.
+
+**Students**
+
+| student_id | student_name |
+| ---------- | ------------ |
+| 1          | Ravi         |
+| 2          | Priya        |
+
+**StudentPhones**
+
+| student_id | phone_number |
+| ---------- | ------------ |
+| 1          | 9876543210   |
+| 1          | 9123456780   |
+| 2          | 9988776655   |
+
+The `student_id` in StudentPhones is a foreign key referencing Students.
+
+This design avoids repeating the student's name for every phone number.
+
+## **Second Normal Form (2NF)**
+
+A table is in Second Normal Form when:
+
+- It is already in 1NF.
+- Every non-key attribute depends on the whole candidate key, not just part of a composite candidate key.
+
+The second rule is important.
+
+First understand a composite key.
+
+A composite key uses two or more columns together to identify a row.
+
+Consider this table:
+
+**StudentCourses**
+
+| student_id | course_id | student_name | course_name | marks |
+| ---------- | --------- | ------------ | ----------- | ----- |
+| 1          | C101      | Ravi         | Java        | 85    |
+| 1          | C102      | Ravi         | Python      | 90    |
+| 2          | C101      | Priya        | Java        | 78    |
+
+Assume a student can enroll in multiple courses, and each student-course combination is unique.
+
+The composite primary key is:
+
+(student_id, course_id)
+
+Now examine the dependencies:
+
+student_id -> student_name
+
+course_id -> course_name
+
+(student_id, course_id) -> marks
+
+Here is the problem:
+
+- student_name depends only on student_id.
+- course_name depends only on course_id.
+- marks depends on the complete composite key.
+
+The first two are called partial dependencies.
+
+They violate 2NF.
+
+### **Convert the table into 2NF**
+
+Separate the information into three tables.
+
+**Students**
+
+| student_id | student_name |
+| ---------- | ------------ |
+| 1          | Ravi         |
+| 2          | Priya        |
+
+**Courses**
+
+| course_id | course_name |
+| --------- | ----------- |
+| C101      | Java        |
+| C102      | Python      |
+
+**StudentCourses**
+
+| student_id | course_id | marks |
+| ---------- | --------- | ----- |
+| 1          | C101      | 85    |
+| 1          | C102      | 90    |
+| 2          | C101      | 78    |
+
+Now:
+
+- Student name depends on student_id.
+- Course name depends on course_id.
+- Marks depend on both student_id and course_id.
+
+The partial dependencies are removed.
+
+Important: If a table has no composite candidate key, it cannot have a partial dependency on part of such a key. If it is already in 1NF, it satisfies 2NF.
+
+## **Third Normal Form (3NF)**
+
+A table is in Third Normal Form when:
+
+- It is already in 2NF.
+- It has no transitive dependency of a non-key attribute on a candidate key.
+
+Let's understand transitive dependency.
+
+Consider this table:
+
+| employee_id | employee_name | department_id | department_name |
+| ----------- | ------------- | ------------- | --------------- |
+| 101         | Ravi          | 10            | Engineering     |
+| 102         | Priya         | 20            | HR              |
+| 103         | Arjun         | 10            | Engineering     |
+
+Dependencies:
+
+employee_id -> department_id
+
+department_id -> department_name
+
+Therefore:
+
+employee_id -> departmen_name
+
+through department_id.
+
+This is a transitive dependency.
+
+The employee ID determines the department name indirectly through department_id.
+
+The department name belongs to the department, not to the employee. Repeating it for every employee creates duplication.
+
+### **Convert it into 3NF**
+
+Create two tables.
+
+**Employees**
+
+| employee_id | employee_name | department_id |
+| ----------- | ------------- | ------------- |
+| 101         | Ravi          | 10            |
+| 102         | Priya         | 20            |
+| 103         | Arjun         | 10            |
+
+**Departments**
+
+| department_id | department_name |
+| ------------- | --------------- |
+| 10            | Engineering     |
+| 20            | HR              |
+
+Now department_name is stored once in the Departments table.
+
+The Employees table references it using department_id.
+
+This removes the transitive dependency.
+
+### **Difference between 2NF and 3NF**
+
+| 2NF                                                  | 3NF                                                                       |
+| ---------------------------------------------------- | ------------------------------------------------------------------------- |
+| Removes partial dependencies                         | Removes transitive dependencies                                           |
+| Relevant when a candidate key is composite           | Relevant to dependencies through non-key attributes                       |
+| Non-key attributes depend on the whole candidate key | Non-key attributes depend on candidate keys without transitive dependency |
+
+## **Boyce-Codd Normal Form (BCNF)**
+
+BCNF is a stricter version of 3NF.
+
+A table is in BCNF when:
+
+For every non-trivial functional dependency:
+
+X -> Y
+
+X must be a super key.
+
+In simple terms:
+
+Every determinant must be a super key.
+
+Let's use an example.
+
+Consider this table:
+
+| student | course | instructor |
+| ------- | ------ | ---------- |
+| Ravi    | Java   | Kumar      |
+| Priya   | Java   | Kumar      |
+| Ravi    | Python | Meena      |
+
+Assume these rules:
+
+- A student can take multiple courses.
+- Each instructor teaches exactly one course.
+- A course can have multiple instructors.
+- Each student has one instructor for each course.
+
+Functional dependencies:
+
+(student, course) -> instructor
+
+instructor -> course
+
+Candidate keys are:
+
+- `(student, course)`
+- `(student, instructor)`
+
+Why is `(student, instructor)` a candidate key?
+
+Because the instructor determines the course. Knowing the student and instructor therefore determines the complete row.
+
+Now look at:
+
+instructor -> course
+
+The instructor determines the course, but instructor alone is not a super key because multiple students can have the same instructor.
+
+Therefore, this dependency violates BCNF.
+
+### **Convert it into BCNF**
+
+Decompose the table into two tables.
+
+**InstructorCourses**
+
+| instructor | course |
+| ---------- | ------ |
+| Kumar      | Java   |
+| Meena      | Python |
+
+**StudentInstructors**
+
+| student | instructor |
+| ------- | ---------- |
+| Ravi    | Kumar      |
+| Priya   | Kumar      |
+| Ravi    | Meena      |
+
+Now the instructor determines the course in InstructorCourses, where instructor is the key.
+
+In StudentInstructors, the pair `(student, instructor)` identifies a row.
+
+This decomposition satisfies BCNF under the stated dependencies.
+
+## **Normal Forms comparison**
+
+| Normal Form | Main requirement                                                          |
+| ----------- | ------------------------------------------------------------------------- |
+| 1NF         | Atomic values, no repeating groups                                        |
+| 2NF         | 1NF and no partial dependency of non-key attributes on a candidate key    |
+| 3NF         | 2NF and no transitive dependency of non-key attributes on a candidate key |
+| BCNF        | Every determinant of a non-trivial functional dependency is a super key   |
+
+A useful memory aid:
+
+- 1NF: One value per cell.
+- 2NF: Depend on the whole key.
+- 3NF: Depend on the key, not on another non-key attribute.
+- BCNF: Every determinant must be a super key.
+
+## **Denormalization**
+
+Normalization reduces duplication. But sometimes highly normalized databases require many JOINs to retrieve information.
+
+Denormalization deliberately introduces some redundancy to improve read performance or simplify queries.
+
+Example:
+
+A reporting table stores:
+
+| order_id | customer_name | product_name | amount |
+| -------- | ------------- | ------------ | ------ |
+| 501      | Ravi          | Laptop       | 60000  |
+| 502      | Ravi          | Mouse        | 1000   |
+
+Customer information might already exist in a separate Customers table.
+
+The reporting table repeats customer_name to make reporting queries simpler.
+
+This is denormalization.
+
+Trade-off:
+
+| Normalization                           | Denormalization                                     |
+| --------------------------------------- | --------------------------------------------------- |
+| Reduces redundancy                      | Allows controlled redundancy                        |
+| Improves consistency                    | Requires careful synchronization                    |
+| Often needs more JOINs                  | Often simplifies read queries                       |
+| Good for maintaining transactional data | Often useful for reporting and read-heavy workloads |
+
+Denormalization should be a deliberate design decision, not a default.
+
+## **Solved interview questions**
+
+**Why do we normalize databases?**
+
+To reduce redundant data and prevent insertion, update and deletion anomalies.
+
+**What is a functional dependency?**
+
+A relationship where one attribute or group of attributes determines another attribute or group of attributes.
+
+**What is a partial dependency?**
+
+A non-key attribute depends on only part of a composite candidate key.
+
+**What is a transitive dependency?**
+
+A dependency where a key determines a non-key attribute through another attribute.
+
+**Can a table be in 3NF but not BCNF?**
+
+Yes. BCNF is stricter than 3NF. The instructor-course example above demonstrates this.
+
+**Does normalization always improve performance?**
+
+No. It improves data organization and consistency. It might increase JOINs, so some systems use controlled denormalization for read performance.
+
+**What is the difference between 3NF and BCNF?**
+
+3NF allows certain dependencies where the dependent attribute is prime, meaning it belongs to at least one candidate key. BCNF requires every determinant to be a super key.
+
+## **Final revision example**
+
+Suppose you have this table:
+
+| order_id | customer_id | customer_name | product_id | product_name |
+| -------- | ----------- | ------------- | ---------- | ------------ |
+| 501      | 10          | Ravi          | 201        | Laptop       |
+| 502      | 10          | Ravi          | 202        | Mouse        |
+| 503      | 20          | Priya         | 201        | Laptop       |
+
+A more normalized design separates the information.
+
+**Customers**
+
+| customer_id | customer_name |
+| ----------- | ------------- |
+| 10          | Ravi          |
+| 20          | Priya         |
+
+**Products**
+
+| product_id | product_name |
+| ---------- | ------------ |
+| 201        | Laptop       |
+| 202        | Mouse        |
+
+**Orders**
+
+| order_id | customer_id |
+| -------- | ----------- |
+| 501      | 10          |
+| 502      | 10          |
+| 503      | 20          |
+
+**OrderItems**
+
+| order_id | product_id |
+| -------- | ---------- |
+| 501      | 201        |
+| 502      | 202        |
+| 503      | 201        |
+
+This design stores customer and product information separately. Orders reference customers, and OrderItems connect orders with products.
+
+In a real order system, OrderItems would also store fields such as quantity and price at the time of purchase.
+
+## **DBMS: Transactions and ACID Properties**
+
+Transactions are a core DBMS concept. They are especially important in banking, payment systems, e-commerce and other applications where data must remain correct.
+
+### **What is a database transaction?**
+
+A transaction is a group of database operations treated as one logical unit of work.
+
+Consider a bank transfer.
+
+Ravi wants to transfer ₹5,000 to Priya.
+
+The database must perform two operations:
+
+- Deduct ₹5,000 from Ravi's account.
+- Add ₹5,000 to Priya's account.
+
+Suppose Ravi has ₹20,000 and Priya has ₹10,000.
+
+Before the transfer:
+
+| Account | Balance |
+| ------- | ------- |
+| Ravi    | ₹20,000 |
+| Priya   | ₹10,000 |
+| Total   | ₹30,000 |
+
+After the transfer:
+
+| Account | Balance |
+| ------- | ------- |
+| Ravi    | ₹15,000 |
+| Priya   | ₹15,000 |
+| Total   | ₹30,000 |
+
+The total money remains ₹30,000.
+
+But what if the database deducts ₹5,000 from Ravi and then crashes before adding it to Priya?
+
+Ravi loses ₹5,000, but Priya receives nothing.
+
+This is an inconsistent result.
+
+A transaction ensures that both operations succeed together or neither operation takes effect.
+
+## **SQL transaction example**
+
+Assume we have an Accounts table.
+
+| account_id | account_holder | balance |
+| ---------- | -------------- | ------- |
+| 101        | Ravi           | 20000   |
+| 102        | Priya          | 10000   |
+
+A transaction looks like this:
+
+```
+BEGIN TRANSACTION;
+
+UPDATE Accounts
+SET balance = balance - 5000
+WHERE account_id = 101;
+
+UPDATE Accounts
+SET balance = balance + 5000
+WHERE account_id = 102;
+
+COMMIT;
+```
+
+What happens?
+
+- `BEGIN TRANSACTION` starts the transaction.
+- First UPDATE deducts ₹5,000.
+- Second UPDATE adds ₹5,000.
+- `COMMIT` permanently commits the transaction.
+
+If an error occurs before the commit, the application or database can roll back the transaction.
+
+```
+ROLLBACK;
+```
+
+This cancels the uncommitted changes.
+
+Syntax note: PostgreSQL and SQL Server support `BEGIN TRANSACTION`. MySQL commonly uses `START TRANSACTION`. PostgreSQL also accepts `BEGIN`.
+
+## **ACID properties**
+
+ACID represents four properties that help transactions remain reliable.
+
+# **ACID**
+
+# **A**
+
+**Atomicity**
+
+All operations succeed or none do.
+
+# **C**
+
+**Consistency**
+
+The database moves from one valid state to another.
+
+# **I**
+
+**Isolation**
+
+Concurrent transactions do not interfere improperly.
+
+# **D**
+
+**Durability**
+
+Committed changes survive failures.
+
+Let's understand each property.
+
+### **Atomicity**
+
+Atomicity means a transaction is treated as one indivisible unit.
+
+Either all its operations succeed or none of them take effect.
+
+Example:
+
+```
+BEGIN TRANSACTION;
+
+UPDATE Accounts
+SET balance = balance - 5000
+WHERE account_id = 101;
+
+UPDATE Accounts
+SET balance = balance + 5000
+WHERE account_id = 102;
+
+COMMIT;
+```
+
+Suppose the first UPDATE succeeds, but the second UPDATE fails.
+
+The transaction must not leave Ravi's account with a reduced balance.
+
+The transaction is rolled back.
+
+This protects the transfer from partial completion.
+
+Remember:
+
+Atomicity = All or nothing.
+
+### **Consistency**
+
+Consistency means every successfully committed transaction preserves the database's defined integrity rules.
+
+Suppose the database requires account balances to remain non-negative.
+
+We can enforce this with a CHECK constraint:
+
+```
+CREATE TABLE Accounts (
+    account_id INT PRIMARY KEY,
+    account_holder VARCHAR(100),
+    balance DECIMAL(12, 2) CHECK (balance >= 0)
+);
+```
+
+Now consider an attempt to reduce Ravi's balance from ₹2,000 to ₹7,000.
+
+```
+UPDATE Accounts
+SET balance = balance - 7000
+WHERE account_id = 101;
+```
+
+The resulting balance would be negative.
+
+The CHECK constraint rejects the update.
+
+Consistency means the database must preserve its declared rules before and after a successful transaction.
+
+Remember:
+
+Consistency = Valid state to valid state.
+
+### **Isolation**
+
+Isolation controls how concurrent transactions interact.
+
+Suppose two users access the same bank account at almost the same time.
+
+The database must prevent their operations from producing incorrect results.
+
+Consider this situation:
+
+- Ravi's balance is ₹10,000.
+- Transaction T1 reads ₹10,000.
+- Transaction T2 also reads ₹10,000.
+- T1 withdraws ₹3,000.
+- T2 withdraws ₹2,000.
+
+If both transactions independently calculate from the original balance and overwrite each other's results, one withdrawal might be lost.
+
+This is called a lost update.
+
+Isolation mechanisms such as locks and MVCC help prevent such problems.
+
+We'll study these mechanisms in detail in the next concurrency-control lesson.
+
+Remember:
+
+Isolation = Concurrent transactions behave safely.
+
+### **Durability**
+
+Durability means once a transaction commits successfully, its changes survive a system crash or restart.
+
+Suppose Ravi transfers ₹5,000 to Priya.
+
+The database confirms COMMIT.
+
+Immediately afterward, the server crashes.
+
+After recovery, the committed transfer must still be reflected in the database.
+
+Database systems use mechanisms such as transaction logs and recovery procedures to provide durability.
+
+Remember:
+
+Durability = Committed means permanent, even after a crash.
+
+## **Transaction states**
+
+A transaction moves through different states during its execution.
+
+## **Transaction lifecycle**
+
+**Active**
+
+Transaction is executing
+
+**Partially committed**
+
+Final statement has executed
+
+**Committed**
+
+Transaction successfully completed
+
+Failure path:
+
+**Active or partially committed**
+
+**Failed**
+
+An error or failure occurs
+
+**Aborted**
+
+Changes are rolled back
+
+There are five commonly discussed states:
+
+| State               | Meaning                                                          |
+| ------------------- | ---------------------------------------------------------------- |
+| Active              | Transaction is executing                                         |
+| Partially committed | Last statement has executed, but commit is not yet fully secured |
+| Committed           | Transaction completed successfully                               |
+| Failed              | Transaction cannot continue                                      |
+| Aborted             | Transaction has been rolled back                                 |
+
+A transaction that is aborted might be restarted or terminated.
+
+## **COMMIT, ROLLBACK and SAVEPOINT**
+
+These are important SQL transaction commands.
+
+### **COMMIT**
+
+Saves the transaction's changes.
+
+```
+BEGIN TRANSACTION;
+
+UPDATE Accounts
+SET balance = balance - 1000
+WHERE account_id = 101;
+
+COMMIT;
+```
+
+The change is committed.
+
+### **ROLLBACK**
+
+Cancels uncommitted transaction changes.
+
+```
+BEGIN TRANSACTION;
+
+UPDATE Accounts
+SET balance = balance - 1000
+WHERE account_id = 101;
+
+ROLLBACK;
+```
+
+The balance returns to its previous value, assuming the update was part of the uncommitted transaction.
+
+### **SAVEPOINT**
+
+Creates a point inside a transaction to which you can roll back.
+
+```
+BEGIN TRANSACTION;
+
+UPDATE Accounts
+SET balance = balance - 1000
+WHERE account_id = 101;
+
+SAVEPOINT first_update;
+
+UPDATE Accounts
+SET balance = balance + 1000
+WHERE account_id = 102;
+
+ROLLBACK TO SAVEPOINT first_update;
+
+COMMIT;
+```
+
+What happens?
+
+- First UPDATE deducts ₹1,000 from account 101.
+- A savepoint is created.
+- Second UPDATE adds ₹1,000 to account 102.
+- Rollback to the savepoint cancels the second UPDATE.
+- COMMIT preserves the first UPDATE.
+
+Final result: account 101 loses ₹1,000, while account 102 remains unchanged.
+
+Note: Transaction syntax and savepoint behavior vary slightly by database. The example illustrates standard savepoint behavior.
+
+## **Autocommit**
+
+Many database clients enable autocommit by default.
+
+Autocommit means each individual SQL statement is committed automatically when it succeeds, unless you explicitly start a transaction.
+
+Example:
+
+```
+UPDATE Accounts
+SET balance = balance - 1000
+WHERE account_id = 101;
+```
+
+With autocommit enabled, this statement commits automatically.
+
+If you need multiple statements to succeed together, use an explicit transaction.
+
+## **Nested transactions and savepoints**
+
+A common interview question:
+
+Are nested transactions and savepoints the same?
+
+No.
+
+A savepoint lets you roll back part of a transaction without rolling back everything.
+
+True independently committed nested transactions are not supported in the same way by many relational databases. Some systems offer nested transaction-like features, but their semantics differ.
+
+For most SQL interview questions, understand SAVEPOINT first.
+
+## **Solved interview scenarios**
+
+### **Scenario: A banking transfer fails halfway**
+
+Ravi's account is debited, but the server crashes before Priya's account is credited.
+
+Which ACID property addresses this?
+
+Answer: Atomicity.
+
+The transaction must not leave a partial transfer committed. Recovery mechanisms help restore the transaction to a consistent state.
+
+### **Scenario: A committed payment disappears after a restart**
+
+Which ACID property is violated?
+
+Answer: Durability.
+
+A committed payment must survive a crash.
+
+### **Scenario: Two users update the same account simultaneously**
+
+Which ACID property is relevant?
+
+Answer: Isolation.
+
+The database must control concurrent operations to avoid incorrect results.
+
+### **Scenario: An account balance becomes negative despite a non-negative balance rule**
+
+Which ACID property is violated?
+
+Answer: Consistency.
+
+The transaction failed to preserve a database integrity constraint.
+
+### **Scenario: A transaction updates two tables, but only one update succeeds**
+
+Which ACID property is relevant?
+
+Answer: Atomicity.
+
+Both updates must succeed together or be rolled back.
+
+## **ACID vs transaction commands**
+
+Do not confuse ACID properties with SQL commands.
+
+| ACID property | What it guarantees                 |
+| ------------- | ---------------------------------- |
+| Atomicity     | All operations or none             |
+| Consistency   | Integrity rules remain satisfied   |
+| Isolation     | Safe concurrent execution          |
+| Durability    | Committed changes survive failures |
+
+| SQL command               | Purpose                           |
+| ------------------------- | --------------------------------- |
+| BEGIN / START TRANSACTION | Starts a transaction              |
+| COMMIT                    | Commits changes                   |
+| ROLLBACK                  | Cancels uncommitted changes       |
+| SAVEPOINT                 | Creates a rollback point          |
+| ROLLBACK TO SAVEPOINT     | Cancels changes after a savepoint |
+
+## **Quick interview revision**
+
+- A transaction is a logical unit of database work.
+- ACID stands for Atomicity, Consistency, Isolation and Durability.
+- COMMIT saves transaction changes.
+- ROLLBACK cancels uncommitted changes.
+- SAVEPOINT allows partial rollback.
+- Autocommit commits individual successful statements automatically.
+- Isolation handles concurrency problems.
+- Transaction logs support recovery and durability.
+
+## **DBMS: Concurrency Control and Isolation Levels**
+
+In the previous lesson, we learned that Isolation is one of the four ACID properties.
+
+Now we'll understand how databases handle multiple transactions running at the same time without corrupting data.
+
+This is called concurrency control.
+
+### **What is concurrency?**
+
+Concurrency means multiple transactions execute during overlapping periods.
+
+Consider a bank account with ₹10,000.
+
+Two transactions access it:
+
+- T1 withdraws ₹3,000.
+- T2 withdraws ₹2,000.
+
+Both transactions run around the same time.
+
+The expected final balance is:
+
+10000 - 3000 - 2000 = 5000
+
+But without proper concurrency control, the database might produce an incorrect balance.
+
+Let's understand why.
+
+## **Common concurrency problems**
+
+There are four major problems you should know for interviews:
+
+- Lost update
+- Dirty read
+- Non-repeatable read
+- Phantom read
+
+### **Lost update**
+
+A lost update happens when two transactions read the same value and then update it. One transaction overwrites the other's update.
+
+Initial balance: ₹10,000.
+
+**Example: Lost update**
+
+**Transaction T1**
+
+Reads ₹10,000
+
+Calculates ₹7,000
+
+Writes ₹7,000
+
+**Transaction T2**
+
+Reads ₹10,000
+
+Calculates ₹8,000
+
+Writes ₹8,000
+
+T1's update is overwritten by T2.
+
+# **₹8,000**
+
+Incorrect final balance. Expected ₹5,000.
+
+What happened?
+
+1. T1 reads ₹10,000.
+2. T2 also reads ₹10,000.
+3. T1 calculates ₹7,000.
+4. T2 calculates ₹8,000.
+5. T1 writes ₹7,000.
+6. T2 overwrites it with ₹8,000.
+
+T1's update is lost.
+
+One solution is to use proper locking or atomic database updates.
+
+For example:
+
+```
+UPDATE Accounts
+SET balance = balance - 3000
+WHERE account_id = 101;
+```
+
+The database performs the subtraction as an update operation, rather than relying on an application to read, calculate and overwrite a stale balance.
+
+For important financial operations, also validate the available balance and use a transaction.
+
+### **Dirty read**
+
+A dirty read happens when one transaction reads data written by another transaction that has not yet committed.
+
+Example:
+
+Initial balance: ₹10,000.
+
+| Step | Transaction T1             | Transaction T2 |
+| ---- | -------------------------- | -------------- |
+| 1    | Updates balance to ₹7,000  |                |
+| 2    | Has not committed          | Reads ₹7,000   |
+| 3    | Rolls back                 |                |
+| 4    | Balance returns to ₹10,000 |                |
+
+T2 read ₹7,000 even though T1 eventually rolled back.
+
+That value was never committed.
+
+This is a dirty read.
+
+**Key point:** A transaction must not rely on uncommitted data from another transaction.
+
+### **Non-repeatable read**
+
+A non-repeatable read happens when a transaction reads the same row twice and gets different values because another transaction committed an update between those reads.
+
+Initial balance: ₹10,000.
+
+| Step | Transaction T1              | Transaction T2            |
+| ---- | --------------------------- | ------------------------- |
+| 1    | Reads balance: ₹10,000      |                           |
+| 2    |                             | Updates balance to ₹8,000 |
+| 3    |                             | COMMIT                    |
+| 4    | Reads balance again: ₹8,000 |                           |
+
+T1 read the same row twice but received different values.
+
+This is a non-repeatable read.
+
+**Key point:** The same row changes between two reads within one transaction.
+
+### **Phantom read**
+
+A phantom read happens when a transaction repeats a query that returns a set of rows, but another transaction inserts or deletes rows matching the query condition.
+
+Suppose T1 runs:
+
+```
+SELECT *
+FROM Employees
+WHERE department = 'Engineering';
+```
+
+It receives three employees.
+
+Meanwhile, T2 inserts a new Engineering employee and commits.
+
+T1 executes the same query again.
+
+It now receives four employees.
+
+The additional row is called a phantom row.
+
+**Key point:** The result set changes because matching rows were inserted or deleted by another transaction.
+
+### **Compare all four problems**
+
+| Problem             | What changes?                                     |
+| ------------------- | ------------------------------------------------- |
+| Lost update         | One transaction overwrites another's update       |
+| Dirty read          | A transaction reads uncommitted data              |
+| Non-repeatable read | The same row returns a different value            |
+| Phantom read        | Repeating a query returns a different set of rows |
+
+## **Isolation levels**
+
+Databases provide isolation levels to control how much one transaction can see changes made by other transactions.
+
+SQL defines four standard isolation levels:
+
+- Read Uncommitted
+- Read Committed
+- Repeatable Read
+- Serializable
+
+As isolation increases, transactions generally get stronger protection from concurrency anomalies. This often reduces concurrency or increases overhead.
+
+### **Read Uncommitted**
+
+This is the weakest isolation level.
+
+A transaction is allowed to read changes made by another transaction before those changes are committed.
+
+It allows dirty reads.
+
+Example:
+
+```
+SET TRANSACTION ISOLATION LEVEL READ UNCOMMITTED;
+
+BEGIN TRANSACTION;
+
+SELECT balance
+FROM Accounts
+WHERE account_id = 101;
+
+COMMIT;
+```
+
+If another transaction has updated the balance but has not committed, this transaction might see that uncommitted value.
+
+### **Read Committed**
+
+A transaction reads only committed data.
+
+It prevents dirty reads.
+
+However, another transaction might update a row between two reads.
+
+Example:
+
+```
+SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
+
+BEGIN TRANSACTION;
+
+SELECT balance
+FROM Accounts
+WHERE account_id = 101;
+
+-- Another transaction updates and commits the balance.
+
+SELECT balance
+FROM Accounts
+WHERE account_id = 101;
+
+COMMIT;
+```
+
+The two SELECT statements might return different balances.
+
+So Read Committed prevents dirty reads, but it allows non-repeatable reads and, under the standard model, phantom reads.
+
+### **Repeatable Read**
+
+Once a transaction reads a row, another transaction's committed update should not change the value seen by that transaction when it reads the same row again.
+
+It prevents:
+
+- Dirty reads.
+- Non-repeatable reads.
+
+Under the SQL standard, phantom reads are still possible.
+
+Example:
+
+```
+SET TRANSACTION ISOLATION LEVEL REPEATABLE READ;
+
+BEGIN TRANSACTION;
+
+SELECT *
+FROM Employees
+WHERE department = 'Engineering';
+
+-- Another transaction inserts an Engineering employee and commits.
+
+SELECT *
+FROM Employees
+WHERE department = 'Engineering';
+
+COMMIT;
+```
+
+The standard allows the second query to return an additional row.
+
+Actual behavior differs between database systems. For example, PostgreSQL's Repeatable Read uses snapshot isolation and prevents phantom reads as well.
+
+### **Serializable**
+
+This is the strongest standard isolation level.
+
+Transactions behave as if they executed one after another in some serial order.
+
+It prevents the standard dirty read, non-repeatable read and phantom read anomalies.
+
+Example:
+
+```
+SET TRANSACTION ISOLATION LEVEL SERIALIZABLE;
+
+BEGIN TRANSACTION;
+
+SELECT *
+FROM Employees
+WHERE department = 'Engineering';
+
+COMMIT;
+```
+
+The database uses locking, serialization checks, or other mechanisms to preserve serializable behavior.
+
+A transaction might have to wait or be aborted and retried if it conflicts with another transaction.
+
+### **Isolation level comparison**
+
+| Isolation level  | Dirty read | Non-repeatable read | Phantom read                |
+| ---------------- | ---------- | ------------------- | --------------------------- |
+| Read Uncommitted | Possible   | Possible            | Possible                    |
+| Read Committed   | Prevented  | Possible            | Possible                    |
+| Repeatable Read  | Prevented  | Prevented           | Possible under SQL standard |
+| Serializable     | Prevented  | Prevented           | Prevented                   |
+
+Important: This table describes the SQL standard's isolation guarantees. Specific databases implement isolation differently. PostgreSQL, MySQL InnoDB, Oracle and SQL Server have differences in their behavior.
+
+## **Locks in databases**
+
+A lock is a mechanism used by a database to control access to data while transactions execute.
+
+Two important lock types are:
+
+- Shared lock
+- Exclusive lock
+
+### **Shared lock**
+
+A shared lock allows a transaction to read data.
+
+Multiple transactions can hold shared locks on the same resource at the same time.
+
+Example:
+
+- T1 reads an account balance.
+- T2 also reads the same account balance.
+- Both are allowed to read.
+
+Neither transaction is modifying the locked data.
+
+### **Exclusive lock**
+
+An exclusive lock is used when a transaction needs to modify data.
+
+Only one transaction can hold an incompatible exclusive lock on a particular resource at a time.
+
+Example:
+
+- T1 locks an account row for an update.
+- T2 wants to update the same row.
+- T2 must wait until T1 releases its lock, or its operation is otherwise handled by the database.
+
+### **Shared vs exclusive locks**
+
+| Shared lock                                   | Exclusive lock                                                          |
+| --------------------------------------------- | ----------------------------------------------------------------------- |
+| Used for reading                              | Used for modifying                                                      |
+| Multiple shared locks can coexist             | Conflicts with other incompatible locks                                 |
+| Prevents conflicting modifications while held | Prevents conflicting reads or modifications, depending on the lock mode |
+
+SQL databases also use other lock types, such as intention locks, row locks, table locks and range or predicate locks.
+
+### **Example: Locking a row**
+
+In PostgreSQL and MySQL InnoDB, you can use `FOR UPDATE` to request a row lock.
+
+```
+BEGIN;
+
+SELECT balance
+FROM Accounts
+WHERE account_id = 101
+FOR UPDATE;
+
+UPDATE Accounts
+SET balance = balance - 3000
+WHERE account_id = 101;
+
+COMMIT;
+```
+
+The row is locked for the transaction's update operation.
+
+If another transaction tries to acquire a conflicting lock on that row, it generally waits until the first transaction finishes.
+
+The exact locking behavior depends on the database and isolation level.
+
+## **Pessimistic vs optimistic concurrency control**
+
+These are two approaches to handling concurrent updates.
+
+### **Pessimistic concurrency control**
+
+Pessimistic means the system assumes conflicts are likely.
+
+It locks data before modifying it.
+
+Example:
+
+```
+BEGIN;
+
+SELECT balance
+FROM Accounts
+WHERE account_id = 101
+FOR UPDATE;
+
+UPDATE Accounts
+SET balance = balance - 3000
+WHERE account_id = 101;
+
+COMMIT;
+```
+
+The transaction locks the row before updating it.
+
+Advantages:
+
+- Prevents conflicting updates while the lock is held.
+- Useful when conflicts are frequent.
+
+Disadvantages:
+
+- Transactions might wait for locks.
+- Long-held locks reduce concurrency.
+- Deadlocks are possible.
+
+### **Optimistic concurrency control**
+
+Optimistic means the system assumes conflicts are uncommon.
+
+Transactions proceed without holding long-lived locks during their initial read and computation. Before committing an update, the system checks whether the data has changed.
+
+A common implementation uses a version column.
+
+Suppose the Accounts table contains:
+
+| account_id | balance | version |
+| ---------- | ------- | ------- |
+| 101        | 10000   | 1       |
+
+The application reads the balance and version.
+
+It then tries to update the row:
+
+```
+UPDATE Accounts
+SET balance = 7000,
+    version = version + 1
+WHERE account_id = 101
+  AND version = 1;
+```
+
+If another transaction has already updated the row, its version will no longer be 1.
+
+The UPDATE affects zero rows.
+
+The application knows its data was stale and must reload the latest value and retry or report a conflict.
+
+Advantages:
+
+- Less waiting for locks in low-conflict workloads.
+- Useful when reads are frequent and conflicting writes are uncommon.
+
+Disadvantages:
+
+- Conflicts require retries.
+- Repeated conflicts waste work.
+
+### **Compare the approaches**
+
+| Pessimistic                        | Optimistic                                      |
+| ---------------------------------- | ----------------------------------------------- |
+| Locks before modifying             | Checks for conflicts before accepting an update |
+| Assumes conflicts are likely       | Assumes conflicts are uncommon                  |
+| Transactions might wait            | Transactions might need retries                 |
+| Useful for high-contention updates | Useful for low-contention workloads             |
+
+## **MVCC: Multi-Version Concurrency Control**
+
+MVCC is a database technique that maintains multiple versions of a row.
+
+Instead of making every reader wait for a writer, the database allows readers to access an appropriate version of the data.
+
+Consider this example.
+
+Initial account balance: ₹10,000.
+
+1. T1 starts reading the account.
+2. T2 updates the balance to ₹8,000 and commits.
+3. T1 continues reading using its database snapshot.
+
+Depending on the isolation level and database, T1 might continue seeing the earlier ₹10,000 version while a new transaction sees ₹8,000.
+
+This reduces conflicts between readers and writers.
+
+### **How MVCC works**
+
+**Example of multiple row versions**
+
+**Older version**
+
+# **₹10,000**
+
+Visible to transactions using an earlier snapshot
+
+Another transaction updates and commits
+
+**Newer version**
+
+# **₹8,000**
+
+Visible to transactions using a newer snapshot
+
+Important points:
+
+- MVCC allows readers and writers to work with less blocking.
+- It does not mean writers never need locks.
+- Old versions need cleanup when they are no longer needed.
+- MVCC is used by PostgreSQL, MySQL InnoDB and other database systems.
+
+### **MVCC vs locking**
+
+| MVCC                            | Traditional locking approach             |
+| ------------------------------- | ---------------------------------------- |
+| Maintains multiple row versions | Uses locks to control access             |
+| Readers often access snapshots  | Readers might wait for conflicting locks |
+| Reduces reader-writer blocking  | Blocking is more common                  |
+| Requires old-version cleanup    | Requires lock management                 |
+
+Modern relational databases often combine MVCC and locking rather than using only one approach.
+
+## **Deadlocks in concurrency control**
+
+A deadlock happens when two or more transactions wait indefinitely for resources held by each other.
+
+Example:
+
+- T1 locks Row A and requests Row B.
+- T2 locks Row B and requests Row A.
+- T1 waits for T2.
+- T2 waits for T1.
+
+Neither transaction proceeds.
+
+**Deadlock example**
+
+**T1**
+
+Holds Row A
+
+Waits for Row B
+
+**T2**
+
+Holds Row B
+
+Waits for Row A
+
+Deadlock
+
+Neither transaction can continue until the database intervenes.
+
+Databases detect deadlocks and usually abort one transaction to break the cycle. The application might need to retry the aborted transaction.
+
+A common prevention technique is to acquire resources in a consistent order.
+
+We'll study deadlock detection and recovery in more detail in the database recovery lesson.
+
+## **Solved interview questions**
+
+**What is concurrency control?**
+
+Concurrency control manages simultaneous database transactions to preserve data correctness and isolation.
+
+**What is a lost update?**
+
+One transaction overwrites another transaction's update, causing the first update to disappear.
+
+**What is a dirty read?**
+
+Reading data modified by another transaction before it commits.
+
+**What is a non-repeatable read?**
+
+Reading the same row twice within a transaction and getting different values because another transaction committed an update.
+
+**What is a phantom read?**
+
+Repeating a query and receiving a different set of rows because another transaction inserted or deleted matching rows.
+
+**Which isolation level prevents dirty reads?**
+
+Read Committed and stronger isolation levels.
+
+**Which standard isolation level prevents phantom reads?**
+
+Serializable.
+
+**What is MVCC?**
+
+Multi-Version Concurrency Control. It maintains multiple versions of rows so transactions can read consistent snapshots with less reader-writer blocking.
+
+**What is the difference between optimistic and pessimistic concurrency?**
+
+Pessimistic concurrency locks data to prevent conflicts. Optimistic concurrency checks for conflicts when applying updates and retries when necessary.
+
+**Does Repeatable Read always prevent phantom reads?**
+
+No. The SQL standard permits phantom reads at Repeatable Read. Some database implementations provide stronger guarantees.
+
+## **Practical scenario**
+
+A ticket-booking application has one seat remaining.
+
+Two users try to book it simultaneously.
+
+Without concurrency control:
+
+1. User A checks availability. One seat is available.
+2. User B checks availability. One seat is available.
+3. User A books the seat.
+4. User B also books the seat.
+
+Now two users have booked the same seat.
+
+A database transaction with suitable locking or another concurrency-safe mechanism prevents this.
+
+For example, an atomic conditional update:
+
+```
+UPDATE Seats
+SET status = 'BOOKED'
+WHERE seat_id = 101
+  AND status = 'AVAILABLE';
+```
+
+The application checks the number of affected rows.
+
+- One affected row means the booking succeeded.
+- Zero affected rows means another transaction already booked the seat or it was unavailable.
+
+This is a practical way to prevent double booking. The application should also commit the booking and related payment or reservation records within an appropriately designed transaction.
+
+## **Final revision**
+
+| Concept                 | Remember                                        |
+| ----------------------- | ----------------------------------------------- |
+| Lost update             | One update overwrites another                   |
+| Dirty read              | Reads uncommitted data                          |
+| Non-repeatable read     | Same row returns a different value              |
+| Phantom read            | Same query returns a different set of rows      |
+| Read Uncommitted        | Weakest standard isolation level                |
+| Read Committed          | Prevents dirty reads                            |
+| Repeatable Read         | Prevents dirty and non-repeatable reads         |
+| Serializable            | Strongest standard isolation level              |
+| Shared lock             | Allows compatible concurrent reads              |
+| Exclusive lock          | Controls conflicting access during modification |
+| MVCC                    | Maintains multiple row versions                 |
+| Pessimistic concurrency | Locks before modification                       |
+| Optimistic concurrency  | Detects conflicts and retries                   |
+| Deadlock                | Transactions wait on each other's resources     |
