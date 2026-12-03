@@ -11343,3 +11343,5834 @@ This is a practical way to prevent double booking. The application should also c
 | Pessimistic concurrency | Locks before modification                       |
 | Optimistic concurrency  | Detects conflicts and retries                   |
 | Deadlock                | Transactions wait on each other's resources     |
+
+## **DBMS: Indexing**
+
+Indexing is one of the most important DBMS concepts for software engineering interviews.
+
+It helps databases retrieve records faster without scanning every row in a table.
+
+Let's understand it from zero.
+
+### **What is an index?**
+
+An index is a data structure that helps a database find records faster.
+
+Think about a textbook.
+
+Suppose you want to find a topic on page 250.
+
+Without an index, you might need to check every page.
+
+With an index, you look up the topic in the index and go directly to the relevant page.
+
+A database index works in a similar way.
+
+Consider an Employees table:
+
+| employee_id | name  | department  | salary |
+| ----------- | ----- | ----------- | ------ |
+| 101         | Ravi  | Engineering | 60000  |
+| 102         | Priya | HR          | 45000  |
+| 103         | Arjun | Engineering | 55000  |
+| 104         | Sneha | Finance     | 65000  |
+| 105         | Kiran | HR          | 40000  |
+| 106         | Meera | Engineering | 75000  |
+
+Suppose you run:
+
+```
+SELECT *
+FROM Employees
+WHERE employee_id = 105;
+```
+
+Without an index, the database might scan the table row by row until it finds employee 105.
+
+This is called a Full Table Scan.
+
+With an index on `employee_id`, the database can search the index and locate the corresponding row more efficiently.
+
+## **How to create an index**
+
+SQL provides the `CREATE INDEX` command.
+
+```
+CREATE INDEX idx_employee_id
+ON Employees(employee_id);
+```
+
+This creates an index on the employee_id column.
+
+Now the database has an additional data structure that helps locate employees by ID.
+
+You can also create an index on a department column:
+
+```
+CREATE INDEX idx_department
+ON Employees(department);
+```
+
+This helps queries that filter by department.
+
+For example:
+
+```
+SELECT *
+FROM Employees
+WHERE department = 'Engineering';
+```
+
+Important: Creating an index does not guarantee the database will use it for every query. The query optimizer decides whether the index is useful.
+
+## **How does an index work internally?**
+
+Most relational databases use tree-based structures for common indexes.
+
+One important structure is the B-tree.
+
+### **B-tree**
+
+A B-tree is a self-balancing search tree.
+
+It stores keys in sorted order and supports efficient searching, insertion and deletion.
+
+A simplified example:
+
+**Simplified B-tree illustration**
+
+**50**
+
+**20, 30**
+
+**60, 70**
+
+Conceptual search tree. Actual B-trees support multiple keys and children per node.
+
+Suppose you search for key 60.
+
+1. Start at the root.
+2. Compare 60 with 50.
+3. Since 60 is greater, move to the right child.
+4. Find 60 in that node.
+
+You do not need to scan every key in the table.
+
+### **Why is a B-tree efficient?**
+
+A B-tree keeps its height relatively small by storing multiple keys in each node.
+
+This reduces the number of levels the database must traverse.
+
+For a balanced B-tree, searching takes logarithmic time:
+
+O(log n)
+
+Here, n represents the number of indexed entries.
+
+This is much better than a full scan:
+
+O(n)
+
+For example, with approximately one million entries:
+
+- A full scan might inspect up to one million entries.
+- A balanced tree search needs only a small number of tree-level visits.
+
+Actual disk I/O and caching determine real performance.
+
+## **B+ Tree**
+
+B+ trees are especially important in database indexing.
+
+Many relational databases use B+ tree indexes.
+
+A B+ tree differs from a traditional B-tree in how it stores and organizes data.
+
+Key characteristics:
+
+- Internal nodes primarily contain search keys and child pointers.
+- Leaf nodes contain indexed keys and references to the corresponding records, or the records themselves depending on the database.
+- Leaf nodes are linked, which supports efficient range scans.
+- All data entries are found at the leaf level.
+
+**Simplified B+ tree**
+
+**30 | 60**
+
+**10, 20**
+
+**30, 40, 50**
+
+**60, 70, 80**
+
+Leaf nodes are linked from left to right.
+
+Why are linked leaves useful?
+
+Suppose you run:
+
+```
+SELECT *
+FROM Employees
+WHERE employee_id BETWEEN 102 AND 105;
+```
+
+The database can locate the starting key and then scan the relevant leaf entries in order.
+
+This makes range queries efficient.
+
+### **B-tree vs B+ tree**
+
+| B-tree                                                           | B+ tree                                    |
+| ---------------------------------------------------------------- | ------------------------------------------ |
+| Keys and record references can appear in internal and leaf nodes | Record references are stored at leaf level |
+| Search can finish at an internal node                            | Search reaches a leaf                      |
+| Leaf nodes need not be linked                                    | Leaf nodes are typically linked            |
+| Range scanning is less convenient                                | Range scanning is efficient                |
+
+Interview note: Database implementations differ. When discussing database indexes, B+ trees are the key structure to understand.
+
+## **Types of indexes**
+
+Let's study the important index types.
+
+### **Primary index**
+
+A primary index is associated with the table's primary key in traditional indexing terminology.
+
+For example:
+
+```
+CREATE TABLE Employees (
+    employee_id INT PRIMARY KEY,
+    name VARCHAR(100),
+    salary DECIMAL(10, 2)
+);
+```
+
+The primary key is indexed in many relational databases.
+
+However, the exact physical organization depends on the DBMS.
+
+For example:
+
+- InnoDB uses the primary key as its clustered index.
+- PostgreSQL creates a unique index for a primary key, but the table itself is not automatically stored in that index order.
+
+### **Unique index**
+
+A unique index prevents duplicate values in the indexed column or combination of columns.
+
+```
+CREATE UNIQUE INDEX idx_employee_email
+ON Employees(email);
+```
+
+This prevents two rows from having the same email address.
+
+NULL handling in unique indexes varies by database.
+
+### **Clustered index**
+
+A clustered index determines how table records are physically organized around the index key.
+
+In databases such as SQL Server and InnoDB, the clustered index's leaf level contains the table rows.
+
+Example:
+
+Suppose employees are organized by employee_id:
+
+| employee_id | name  |
+| ----------- | ----- |
+| 101         | Ravi  |
+| 102         | Priya |
+| 103         | Arjun |
+| 104         | Sneha |
+
+Searching or scanning in that key order is efficient.
+
+Important: A table generally has only one clustered organization because rows cannot have two different physical orderings at the same time.
+
+### **Non-clustered index**
+
+A non-clustered index is a separate index structure that stores indexed values and references to the corresponding table records.
+
+Example:
+
+```
+CREATE INDEX idx_employee_name
+ON Employees(name);
+```
+
+The index is organized by name, while the table's clustered organization might be based on employee_id.
+
+The database uses the index to locate the required rows.
+
+A table can have multiple non-clustered indexes.
+
+### **Clustered vs non-clustered index**
+
+| Clustered                                                | Non-clustered                                                          |
+| -------------------------------------------------------- | ---------------------------------------------------------------------- |
+| Determines the table's clustered organization            | Separate index structure                                               |
+| Leaf level contains table rows in common implementations | Leaf entries contain keys and row references or primary-key references |
+| Usually one clustered index per table                    | Multiple non-clustered indexes are possible                            |
+| Useful for scans and lookups in clustered-key order      | Useful for searches on other columns                                   |
+
+Do not assume every DBMS implements clustered indexes identically.
+
+## **Composite index**
+
+A composite index uses multiple columns.
+
+Example:
+
+```
+CREATE INDEX idx_department_salary
+ON Employees(department, salary);
+```
+
+This index contains department first and salary second.
+
+It is useful for queries such as:
+
+```
+SELECT *
+FROM Employees
+WHERE department = 'Engineering';
+```
+
+It is also useful for:
+
+```
+SELECT *
+FROM Employees
+WHERE department = 'Engineering'
+AND salary > 60000;
+```
+
+Why?
+
+The index is ordered by department first, and then by salary within each department.
+
+### **Leftmost prefix rule**
+
+This is a very important interview concept.
+
+For an index on:
+
+```
+(department, salary)
+```
+
+The index is generally useful for queries that filter using:
+
+- department
+- department and salary
+
+It is generally not useful for a query that filters only by salary.
+
+Example:
+
+```
+SELECT *
+FROM Employees
+WHERE salary > 60000;
+```
+
+The index starts with department, not salary.
+
+The database might need another access path.
+
+The leftmost-prefix rule is especially relevant to MySQL B-tree composite indexes. Actual optimizer behavior and index features vary by DBMS.
+
+## **Covering index**
+
+A covering index contains all the columns required by a query.
+
+Suppose you run:
+
+```
+SELECT name, salary
+FROM Employees
+WHERE department = 'Engineering';
+```
+
+You could create:
+
+```
+CREATE INDEX idx_department_name_salary
+ON Employees(department, name, salary);
+```
+
+The index contains:
+
+- department
+- name
+- salary
+
+The database might answer the query directly from the index without fetching the full table rows.
+
+This is called an index-only scan or covering-index access, depending on the DBMS.
+
+Advantages:
+
+- Reduces table lookups.
+- Improves some read-heavy queries.
+- Helps retrieve frequently requested columns.
+
+But wider indexes require more storage and increase write costs.
+
+## **Index selectivity**
+
+Selectivity describes how well a column distinguishes rows.
+
+Consider these columns:
+
+| employee_id | department  |
+| ----------- | ----------- |
+| 101         | Engineering |
+| 102         | HR          |
+| 103         | Engineering |
+| 104         | Finance     |
+| 105         | HR          |
+
+Employee ID has high selectivity because values are unique.
+
+Department has lower selectivity because many employees share the same department.
+
+A high-selectivity column often makes a useful index for equality searches.
+
+However, low-selectivity columns are not automatically bad index candidates. An index might still help with other query patterns, especially when combined with other columns or when only a small portion of rows matches.
+
+## **When should you create an index?**
+
+Indexes are useful for columns frequently used in:
+
+- WHERE conditions.
+- JOIN conditions.
+- ORDER BY operations.
+- GROUP BY operations.
+- Range queries.
+
+Example:
+
+```
+SELECT *
+FROM Employees
+WHERE department = 'Engineering'
+ORDER BY salary DESC;
+```
+
+A composite index might help:
+
+```
+CREATE INDEX idx_department_salary
+ON Employees(department, salary);
+```
+
+The database can potentially use the index to filter by department and retrieve rows in salary order.
+
+The exact benefit depends on the query plan and index ordering.
+
+## **Disadvantages of indexes**
+
+Indexes improve some read operations, but they have costs.
+
+### **Extra storage**
+
+Every index requires additional storage.
+
+A table with many indexes consumes more disk space.
+
+### **Slower INSERT operations**
+
+When a new row is inserted, the database must update the relevant indexes.
+
+### **Slower UPDATE operations**
+
+If an indexed column changes, the database must update the index entries.
+
+### **Slower DELETE operations**
+
+Deleting a row also requires removing its entries from indexes.
+
+### **Index maintenance**
+
+Indexes need maintenance as data changes. Poorly chosen indexes can increase overhead without improving useful queries.
+
+Remember:
+
+An index improves read performance in suitable queries but adds storage and write overhead.
+
+## **Full table scan vs index scan**
+
+| Full table scan                            | Index scan                                |
+| ------------------------------------------ | ----------------------------------------- |
+| Reads table rows directly                  | Traverses an index                        |
+| Often useful for small tables              | Often useful for selective searches       |
+| Can be efficient when most rows are needed | Can be efficient when few rows are needed |
+| Does not require an index                  | Requires a suitable index                 |
+
+Important interview point:
+
+An index scan is not always faster.
+
+Suppose a query needs 90% of the rows. Reading the whole table sequentially might be cheaper than following index entries and fetching many scattered rows.
+
+The query optimizer chooses the access path based on statistics, estimated costs and other factors.
+
+## **Solved Google interview questions**
+
+**What is an index in DBMS?**
+
+A data structure that helps the database locate records efficiently.
+
+**Why are B+ trees commonly used for database indexes?**
+
+They have high branching factors, small tree heights and linked leaf nodes, which support efficient lookups and range scans.
+
+**What is the difference between a clustered and non-clustered index?**
+
+A clustered index determines the table's clustered organization. A non-clustered index is a separate structure that points to table records.
+
+**Can a table have multiple clustered indexes?**
+
+Generally, no. A table has one clustered organization, but it can have multiple non-clustered indexes.
+
+**What is a composite index?**
+
+An index built using multiple columns.
+
+**What is the leftmost-prefix rule?**
+
+For a composite index, queries using the leading columns can generally benefit from the index. Skipping the leading column often prevents efficient use of the index.
+
+**What is a covering index?**
+
+An index containing all columns required by a query, potentially avoiding additional table lookups.
+
+**Why shouldn't we create indexes on every column?**
+
+Indexes consume storage and slow down INSERT, UPDATE and DELETE operations.
+
+**Does a primary key automatically create an index?**
+
+Most relational databases create a unique index to enforce a primary key, but physical implementation differs.
+
+**Does an index always improve query performance?**
+
+No. It depends on selectivity, table size, query conditions, data distribution and the query execution plan.
+
+## **Practical query analysis**
+
+Suppose you frequently execute:
+
+```
+SELECT name, salary
+FROM Employees
+WHERE department = 'Engineering'
+  AND salary > 60000;
+```
+
+A suitable composite index might be:
+
+```
+CREATE INDEX idx_department_salary
+ON Employees(department, salary);
+```
+
+To inspect the execution plan, use:
+
+```
+EXPLAIN
+SELECT name, salary
+FROM Employees
+WHERE department = 'Engineering'
+  AND salary > 60000;
+```
+
+`EXPLAIN` helps you understand how the database plans to execute the query.
+
+Look for:
+
+- Full table scan.
+- Index scan or index range scan.
+- Estimated rows.
+- Join strategy.
+- Whether an index is being used.
+
+The output format differs between database systems.
+
+## **Final revision**
+
+| Concept             | Remember                                                 |
+| ------------------- | -------------------------------------------------------- |
+| Index               | Helps locate rows faster                                 |
+| Full table scan     | Checks table rows                                        |
+| B-tree              | Balanced search tree                                     |
+| B+ tree             | Leaf-level entries with linked leaves                    |
+| Primary index       | Associated with a primary key in traditional terminology |
+| Unique index        | Enforces uniqueness                                      |
+| Clustered index     | Defines clustered table organization                     |
+| Non-clustered index | Separate index structure                                 |
+| Composite index     | Uses multiple columns                                    |
+| Covering index      | Contains all columns required by a query                 |
+| Selectivity         | How well a column distinguishes rows                     |
+| EXPLAIN             | Shows the query execution plan                           |
+
+## **DBMS: Query Execution and Query Optimization**
+
+In the previous lesson, we learned how indexes help databases retrieve data efficiently.
+
+Now let's understand what happens inside a database when you execute a SQL query.
+
+This is called query processing or query execution.
+
+### **How does a database execute a SQL query?**
+
+Consider this query:
+
+```
+SELECT name, salary
+FROM Employees
+WHERE department = 'Engineering'
+ORDER BY salary DESC;
+```
+
+You write the SQL query, but the database must perform several steps before returning the result.
+
+The main stages are:
+
+- Parsing and validation.
+- Query rewriting.
+- Query optimization.
+- Query execution.
+- Returning the result.
+
+### **Parsing and validation**
+
+The database first checks whether your SQL query is valid.
+
+For example:
+
+```
+SELECT name, salary
+FROM Employees
+WHERE department = 'Engineering';
+```
+
+The database checks:
+
+- Is the SQL syntax correct?
+- Does the Employees table exist?
+- Do the name, salary and department columns exist?
+- Does the user have permission to access the table?
+
+If the query contains an invalid column:
+
+```
+SELECT employee_name
+FROM Employees;
+```
+
+And `employee_name` does not exist, the database reports an error.
+
+### **Query rewriting**
+
+The database might transform your query into an equivalent form that is easier to optimize.
+
+For example:
+
+```
+SELECT *
+FROM Employees
+WHERE salary > 50000
+  AND department = 'Engineering';
+```
+
+The optimizer might reorder or simplify conditions where appropriate.
+
+The goal is to preserve the query's meaning while finding a more efficient execution strategy.
+
+### **Query optimization**
+
+This is one of the most important stages.
+
+The database considers different ways to execute the query.
+
+For example, it might choose between:
+
+- Full table scan.
+- Index scan.
+- Different join algorithms.
+- Different join orders.
+
+It estimates the cost of these alternatives and selects a plan.
+
+### **Query execution**
+
+The database executes the selected plan.
+
+It reads the required data, applies filters, performs joins or sorting, and prepares the result.
+
+### **Returning the result**
+
+The database sends the resulting rows to the application.
+
+The application might then display them in a Vue table or another interface.
+
+**SQL query execution flow**
+
+**01**
+
+**Parsing and validation**
+
+Check syntax, tables, columns and permissions
+
+**02**
+
+**Query rewriting**
+
+Transform into an equivalent query form
+
+**03**
+
+**Query optimization**
+
+Choose an efficient execution plan
+
+**04**
+
+**Query execution**
+
+Read, filter, join and sort data
+
+**05**
+
+**Return results**
+
+Send rows to the application
+
+## **What is a query execution plan?**
+
+An execution plan describes how the database intends to execute a SQL query.
+
+Suppose you run:
+
+```
+SELECT *
+FROM Employees
+WHERE employee_id = 105;
+```
+
+The database might use:
+
+- A full table scan.
+- An index lookup on employee_id.
+
+If a suitable index exists, the optimizer might choose the index.
+
+You can inspect the plan using EXPLAIN.
+
+```
+EXPLAIN
+SELECT *
+FROM Employees
+WHERE employee_id = 105;
+```
+
+The output depends on the database.
+
+For example, MySQL might show columns such as:
+
+| Column        | Meaning                      |
+| ------------- | ---------------------------- |
+| type          | Access method                |
+| possible_keys | Indexes that might be used   |
+| key           | Index selected               |
+| rows          | Estimated rows examined      |
+| Extra         | Additional execution details |
+
+PostgreSQL uses a different output format.
+
+You can also use:
+
+```
+EXPLAIN ANALYZE
+SELECT *
+FROM Employees
+WHERE employee_id = 105;
+```
+
+In PostgreSQL, EXPLAIN ANALYZE executes the query and reports actual execution statistics along with the plan.
+
+Use caution with queries that modify data. EXPLAIN ANALYZE executes the statement in PostgreSQL.
+
+## **Full Table Scan vs Index Scan**
+
+Let's compare two approaches.
+
+Suppose the Employees table contains one million rows.
+
+You want:
+
+```
+SELECT *
+FROM Employees
+WHERE employee_id = 500001;
+```
+
+### **Full table scan**
+
+The database checks rows in the table until it finds the matching record.
+
+In the worst case, it examines all one million rows.
+
+Time complexity is approximately:
+
+O(n)
+
+### **Index scan**
+
+Suppose employee_id has a B-tree index.
+
+The database searches the index to locate the matching entry.
+
+For a balanced tree, the search takes approximately:
+
+O(log n)
+
+It then fetches the corresponding row if needed.
+
+**Illustrative comparison**
+
+For one million indexed entries, ignoring caching and disk I/O details.
+
+**Full table scan**
+
+Up to 1,000,000 rows
+
+**B-tree search**
+
+About 20 tree levels
+
+A real index lookup also involves page reads and possibly a table-row lookup. The figures illustrate the difference in search work, not measured query time.
+
+Important: The database does not always choose an index.
+
+Suppose you run:
+
+```
+SELECT *
+FROM Employees;
+```
+
+You need every row.
+
+A full table scan is often more efficient than looking up every row through an index.
+
+## **Join algorithms**
+
+When a query joins two tables, the database needs a strategy to combine their rows.
+
+Three important join algorithms are:
+
+- Nested Loop Join.
+- Hash Join.
+- Sort Merge Join.
+
+These are physical execution strategies. They are different from SQL syntax such as INNER JOIN and LEFT JOIN.
+
+### **Nested Loop Join**
+
+The database takes rows from one table and searches for matching rows in the other table.
+
+Suppose we have:
+
+**Employees**
+
+| employee_id | name  | department_id |
+| ----------- | ----- | ------------- |
+| 101         | Ravi  | 10            |
+| 102         | Priya | 20            |
+| 103         | Arjun | 10            |
+
+**Departments**
+
+| department_id | department_name |
+| ------------- | --------------- |
+| 10            | Engineering     |
+| 20            | HR              |
+
+Query:
+
+```
+SELECT E.name, D.department_name
+FROM Employees E
+JOIN Departments D
+ON E.department_id = D.department_id;
+```
+
+Conceptually:
+
+1. Take Ravi.
+2. Find department 10.
+3. Take Priya.
+4. Find department 20.
+5. Take Arjun.
+6. Find department 10.
+
+Output:
+
+| name  | department_name |
+| ----- | --------------- |
+| Ravi  | Engineering     |
+| Priya | HR              |
+| Arjun | Engineering     |
+
+A simple nested loop without an index has approximate complexity:
+
+O(M * N)
+
+Here M and N are the sizes of the two tables.
+
+An indexed nested loop can be much more efficient because the inner lookup uses an index.
+
+**When is Nested Loop Join useful?**
+
+- When one table is small.
+- When the outer table has few rows.
+- When the inner table has a suitable index.
+
+### **Hash Join**
+
+A Hash Join builds a hash table from one input and uses it to find matching rows from the other input.
+
+Consider the same Employees and Departments tables.
+
+The database might:
+
+1. Read Departments.
+2. Build a hash table using department_id.
+3. Read Employees.
+4. Look up each employee's department_id in the hash table.
+5. Return matching rows.
+
+For example:
+
+```
+Hash table:
+
+10 → Engineering
+20 → HR
+```
+
+Then:
+
+```
+Ravi, 10 → Engineering
+Priya, 20 → HR
+Arjun, 10 → Engineering
+```
+
+For a typical in-memory hash join, expected time complexity is approximately:
+
+O(M + N)
+
+**When is Hash Join useful?**
+
+- When joining large tables.
+- When equality conditions are used.
+- When a suitable index is unavailable.
+- When the hash table fits comfortably in memory.
+
+Hash joins usually require additional memory. If the hash table does not fit, the database might use disk-based processing.
+
+### **Sort Merge Join**
+
+A Sort Merge Join sorts both inputs on the join key and then merges the sorted results.
+
+Suppose both tables are sorted by department_id.
+
+**Employees sorted by department_id**
+
+| name  | department_id |
+| ----- | ------------- |
+| Ravi  | 10            |
+| Arjun | 10            |
+| Priya | 20            |
+
+**Departments sorted by department_id**
+
+| department_id | department_name |
+| ------------- | --------------- |
+| 10            | Engineering     |
+| 20            | HR              |
+
+The database moves through both sorted inputs and matches equal keys.
+
+If sorting is needed, the typical complexity is:
+
+O(M log M + N log N)
+
+The merge phase itself takes approximately:
+
+O(M + N)
+
+If the inputs are already sorted appropriately, the sorting cost might be avoided.
+
+**When is Sort Merge Join useful?**
+
+- When both inputs are already sorted on the join keys.
+- When large datasets are being joined.
+- When range-based ordering is useful.
+- When the database can benefit from existing ordered indexes.
+
+### **Compare the three join algorithms**
+
+| Algorithm   | Basic approach                        | Often useful when                                     |
+| ----------- | ------------------------------------- | ----------------------------------------------------- |
+| Nested Loop | Search for matches for each outer row | One input is small or inner index exists              |
+| Hash Join   | Build a hash table and probe it       | Large equality joins                                  |
+| Sort Merge  | Sort inputs and merge matching keys   | Inputs are sorted or large joins benefit from sorting |
+
+Interview point: There is no universally fastest join algorithm. The optimizer chooses based on table size, indexes, statistics, available memory and data distribution.
+
+## **Cost-Based Query Optimization**
+
+A cost-based optimizer estimates the cost of possible execution plans.
+
+It considers factors such as:
+
+- Number of rows.
+- Available indexes.
+- Data distribution.
+- Estimated disk reads.
+- CPU work.
+- Memory usage.
+- Join order.
+
+Suppose you join three tables:
+
+```
+SELECT *
+FROM Employees E
+JOIN Departments D
+ON E.department_id = D.department_id
+JOIN Locations L
+ON D.location_id = L.location_id;
+```
+
+The database has multiple possible join orders.
+
+It might join Employees with Departments first, then join Locations.
+
+Or it might join Departments with Locations first, then join Employees.
+
+The optimizer estimates the cost and selects a plan.
+
+### **Why do statistics matter?**
+
+The database maintains statistics about tables and indexes.
+
+These statistics help estimate:
+
+- How many rows a condition returns.
+- How many distinct values a column contains.
+- How data is distributed.
+- How selective a filter is.
+
+Suppose Engineering has 90% of employees and HR has 10%.
+
+The optimizer needs information about this distribution to estimate query costs.
+
+If statistics are outdated, the optimizer might choose a poor execution plan.
+
+Many databases provide commands to refresh statistics.
+
+For example, PostgreSQL:
+
+```
+ANALYZE Employees;
+```
+
+MySQL:
+
+```
+ANALYZE TABLE Employees;
+```
+
+## **Query optimization techniques**
+
+Let's look at practical techniques.
+
+### **Avoid SELECT \***
+
+Instead of:
+
+```
+SELECT *
+FROM Employees;
+```
+
+Prefer:
+
+```
+SELECT employee_id, name, salary
+FROM Employees;
+```
+
+Why?
+
+- Retrieves only required columns.
+- Reduces unnecessary data transfer.
+- Helps covering-index opportunities.
+- Makes the query's requirements clearer.
+
+### **Filter rows early**
+
+Suppose you need Engineering employees earning above ₹60,000.
+
+```
+SELECT *
+FROM Employees
+WHERE department = 'Engineering'
+AND salary > 60000;
+```
+
+Filtering reduces the rows that later operations need to process.
+
+The optimizer often pushes filters closer to the table scan automatically.
+
+### **Create suitable indexes**
+
+If a query frequently filters by department and salary:
+
+```
+CREATE INDEX idx_department_salary
+ON Employees(department, salary);
+```
+
+A suitable index might reduce the amount of data scanned.
+
+### **Avoid unnecessary functions on indexed columns**
+
+Consider:
+
+```
+SELECT *
+FROM Employees
+WHERE YEAR(joining_date) = 2025;
+```
+
+Applying a function to the indexed column might prevent efficient use of a normal index on joining_date.
+
+A range condition is often more index-friendly:
+
+```
+SELECT *
+FROM Employees
+WHERE joining_date >= '2025-01-01'
+AND joining_date < '2026-01-01';
+```
+
+The optimizer can often use an index on joining_date for this range.
+
+Some databases support function-based or expression indexes, which provide another option.
+
+### **Avoid unnecessary DISTINCT**
+
+```
+SELECT DISTINCT department
+FROM Employees;
+```
+
+DISTINCT removes duplicate values.
+
+But duplicate elimination requires additional work, often involving sorting or hashing.
+
+If you do not need unique values, avoid adding DISTINCT unnecessarily.
+
+### **Use pagination**
+
+Instead of retrieving thousands of rows at once:
+
+```
+SELECT *
+FROM Employees;
+```
+
+Retrieve a limited number:
+
+```
+SELECT *
+FROM Employees
+ORDER BY employee_id
+LIMIT 20 OFFSET 0;
+```
+
+For the next page:
+
+```
+SELECT *
+FROM Employees
+ORDER BY employee_id
+LIMIT 20 OFFSET 20;
+```
+
+For large offsets, this approach becomes expensive because the database might still need to process many skipped rows.
+
+Keyset pagination is often more efficient.
+
+Example:
+
+```
+SELECT *
+FROM Employees
+WHERE employee_id > 120
+ORDER BY employee_id
+LIMIT 20;
+```
+
+This retrieves the next page after employee 120, assuming employee_id is unique and ordered.
+
+## **N+1 Query Problem**
+
+This is especially important for frontend developers and backend interviews.
+
+The N+1 query problem happens when an application executes one query to retrieve a list, followed by one additional query for every item in that list.
+
+Suppose your application displays 100 employees and their department names.
+
+A poor approach:
+
+```
+SELECT *
+FROM Employees;
+```
+
+This retrieves 100 employees.
+
+Then the application executes another query for each employee:
+
+```
+SELECT department_name
+FROM Departments
+WHERE department_id = 10;
+```
+
+If there are 100 employees, the application executes:
+
+- 1 query to retrieve employees.
+- 100 queries to retrieve department information.
+
+Total:
+
+1 + 100 = 101 queries
+
+This is the N+1 problem.
+
+### **Better approach: JOIN**
+
+```
+SELECT
+    E.employee_id,
+    E.name,
+    D.department_name
+FROM Employees E
+JOIN Departments D
+ON E.department_id = D.department_id;
+```
+
+Now the application retrieves the required data using one query.
+
+**N+1 comparison**
+
+**N+1 approach**
+
+# **101**
+
+Queries for 100 employees
+
+**JOIN approach**
+
+# **1**
+
+Query for the combined result
+
+The JOIN approach reduces repeated database round trips.
+
+The N+1 problem also occurs in ORM frameworks when related records are loaded lazily inside loops.
+
+## **Solved Google interview questions**
+
+**What is query optimization?**
+
+Query optimization is the process of selecting an efficient execution plan for a SQL query.
+
+**What is an execution plan?**
+
+It describes the operations the database intends to perform to execute a query.
+
+**What is a cost-based optimizer?**
+
+An optimizer that estimates the cost of alternative execution plans and chooses a plan based on those estimates.
+
+**Why might a database choose a full table scan instead of an index?**
+
+A full scan might be cheaper when the query needs a large portion of the table or the table is small.
+
+**What is a Hash Join?**
+
+A join algorithm that builds a hash table from one input and uses it to find matching rows from another input.
+
+**When is Nested Loop Join useful?**
+
+When one input is small or the inner table has an efficient index.
+
+**What is a Sort Merge Join?**
+
+A join algorithm that sorts both inputs by their join keys and merges matching rows.
+
+**What is the N+1 query problem?**
+
+An application executes one query to retrieve a collection and then an additional query for every item in that collection.
+
+**How do you investigate a slow SQL query?**
+
+1. Inspect its execution plan using EXPLAIN.
+2. Check whether it scans the entire table.
+3. Check available and selected indexes.
+4. Review joins and filters.
+5. Check table statistics and estimated versus actual row counts.
+6. Measure performance after making changes.
+
+## **Practical interview example**
+
+Suppose this query is slow:
+
+```
+SELECT *
+FROM Employees
+WHERE department = 'Engineering'
+AND YEAR(joining_date) = 2025
+ORDER BY salary DESC;
+```
+
+A possible improvement:
+
+```
+SELECT employee_id, name, salary
+FROM Employees
+WHERE department = 'Engineering'
+AND joining_date >= '2025-01-01'
+AND joining_date < '2026-01-01'
+ORDER BY salary DESC;
+```
+
+Potential supporting index:
+
+```
+CREATE INDEX idx_department_joining_date
+ON Employees(department, joining_date);
+```
+
+Why is this better?
+
+- It retrieves only the required columns.
+- It uses a date range instead of applying YEAR() to every candidate row.
+- It provides an index that starts with department and then joining_date.
+- It reduces unnecessary data processing.
+
+The index might not eliminate the sorting step because the query sorts by salary, not by joining_date. The actual plan will tell you whether another index design is worthwhile.
+
+Never assume a query is faster simply because it looks shorter. Measure it using the execution plan and actual runtime.
+
+## **Final revision**
+
+| Concept              | Remember                                       |
+| -------------------- | ---------------------------------------------- |
+| Query processing     | Parsing, rewriting, optimization and execution |
+| Execution plan       | Describes how the query runs                   |
+| EXPLAIN              | Inspects the execution plan                    |
+| Full table scan      | Reads the table rows                           |
+| Index scan           | Uses an index to locate rows                   |
+| Nested Loop Join     | Searches for matches row by row                |
+| Hash Join            | Uses a hash table to match rows                |
+| Sort Merge Join      | Sorts and merges matching keys                 |
+| Cost-based optimizer | Chooses a plan using estimated costs           |
+| Statistics           | Help estimate query costs                      |
+| N+1 problem          | One collection query plus one query per item   |
+| Keyset pagination    | Uses the last-seen key to fetch the next page  |
+
+## **DBMS: Database Recovery and Deadlocks**
+
+In the previous lesson, we covered query execution and optimization.
+
+Now we'll study two important DBMS topics:
+
+- Database recovery, how a database restores data after a failure.
+- Database deadlocks, how transactions get stuck waiting for one another.
+
+These topics are closely connected to transaction management and ACID properties.
+
+## **Database Recovery**
+
+### **What is database recovery?**
+
+Database recovery is the process of restoring a database to a consistent state after a failure.
+
+Failures include:
+
+- Power failure.
+- Operating system crash.
+- Database server crash.
+- Hardware failure.
+- Transaction failure.
+- Accidental data modification.
+
+Consider a bank transfer.
+
+Account A has ₹10,000.
+
+Account B has ₹5,000.
+
+You transfer ₹2,000 from A to B.
+
+The transaction performs two operations:
+
+```
+UPDATE Accounts
+SET balance = balance - 2000
+WHERE account_id = 'A';
+
+UPDATE Accounts
+SET balance = balance + 2000
+WHERE account_id = 'B';
+```
+
+Expected balances:
+
+| Account | Before  | After  |
+| ------- | ------- | ------ |
+| A       | ₹10,000 | ₹8,000 |
+| B       | ₹5,000  | ₹7,000 |
+
+But suppose the database crashes after deducting ₹2,000 from A and before adding it to B.
+
+Without recovery, the database might contain:
+
+| Account | Balance |
+| ------- | ------- |
+| A       | ₹8,000  |
+| B       | ₹5,000  |
+
+The database has lost ₹2,000 from the combined account balance.
+
+Recovery mechanisms help prevent this inconsistent state from becoming permanent.
+
+## **Transaction Logs**
+
+### **What is a transaction log?**
+
+A transaction log is a record of database changes and transaction events.
+
+The database uses it to recover data after failures.
+
+For example, a simplified log might look like this:
+
+| Log record | Operation                                 |
+| ---------- | ----------------------------------------- |
+| L1         | Transaction T1 started                    |
+| L2         | T1 changed Account A from 10,000 to 8,000 |
+| L3         | T1 changed Account B from 5,000 to 7,000  |
+| L4         | T1 committed                              |
+
+The database records enough information to determine which transactions completed and which did not.
+
+A log record often contains information such as:
+
+- Transaction identifier.
+- Data item or page identifier.
+- Previous value.
+- New value.
+- Log sequence number.
+- Commit information.
+
+Actual log formats vary by database system.
+
+### **Why do we need logs?**
+
+Suppose a crash happens after L2 but before L3.
+
+The log tells the recovery system:
+
+- T1 started.
+- Account A was modified.
+- T1 did not commit.
+
+The recovery system identifies T1 as an incomplete transaction and reverses its effects when required.
+
+This is called UNDO.
+
+Now suppose the crash happens after L4, but the updated data pages have not yet been written to the database's main data files.
+
+The log shows that T1 committed.
+
+The recovery system reapplies the committed changes when required.
+
+This is called REDO.
+
+## **UNDO and REDO**
+
+These are fundamental recovery operations.
+
+### **UNDO**
+
+UNDO reverses changes made by an incomplete or aborted transaction.
+
+Example:
+
+Before transaction:
+
+```
+Account A = ₹10,000
+```
+
+Transaction changes it:
+
+```
+Account A = ₹8,000
+```
+
+But the transaction fails before COMMIT.
+
+UNDO restores:
+
+```
+Account A = ₹10,000
+```
+
+### **REDO**
+
+REDO reapplies changes made by a committed transaction when those changes are missing from the database's data files.
+
+Example:
+
+Transaction commits:
+
+```
+Account A = ₹8,000
+```
+
+But a crash occurs before the modified data page is written to disk.
+
+REDO reapplies the committed change:
+
+```
+Account A = ₹8,000
+```
+
+### **UNDO vs REDO**
+
+| UNDO                                        | REDO                              |
+| ------------------------------------------- | --------------------------------- |
+| Reverses changes                            | Reapplies changes                 |
+| Used for incomplete or aborted transactions | Used to restore committed changes |
+| Restores previous values                    | Applies new values                |
+
+Memory tip:
+
+- UNDO means go back.
+- REDO means apply again.
+
+## **Write-Ahead Logging (WAL)**
+
+### **What is WAL?**
+
+WAL stands for Write-Ahead Logging.
+
+It follows an important rule:
+
+The database must write the relevant log record to stable storage before writing the corresponding modified data page to the database's data files.
+
+Why?
+
+Suppose the database updates an account balance.
+
+The modified data page is still in memory.
+
+Before writing that page to the main database files, the corresponding log record must be safely written.
+
+If the server crashes, the database uses the log to recover.
+
+**Simplified WAL sequence**
+
+1. **Transaction changes data**
+
+   Account A changes from ₹10,000 to ₹8,000 in memory.
+2. **Write log record**
+
+   Record the old and new values in the transaction log.
+3. **Flush required log records**
+
+   Ensure the log is safely stored before the corresponding data page is written.
+4. **Write data page**
+
+   The modified page is written to the database files later.
+
+Important: WAL does not mean every modified data page must be written immediately. The log and data pages have different write schedules.
+
+### **Why is WAL important?**
+
+- Supports crash recovery.
+- Helps maintain atomicity.
+- Supports durability.
+- Allows the database to recover committed changes.
+- Helps reverse incomplete transactions.
+
+PostgreSQL uses WAL. Other database systems have their own logging and recovery implementations.
+
+## **Checkpoints**
+
+### **What is a checkpoint?**
+
+A checkpoint is a recovery mechanism that records a known recovery position and helps limit how much historical log information the database needs to process during recovery.
+
+Consider this simplified timeline:
+
+```
+Transaction T1 starts
+       |
+       v
+Database changes occur
+       |
+       v
+Transaction T1 commits
+       |
+       v
+Checkpoint
+       |
+       v
+More transactions occur
+       |
+       v
+Database crash
+```
+
+During recovery, the database uses checkpoint information to determine where recovery processing needs to begin.
+
+Without checkpoints, the database might need to examine a much larger portion of its transaction log.
+
+Important: A checkpoint does not necessarily mean every active transaction has finished or every dirty page has been written. Exact checkpoint behavior differs across DBMSs.
+
+### **Why do databases use checkpoints?**
+
+- Reduce recovery time.
+- Limit the amount of log processing.
+- Help manage dirty pages.
+- Establish recovery positions.
+
+## **Crash Recovery Example**
+
+Suppose the log contains:
+
+| Log record | Transaction    |
+| ---------- | -------------- |
+| L1         | T1 started     |
+| L2         | T1 updated A   |
+| L3         | T1 committed   |
+| L4         | T2 started     |
+| L5         | T2 updated B   |
+| L6         | T3 started     |
+| L7         | T3 updated C   |
+| L8         | T3 committed   |
+| L9         | Database crash |
+
+At the time of the crash:
+
+- T1 committed.
+- T2 did not commit.
+- T3 committed.
+
+The simplified recovery actions are:
+
+| Transaction | Status     | Recovery action                 |
+| ----------- | ---------- | ------------------------------- |
+| T1          | Committed  | REDO if its changes are missing |
+| T2          | Incomplete | UNDO its changes                |
+| T3          | Committed  | REDO if its changes are missing |
+
+The exact recovery algorithm depends on the database's logging and checkpoint implementation.
+
+The important interview principle is:
+
+Committed transactions must survive recovery. Incomplete transactions must not leave partial effects.
+
+## **Database Deadlocks**
+
+### **What is a deadlock?**
+
+A deadlock happens when two or more transactions wait indefinitely for resources held by one another.
+
+Let's understand this with a simple example.
+
+There are two database rows:
+
+- Row A.
+- Row B.
+
+Two transactions operate on them.
+
+Transaction T1:
+
+```
+BEGIN;
+
+UPDATE Accounts
+SET balance = balance - 100
+WHERE account_id = 'A';
+
+UPDATE Accounts
+SET balance = balance + 100
+WHERE account_id = 'B';
+```
+
+Transaction T2:
+
+```
+BEGIN;
+
+UPDATE Accounts
+SET balance = balance - 200
+WHERE account_id = 'B';
+
+UPDATE Accounts
+SET balance = balance + 200
+WHERE account_id = 'A';
+```
+
+Suppose the following happens:
+
+1. T1 locks Row A.
+2. T2 locks Row B.
+3. T1 requests Row B, but T2 holds it.
+4. T2 requests Row A, but T1 holds it.
+
+Now both transactions are waiting.
+
+Neither transaction proceeds.
+
+**Deadlock situation**
+
+**Transaction T1**
+
+Holds Row A
+
+Waiting for Row B
+
+**Transaction T2**
+
+Holds Row B
+
+Waiting for Row A
+
+**Both transactions are stuck.**
+
+The database needs a mechanism to detect and resolve this situation.
+
+## **Four Necessary Conditions for Deadlock**
+
+A deadlock requires four conditions, traditionally called the Coffman conditions.
+
+All four must be present.
+
+### **Mutual Exclusion**
+
+A resource is held by one transaction at a time when the resource requires exclusive access.
+
+Example: T1 holds an exclusive lock on Row A.
+
+T2 cannot acquire another conflicting exclusive lock on Row A.
+
+### **Hold and Wait**
+
+A transaction holds one resource while waiting for another.
+
+Example:
+
+- T1 holds Row A.
+- T1 waits for Row B.
+
+### **No Preemption**
+
+A resource cannot simply be taken away from a transaction. The transaction must release it, usually by committing or rolling back.
+
+### **Circular Wait**
+
+Transactions form a circular chain of waiting.
+
+Example:
+
+```
+T1 waits for T2
+T2 waits for T1
+```
+
+For a longer cycle:
+
+```
+T1 → T2 → T3 → T1
+```
+
+### **Remember the four conditions**
+
+| Condition        | Meaning                                        |
+| ---------------- | ---------------------------------------------- |
+| Mutual Exclusion | Resource cannot be shared in a conflicting way |
+| Hold and Wait    | Holds one resource while waiting for another   |
+| No Preemption    | Resource cannot be forcibly taken away         |
+| Circular Wait    | Waiting forms a cycle                          |
+
+Interview question:
+
+What are the four necessary conditions for deadlock?
+
+Answer: Mutual exclusion, hold and wait, no preemption and circular wait.
+
+## **Wait-for Graph**
+
+### **What is a wait-for graph?**
+
+A wait-for graph represents which transactions are waiting for other transactions.
+
+Each transaction is represented by a node.
+
+An arrow from T1 to T2 means:
+
+T1 is waiting for a resource currently held by T2.
+
+Consider:
+
+- T1 holds Row A and waits for Row B.
+- T2 holds Row B and waits for Row A.
+
+The graph is:
+
+```
+T1 ─────→ T2
+↑         |
+|         |
+└─────────┘
+```
+
+There is a cycle.
+
+A cycle in a wait-for graph indicates deadlock in the usual single-instance resource model used for database lock deadlock detection.
+
+For example:
+
+```
+T1 → T2 → T3 → T1
+```
+
+This also indicates a deadlock cycle.
+
+### **Interview question**
+
+How does a database detect deadlocks?
+
+Answer:
+
+A database can construct or maintain a wait-for graph. It looks for cycles. When it finds a deadlock, it chooses a transaction to abort or roll back so the remaining transactions proceed.
+
+Some database systems use different internal detection algorithms, but cycle detection is a fundamental concept.
+
+## **Deadlock Prevention**
+
+Deadlock prevention means designing the system so at least one of the four necessary deadlock conditions cannot occur.
+
+### **Prevent Circular Wait**
+
+Assign a fixed order to resources.
+
+For example:
+
+```
+Always lock Row A before Row B.
+```
+
+Both T1 and T2 must acquire locks in the same order.
+
+This prevents the circular waiting pattern in our example.
+
+### **Prevent Hold and Wait**
+
+Require a transaction to acquire all required resources before it starts processing.
+
+This is not always practical because the transaction might not know all required resources in advance.
+
+### **Allow Preemption**
+
+The system might abort a transaction and release its locks when necessary.
+
+Database deadlock resolution commonly uses transaction rollback rather than physically taking a lock away while the transaction continues.
+
+### **Reduce Mutual Exclusion**
+
+Use shared locks or other concurrency techniques when operations do not require exclusive access.
+
+However, exclusive access is still necessary for many modifications.
+
+## **Deadlock Detection and Recovery**
+
+Most relational databases detect deadlocks and automatically select a transaction as a victim.
+
+Example:
+
+```
+T1 holds Row A
+T2 holds Row B
+
+T1 waits for Row B
+T2 waits for Row A
+```
+
+The database detects the cycle.
+
+It chooses T2 as the victim.
+
+Then:
+
+1. T2 is rolled back.
+2. T2's locks are released.
+3. T1 acquires Row B.
+4. T1 completes.
+
+The application receives an error for the aborted transaction.
+
+The application should handle the error and retry the transaction when appropriate.
+
+Important: The database does not guarantee that the same transaction will always be selected as the victim. Selection policies vary.
+
+## **Deadlock vs Starvation**
+
+These concepts are related but different.
+
+| Deadlock                                     | Starvation                                             |
+| -------------------------------------------- | ------------------------------------------------------ |
+| Transactions wait for one another in a cycle | A transaction repeatedly fails to get resources        |
+| No transaction in the cycle progresses       | Other transactions continue progressing                |
+| Usually resolved by aborting a transaction   | Addressed through fair scheduling or priority policies |
+
+Example of starvation:
+
+A low-priority transaction repeatedly waits because higher-priority transactions keep acquiring the resource first.
+
+The system continues working, but the low-priority transaction makes no progress.
+
+## **Practical Example: Preventing Deadlocks in Applications**
+
+Suppose two application requests update the same two account records.
+
+One request locks Account A and then Account B.
+
+Another locks Account B and then Account A.
+
+This creates a deadlock risk.
+
+A practical solution is to acquire locks in a consistent order.
+
+For example, always lock accounts in ascending account ID order.
+
+```
+Account A → Account B
+```
+
+Both transactions follow the same sequence.
+
+This reduces circular wait.
+
+Other practical precautions:
+
+- Keep transactions short.
+- Avoid unnecessary locks.
+- Access shared resources in a consistent order.
+- Add appropriate indexes so updates locate rows efficiently.
+- Handle deadlock errors with controlled retries.
+- Avoid waiting for external services while holding database locks.
+
+An important point: Indexes help reduce the amount of work needed to locate rows, but they do not eliminate every deadlock.
+
+## **Solved interview questions**
+
+**What is database recovery?**
+
+Database recovery restores the database to a consistent state after a failure.
+
+**What is a transaction log?**
+
+A record of transaction operations and database changes used for recovery.
+
+**What is Write-Ahead Logging?**
+
+WAL requires the relevant log record to reach stable storage before the corresponding modified data page is written to the database files.
+
+**What is a checkpoint?**
+
+A recovery mechanism that records a known recovery position and helps reduce recovery work.
+
+**What is the difference between UNDO and REDO?**
+
+UNDO reverses incomplete changes. REDO reapplies committed changes when needed.
+
+**Why do databases need both UNDO and REDO?**
+
+To prevent incomplete transactions from leaving partial effects and to preserve committed changes after a crash.
+
+**What is a deadlock?**
+
+A situation where transactions wait for resources held by one another, creating a cycle that prevents progress.
+
+**What are the four necessary conditions for deadlock?**
+
+Mutual exclusion, hold and wait, no preemption and circular wait.
+
+**What is a wait-for graph?**
+
+A directed graph showing which transactions are waiting for other transactions. A cycle indicates deadlock under the usual database lock model.
+
+**How do databases recover from deadlocks?**
+
+They detect the deadlock, choose a victim transaction, roll it back and release its locks.
+
+**How do you reduce deadlocks?**
+
+Use consistent lock ordering, keep transactions short, avoid unnecessary locks and retry aborted transactions safely.
+
+## **Quick revision**
+
+| Term               | Key point                                                 |
+| ------------------ | --------------------------------------------------------- |
+| Recovery           | Restore database consistency after failure                |
+| Transaction log    | Records changes and transaction events                    |
+| UNDO               | Reverse incomplete changes                                |
+| REDO               | Reapply committed changes when needed                     |
+| WAL                | Log must be safely written before corresponding data page |
+| Checkpoint         | Helps limit recovery work                                 |
+| Deadlock           | Transactions wait in a cycle                              |
+| Coffman conditions | Four necessary conditions for deadlock                    |
+| Wait-for graph     | Represents transaction waiting relationships              |
+| Deadlock recovery  | Abort a victim and release its locks                      |
+| Starvation         | A transaction repeatedly fails to get resources           |
+
+## **DBMS: Views, Materialized Views, Stored Procedures, Functions and Triggers**
+
+These database objects help developers organize SQL logic, control data access and automate database operations.
+
+We'll learn each one from the basics.
+
+## **Views**
+
+### **What is a view?**
+
+A view is a virtual table created from the result of a SQL query.
+
+It usually does not store the actual result rows. Instead, the database stores the query definition and runs it when you access the view.
+
+Suppose your Employees table contains:
+
+| employee_id | name  | department  | salary |
+| ----------- | ----- | ----------- | ------ |
+| 101         | Ravi  | Engineering | 70000  |
+| 102         | Priya | HR          | 55000  |
+| 103         | Arjun | Engineering | 80000  |
+| 104         | Sneha | Sales       | 60000  |
+
+You often need only employee names and departments.
+
+Instead of writing the same query repeatedly, create a view.
+
+```
+CREATE VIEW EmployeeDetails AS
+SELECT employee_id, name, department
+FROM Employees;
+```
+
+Now use it like a table:
+
+```
+SELECT *
+FROM EmployeeDetails;
+```
+
+Output:
+
+| employee_id | name  | department  |
+| ----------- | ----- | ----------- |
+| 101         | Ravi  | Engineering |
+| 102         | Priya | HR          |
+| 103         | Arjun | Engineering |
+| 104         | Sneha | Sales       |
+
+The view hides the salary column.
+
+### **Why do we use views?**
+
+- Simplify complex queries.
+- Hide sensitive columns.
+- Provide controlled access to data.
+- Reuse commonly needed queries.
+- Present data in a convenient format.
+
+### **Views for data security**
+
+Suppose HR employees need employee names and departments but should not see salaries.
+
+Create:
+
+```
+CREATE VIEW PublicEmployeeDetails AS
+SELECT employee_id, name, department
+FROM Employees;
+```
+
+Grant access to the view instead of granting unrestricted access to the underlying table.
+
+The exact permission commands depend on the DBMS.
+
+Important: A view is not automatically a security boundary. You must configure permissions correctly and consider the database's view security rules.
+
+### **Can we modify data through a view?**
+
+Some views are updatable.
+
+For example:
+
+```
+CREATE VIEW EngineeringEmployees AS
+SELECT employee_id, name, department
+FROM Employees
+WHERE department = 'Engineering';
+```
+
+You might be able to insert, update or delete rows through this view.
+
+Example:
+
+```
+UPDATE EngineeringEmployees
+SET name = 'Ravi Kumar'
+WHERE employee_id = 101;
+```
+
+This updates the underlying Employees table if the view is updatable.
+
+However, views involving joins, grouping, aggregation, DISTINCT or complex expressions often have restrictions. Rules vary by DBMS.
+
+### **How do we modify or delete a view?**
+
+Modify the view definition:
+
+```
+CREATE OR REPLACE VIEW EmployeeDetails AS
+SELECT employee_id, name, department, salary
+FROM Employees;
+```
+
+This syntax is supported by PostgreSQL and several other databases. MySQL also supports `CREATE OR REPLACE VIEW`.
+
+Delete the view:
+
+```
+DROP VIEW EmployeeDetails;
+```
+
+Dropping a view does not delete the underlying Employees table.
+
+## **Materialized Views**
+
+### **What is a materialized view?**
+
+A materialized view stores the result of a query physically.
+
+Unlike a regular view, it does not need to calculate the complete result from scratch every time you access it.
+
+Suppose your company has millions of sales records.
+
+You frequently need total sales by department.
+
+```
+SELECT department, SUM(amount) AS total_sales
+FROM Sales
+GROUP BY department;
+```
+
+Running this query repeatedly might be expensive.
+
+A materialized view stores the result.
+
+```
+CREATE MATERIALIZED VIEW DepartmentSales AS
+SELECT department, SUM(amount) AS total_sales
+FROM Sales
+GROUP BY department;
+```
+
+Now:
+
+```
+SELECT *
+FROM DepartmentSales;
+```
+
+The database reads the stored result.
+
+### **Regular view vs Materialized view**
+
+| Regular View                                  | Materialized View                     |
+| --------------------------------------------- | ------------------------------------- |
+| Usually stores the query definition           | Stores query results                  |
+| Calculates results when accessed              | Reads stored results                  |
+| Reflects current underlying data when queried | Might contain stale data              |
+| Usually requires less storage                 | Requires additional storage           |
+| Useful for simplifying queries                | Useful for expensive repeated queries |
+
+### **What happens when the original table changes?**
+
+Suppose the Sales table receives a new record.
+
+The regular view reflects the updated data when queried.
+
+The materialized view might still contain the previous result until it is refreshed.
+
+In PostgreSQL:
+
+```
+REFRESH MATERIALIZED VIEW DepartmentSales;
+```
+
+This refreshes the stored result.
+
+Some databases support automatic or incremental refresh mechanisms. Others have different syntax and capabilities.
+
+### **When should you use a materialized view?**
+
+- Large reporting queries.
+- Dashboard summaries.
+- Expensive aggregations.
+- Repeated analytical queries.
+- Data that does not need immediate freshness.
+
+Example:
+
+A dashboard displays total monthly revenue. Instead of recalculating millions of sales records every time, the application reads a refreshed materialized view.
+
+## **Stored Procedures**
+
+### **What is a stored procedure?**
+
+A stored procedure is a named collection of SQL statements stored in the database.
+
+You execute it when you need that database logic.
+
+Suppose your application frequently transfers money between two accounts.
+
+You might define the transfer logic inside a stored procedure.
+
+A simplified MySQL example:
+
+```
+DELIMITER //
+
+CREATE PROCEDURE TransferMoney(
+    IN from_account INT,
+    IN to_account INT,
+    IN transfer_amount DECIMAL(10,2)
+)
+BEGIN
+    START TRANSACTION;
+
+    UPDATE Accounts
+    SET balance = balance - transfer_amount
+    WHERE account_id = from_account;
+
+    UPDATE Accounts
+    SET balance = balance + transfer_amount
+    WHERE account_id = to_account;
+
+    COMMIT;
+END //
+
+DELIMITER ;
+```
+
+Execute it:
+
+```
+CALL TransferMoney(101, 102, 2000);
+```
+
+The procedure performs the transfer operations.
+
+This is a simplified illustration. A production procedure should validate the amount, check account existence and available balance, handle errors, and roll back on failure.
+
+### **Types of parameters**
+
+Stored procedures often support three parameter modes.
+
+| Parameter | Meaning                                     |
+| --------- | ------------------------------------------- |
+| IN        | Pass a value into the procedure             |
+| OUT       | Return a value through a parameter          |
+| INOUT     | Pass a value in and return a modified value |
+
+For example, a MySQL procedure with an OUT parameter:
+
+```
+DELIMITER //
+
+CREATE PROCEDURE GetEmployeeCount(
+    OUT total INT
+)
+BEGIN
+    SELECT COUNT(*)
+    INTO total
+    FROM Employees;
+END //
+
+DELIMITER ;
+```
+
+Call it:
+
+```
+CALL GetEmployeeCount(@count);
+
+SELECT @count;
+```
+
+The output variable contains the employee count.
+
+### **Why use stored procedures?**
+
+- Reuse database logic.
+- Centralize business operations.
+- Reduce repeated SQL code.
+- Control access to database operations.
+- Reduce application-to-database round trips in suitable cases.
+
+### **Disadvantages**
+
+- Business logic becomes tied to the database.
+- Debugging and testing might be more difficult.
+- Procedures use database-specific languages and syntax.
+- Large amounts of application logic inside procedures can make maintenance harder.
+
+## **Functions**
+
+### **What is a database function?**
+
+A database function is a reusable routine that returns a value.
+
+For example, you might create a function that calculates an annual salary from a monthly salary.
+
+PostgreSQL example:
+
+```
+CREATE FUNCTION AnnualSalary(monthly_salary NUMERIC)
+RETURNS NUMERIC
+LANGUAGE SQL
+AS $$
+    SELECT monthly_salary * 12;
+$$;
+```
+
+Use it:
+
+```
+SELECT
+    name,
+    AnnualSalary(salary) AS annual_salary
+FROM Employees;
+```
+
+If Ravi earns ₹70,000 per month, the function returns ₹8,40,000.
+
+### **Types of functions**
+
+Two broad categories are:
+
+- Built-in functions.
+- User-defined functions.
+
+Built-in examples:
+
+```
+SELECT UPPER('ravi');
+SELECT LOWER('ENGINEERING');
+SELECT LENGTH('Google');
+SELECT CURRENT_DATE;
+```
+
+User-defined functions are created by developers for specific operations.
+
+### **Function vs Stored Procedure**
+
+| Function                                         | Stored Procedure                                 |
+| ------------------------------------------------ | ------------------------------------------------ |
+| Designed to return a value or table              | Designed to perform a database operation         |
+| Often called inside SQL expressions              | Usually invoked using a procedure-call statement |
+| Useful for calculations and reusable expressions | Useful for multi-step database operations        |
+| Restrictions on side effects vary by DBMS        | Often supports more procedural operations        |
+
+These are general differences, not universal rules. PostgreSQL functions can return tables, and database-specific function capabilities vary.
+
+## **Triggers**
+
+### **What is a trigger?**
+
+A trigger is a database operation that executes automatically when a specified event occurs.
+
+You do not call a trigger directly like a stored procedure.
+
+The database fires it when the configured event happens.
+
+Common trigger events:
+
+- INSERT.
+- UPDATE.
+- DELETE.
+
+Suppose your company needs to maintain an audit record whenever an employee's salary changes.
+
+You have two tables.
+
+**Employees**
+
+| employee_id | name | salary |
+| ----------- | ---- | ------ |
+| 101         | Ravi | 70000  |
+
+**SalaryAudit**
+
+| employee_id | old_salary | new_salary |
+| ----------- | ---------- | ---------- |
+|             |            |            |
+
+When Ravi's salary changes, the trigger records the previous and new salaries.
+
+PostgreSQL example:
+
+First, create the audit table:
+
+```
+CREATE TABLE SalaryAudit (
+    audit_id SERIAL PRIMARY KEY,
+    employee_id INT,
+    old_salary NUMERIC,
+    new_salary NUMERIC,
+    changed_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+```
+
+Create a trigger function:
+
+```
+CREATE FUNCTION LogSalaryChange()
+RETURNS TRIGGER
+LANGUAGE plpgsql
+AS $$
+BEGIN
+    INSERT INTO SalaryAudit (
+        employee_id,
+        old_salary,
+        new_salary
+    )
+    VALUES (
+        OLD.employee_id,
+        OLD.salary,
+        NEW.salary
+    );
+
+    RETURN NEW;
+END;
+$$;
+```
+
+Create the trigger:
+
+```
+CREATE TRIGGER salary_update_trigger
+AFTER UPDATE OF salary ON Employees
+FOR EACH ROW
+WHEN (OLD.salary IS DISTINCT FROM NEW.salary)
+EXECUTE FUNCTION LogSalaryChange();
+```
+
+Now update Ravi's salary:
+
+```
+UPDATE Employees
+SET salary = 80000
+WHERE employee_id = 101;
+```
+
+The database automatically fires the trigger.
+
+The audit table receives:
+
+| employee_id | old_salary | new_salary |
+| ----------- | ---------- | ---------- |
+| 101         | 70000      | 80000      |
+
+Here:
+
+- `OLD` represents the row before the change.
+- `NEW` represents the row after the change.
+- `AFTER UPDATE` means the trigger executes after the update operation.
+- `FOR EACH ROW` means it executes once for each affected row.
+
+PostgreSQL supports `OLD` and `NEW` in row-level triggers. Other DBMSs have their own syntax and trigger behavior.
+
+### **BEFORE vs AFTER triggers**
+
+| BEFORE Trigger                                   | AFTER Trigger                          |
+| ------------------------------------------------ | -------------------------------------- |
+| Executes before the database operation completes | Executes after the operation           |
+| Useful for validating or modifying incoming data | Useful for auditing or related actions |
+| Can modify the incoming row in supported DBMSs   | Usually observes the completed change  |
+
+### **Row-level vs Statement-level triggers**
+
+**Row-level trigger**
+
+Executes once for every affected row.
+
+If an UPDATE changes 100 rows, a row-level trigger fires 100 times.
+
+**Statement-level trigger**
+
+Executes once for the entire SQL statement, regardless of how many rows it changes.
+
+Support and syntax vary by database. PostgreSQL supports both.
+
+### **Why use triggers?**
+
+- Audit logging.
+- Automatic tracking of changes.
+- Enforcing certain data rules.
+- Maintaining related database information.
+- Recording specific database events.
+
+### **Disadvantages of triggers**
+
+- They execute automatically, which can make behavior harder to trace.
+- They add work to INSERT, UPDATE or DELETE operations.
+- They can create unexpected side effects.
+- Poorly designed triggers can cause recursion or complex dependencies.
+- They can make debugging difficult.
+
+Use triggers when automatic database-level behavior is appropriate. Avoid hiding large amounts of business logic inside them.
+
+## **Compare all five database objects**
+
+| Feature           | Main purpose                                | How it runs                                |
+| ----------------- | ------------------------------------------- | ------------------------------------------ |
+| View              | Present data as a virtual table             | Queried like a table                       |
+| Materialized View | Store query results                         | Queried like a table, refreshed separately |
+| Stored Procedure  | Execute a collection of database operations | Called explicitly                          |
+| Function          | Return a reusable result                    | Called in an expression or SQL statement   |
+| Trigger           | Automatically react to database events      | Fired by an event                          |
+
+## **Practical scenario**
+
+Suppose you are developing an Employee Management System.
+
+Here is where each object fits:
+
+| Requirement                                                                   | Suitable object   |
+| ----------------------------------------------------------------------------- | ----------------- |
+| Show employees without exposing salary                                        | View              |
+| Display precomputed department salary totals                                  | Materialized View |
+| Transfer an employee between departments through multiple database operations | Stored Procedure  |
+| Calculate annual salary                                                       | Function          |
+| Record every salary modification                                              | Trigger           |
+
+## **Solved Google interview questions**
+
+**What is a view?**
+
+A view is a virtual table based on a stored SQL query.
+
+**Does a regular view store data?**
+
+Usually, no. It stores the query definition and calculates results when accessed.
+
+**What is a materialized view?**
+
+A materialized view physically stores the result of a query.
+
+**What is the main difference between a view and a materialized view?**
+
+A regular view generally calculates its result when queried. A materialized view reads stored results that need refreshing.
+
+**What is a stored procedure?**
+
+A named collection of SQL statements stored in the database and executed when called.
+
+**What is a database function?**
+
+A reusable database routine designed to return a value or result.
+
+**What is a trigger?**
+
+A database routine that executes automatically when a configured database event occurs.
+
+**What is the difference between OLD and NEW in triggers?**
+
+OLD represents the previous row values. NEW represents the incoming or updated row values, where supported.
+
+**Can a trigger be called directly?**
+
+Usually, no. The database fires it automatically when its configured event occurs.
+
+**Can a view be updated?**
+
+Some simple views are updatable. Views involving complex joins, grouping or aggregation often have restrictions.
+
+**Why use materialized views for dashboards?**
+
+They store expensive query results so repeated dashboard requests do not need to recalculate everything.
+
+## **Quick revision**
+
+- View: virtual table based on a query.
+- Materialized View: physically stored query result.
+- Stored Procedure: reusable database operation.
+- Function: reusable routine that returns a result.
+- Trigger: automatic response to a database event.
+- OLD: previous row values.
+- NEW: incoming or updated row values.
+- Refresh: update a materialized view's stored result.
+
+## **DBMS: NoSQL Databases**
+
+So far, we've focused mainly on relational databases such as MySQL and PostgreSQL.
+
+Now let's understand NoSQL databases, why they exist, how they work and when companies use them.
+
+## **What is NoSQL?**
+
+NoSQL stands for "Not Only SQL".
+
+It refers to a category of databases that use data models other than the traditional relational table model, or provide different approaches to storing and accessing data.
+
+Popular examples include:
+
+- MongoDB
+- Redis
+- Apache Cassandra
+- Amazon DynamoDB
+- Neo4j
+
+Traditional relational databases organize data into tables with rows and columns.
+
+Many NoSQL databases use models such as:
+
+- Document.
+- Key-value.
+- Column-family.
+- Graph.
+
+## **SQL vs NoSQL**
+
+Consider an Employee Management System.
+
+In a relational database, you might store employees in one table and departments in another.
+
+**Employees**
+
+| employee_id | name  | department_id |
+| ----------- | ----- | ------------- |
+| 101         | Ravi  | 10            |
+| 102         | Priya | 20            |
+
+**Departments**
+
+| department_id | department_name |
+| ------------- | --------------- |
+| 10            | Engineering     |
+| 20            | HR              |
+
+The relationship connects employees to departments.
+
+In a document database, you might store an employee as a document:
+
+```
+{
+  "employee_id": 101,
+  "name": "Ravi",
+  "department": {
+    "department_id": 10,
+    "department_name": "Engineering"
+  },
+  "skills": ["JavaScript", "Vue", "TypeScript"]
+}
+```
+
+The employee's department and skills are stored inside the same document.
+
+**Relational vs Document model**
+
+**Relational model**
+
+**Employees**
+
+employee_id | name | department_id
+
+101 | Ravi | 10
+
+**Departments**
+
+department_id | name
+
+10 | Engineering
+
+Related through a department ID.
+
+**Document model**
+
+Employee document
+
+Employee + department + skills in one document
+
+101
+
+Ravi
+
+Engineering
+
+Neither model is automatically better. The right choice depends on your data, access patterns, consistency requirements and application needs.
+
+## **Types of NoSQL databases**
+
+There are four major categories.
+
+## **Document Databases**
+
+### **What is a document database?**
+
+A document database stores data as documents, often in JSON-like formats.
+
+A document contains fields and values. Different documents in the same collection do not always need identical fields.
+
+MongoDB is a popular document database.
+
+### **MongoDB example**
+
+Imagine an Employees collection.
+
+One document:
+
+```
+{
+  "_id": 101,
+  "name": "Ravi",
+  "age": 27,
+  "department": "Engineering",
+  "skills": ["Vue", "JavaScript", "TypeScript"]
+}
+```
+
+Another document:
+
+```
+{
+  "_id": 102,
+  "name": "Priya",
+  "department": "HR",
+  "location": "Hyderabad"
+}
+```
+
+Notice:
+
+- Ravi has an age and skills field.
+- Priya has a location field.
+- The documents have different fields.
+
+This flexibility is called schema flexibility.
+
+It does not mean MongoDB has no schema. You can enforce validation rules when needed.
+
+### **Basic MongoDB operations**
+
+In MongoDB, a database contains collections, and collections contain documents.
+
+The relational comparison is:
+
+| Relational database | MongoDB    |
+| ------------------- | ---------- |
+| Database            | Database   |
+| Table               | Collection |
+| Row                 | Document   |
+| Column              | Field      |
+| Primary key         | `_id`      |
+
+Insert a document:
+
+```
+db.employees.insertOne({
+  name: "Ravi",
+  department: "Engineering",
+  salary: 70000
+});
+```
+
+Find employees:
+
+```
+db.employees.find();
+```
+
+Find Engineering employees:
+
+```
+db.employees.find({
+  department: "Engineering"
+});
+```
+
+Update an employee:
+
+```
+db.employees.updateOne(
+  { name: "Ravi" },
+  { $set: { salary: 80000 } }
+);
+```
+
+Delete an employee:
+
+```
+db.employees.deleteOne({
+  name: "Ravi"
+});
+```
+
+These are MongoDB commands, not standard SQL.
+
+### **When should you use a document database?**
+
+- Product catalogs with different product attributes.
+- Content management systems.
+- User profiles.
+- Applications with nested data.
+- Data structures that change frequently.
+
+Example:
+
+An online store sells laptops, shoes and furniture.
+
+Each product has different attributes.
+
+Laptop:
+
+```
+{
+  "name": "Laptop",
+  "processor": "Intel i7",
+  "ram": "16GB",
+  "storage": "512GB SSD"
+}
+```
+
+Shoes:
+
+```
+{
+  "name": "Running Shoes",
+  "size": 9,
+  "color": "Black",
+  "material": "Mesh"
+}
+```
+
+A document model handles these varying attributes naturally.
+
+## **Key-Value Databases**
+
+### **What is a key-value database?**
+
+A key-value database stores data as pairs:
+
+```
+Key → Value
+```
+
+Each value is retrieved using its key.
+
+Example:
+
+```
+user:101 → Ravi
+user:102 → Priya
+user:103 → Arjun
+```
+
+Think of it like a dictionary in JavaScript.
+
+```
+const users = {
+  "user:101": "Ravi",
+  "user:102": "Priya",
+  "user:103": "Arjun"
+};
+
+console.log(users["user:101"]);
+```
+
+Output:
+
+```
+Ravi
+```
+
+Redis is a popular in-memory data store commonly used as a key-value database.
+
+
+### **Redis examples**
+
+Set a value:
+
+```
+SET user:101 "Ravi"
+```
+
+Get a value:
+
+```
+GET user:101
+```
+
+Output:
+
+```
+"Ravi"
+```
+
+Set an expiry time:
+
+```
+SET otp:101 "482913" EX 300
+```
+
+This stores an OTP with a 300-second expiry.
+
+### **Where is Redis used?**
+
+- Caching.
+- Session storage.
+- OTP storage.
+- Rate limiting.
+- Real-time counters.
+- Leaderboards.
+
+Example:
+
+Suppose a user logs into your application.
+
+Instead of querying the database repeatedly to retrieve the user's session information, your backend might retrieve it from Redis.
+
+This reduces repeated database work.
+
+Important: Redis is primarily an in-memory data store. It supports persistence options, but its storage and recovery behavior differs from a traditional relational database.
+
+## **Column-Family Databases**
+
+### **What is a column-family database?**
+
+A column-family database organizes data into rows and groups related columns into column families.
+
+It is designed for distributed storage and large-scale data access patterns.
+
+Apache Cassandra is a popular example.
+
+Consider this simplified data:
+
+| user_id | name  | city      | age |
+| ------- | ----- | --------- | --- |
+| 101     | Ravi  | Hyderabad | 27  |
+| 102     | Priya | Chennai   | 25  |
+| 103     | Arjun | Bengaluru | 29  |
+
+This looks like a regular table, but Cassandra's data model is based on partition keys, clustering columns and column definitions.
+
+It is not simply a relational table stored vertically.
+
+### **Cassandra concepts**
+
+- Keyspace: Similar to a database namespace.
+- Table: Stores rows.
+- Partition key: Determines which partition stores a row.
+- Clustering columns: Determine the ordering of rows within a partition.
+
+Example Cassandra table:
+
+```
+CREATE TABLE employees_by_department (
+    department TEXT,
+    employee_id INT,
+    name TEXT,
+    salary INT,
+    PRIMARY KEY (department, employee_id)
+);
+```
+
+Here:
+
+- `department` is the partition key.
+- `employee_id` is the clustering column.
+
+The data is organized around department-based partitions.
+
+### **When is Cassandra useful?**
+
+- Large distributed applications.
+- High-volume writes.
+- Time-series data.
+- Event records.
+- Applications that need high availability across multiple nodes.
+
+Important: Cassandra is designed around query-driven data modeling. You generally design tables around the queries your application needs rather than expecting arbitrary relational joins.
+
+## **Graph Databases**
+
+### **What is a graph database?**
+
+A graph database stores data as:
+
+- Nodes.
+- Relationships (edges).
+- Properties.
+
+It is useful when relationships between entities are important.
+
+Neo4j is a popular graph database.
+
+Imagine a social networking application.
+
+Ravi follows Priya.
+
+Priya follows Arjun.
+
+Arjun follows Sneha.
+
+Represent this as:
+
+```
+Ravi → Priya → Arjun → Sneha
+```
+
+Here:
+
+- Each person is a node.
+- Each FOLLOW relationship is an edge.
+
+A graph database makes relationship traversal a core operation.
+
+### **Example Neo4j query**
+
+Create people:
+
+```
+CREATE
+  (ravi:Person {name: "Ravi"}),
+  (priya:Person {name: "Priya"}),
+  (arjun:Person {name: "Arjun"});
+```
+
+Create relationships:
+
+```
+MATCH (r:Person {name: "Ravi"}),
+      (p:Person {name: "Priya"})
+CREATE (r)-[:FOLLOWS]->(p);
+```
+
+Find people Ravi follows:
+
+```
+MATCH (r:Person {name: "Ravi"})-[:FOLLOWS]->(person)
+RETURN person;
+```
+
+### **Where are graph databases used?**
+
+- Social networks.
+- Recommendation systems.
+- Fraud detection.
+- Network topology.
+- Knowledge graphs.
+- Relationship-heavy applications.
+
+For example, a fraud detection system might investigate whether multiple suspicious accounts share devices, addresses or payment methods.
+
+A graph database helps explore these connected relationships.
+
+## **Compare the four NoSQL types**
+
+| Type          | Data model                           | Example   | Common use                       |
+| ------------- | ------------------------------------ | --------- | -------------------------------- |
+| Document      | JSON-like documents                  | MongoDB   | Product catalogs, profiles       |
+| Key-value     | Key → Value                          | Redis     | Cache, sessions                  |
+| Column-family | Partitioned rows and column families | Cassandra | Distributed, high-volume data    |
+| Graph         | Nodes and relationships              | Neo4j     | Social networks, fraud detection |
+
+## **SQL vs NoSQL: Detailed comparison**
+
+| Feature          | Relational SQL                                      | NoSQL                                             |
+| ---------------- | --------------------------------------------------- | ------------------------------------------------- |
+| Data model       | Tables                                              | Multiple models                                   |
+| Schema           | Usually predefined                                  | Often more flexible                               |
+| Relationships    | Foreign keys and joins                              | Embedding, references or graph edges              |
+| Query language   | SQL                                                 | Database-specific APIs/languages                  |
+| Transactions     | Strong transactional support                        | Varies by database                                |
+| Scaling          | Often vertical, also supports horizontal approaches | Many systems designed for horizontal distribution |
+| Data consistency | Strong consistency widely supported                 | Varies by database and configuration              |
+
+Important: These are general tendencies, not absolute rules.
+
+- SQL databases also support horizontal scaling and distributed architectures.
+- NoSQL databases also support schemas and transactions.
+- Some NoSQL systems provide strong consistency.
+- Not every NoSQL database is designed for the same purpose.
+
+## **CAP Theorem**
+
+This is an important distributed systems and database interview topic.
+
+### **What is CAP theorem?**
+
+CAP theorem describes a tradeoff in distributed data systems during a network partition.
+
+CAP stands for:
+
+- Consistency.
+- Availability.
+- Partition Tolerance.
+
+Let's understand each term.
+
+### **Consistency**
+
+Every successful read returns the latest committed value, according to the system's consistency model.
+
+For example:
+
+A bank account balance changes from ₹5,000 to ₹3,000.
+
+A strongly consistent read should not return the old ₹5,000 after the write has successfully completed under the assumed consistency guarantee.
+
+### **Availability**
+
+Every request received by a non-failing node receives a response.
+
+The response does not necessarily contain the latest value.
+
+For example:
+
+A node responds with an older balance because it has not received the latest update.
+
+The request receives a response, but that response might be stale.
+
+### **Partition Tolerance**
+
+The system continues operating despite communication failures between parts of the distributed system.
+
+For example:
+
+```
+Node A  X  Node B
+```
+
+The network connection between the nodes fails.
+
+The system experiences a network partition.
+
+### **The CAP tradeoff**
+
+When a network partition occurs, a distributed system must choose between:
+
+- Maintaining consistency by rejecting or delaying some requests.
+- Maintaining availability by responding, potentially with stale data.
+
+**CAP theorem**
+
+# **C**
+
+**Consistency**
+
+Latest consistent value
+
+# **A**
+
+**Availability**
+
+Every request gets a response
+
+# **P**
+
+**Partition Tolerance**
+
+Operate despite network partitions
+
+**Key principle:** When a network partition occurs, a distributed system cannot guarantee both consistency and availability for every request.
+
+### **CP systems**
+
+A CP-oriented system prioritizes consistency and partition tolerance.
+
+During a partition, it might reject or delay some requests rather than return potentially stale data.
+
+Example: A distributed banking operation might prefer refusing a transaction over accepting an inconsistent balance.
+
+### **AP systems**
+
+An AP-oriented system prioritizes availability and partition tolerance.
+
+During a partition, it continues responding to requests, but some responses might contain stale data.
+
+The system might reconcile differences after communication is restored.
+
+Example: A social media application might continue showing a slightly outdated follower count.
+
+### **Important CAP clarification**
+
+CAP does not mean a database permanently chooses only two properties.
+
+The tradeoff concerns behavior during a network partition.
+
+When the network is healthy, systems can provide both consistency and availability.
+
+Also, CP and AP describe design choices and guarantees, not a permanent label that explains every operation of a database.
+
+## **Eventual Consistency**
+
+### **What is eventual consistency?**
+
+Eventual consistency means that if no new updates occur and communication continues, replicas will eventually converge to the same value.
+
+Example:
+
+A user updates their profile picture.
+
+The update reaches one database node first.
+
+Other nodes receive the update later.
+
+For a short period, different nodes might return different profile pictures.
+
+Eventually, they converge.
+
+```
+Time 1:
+Node A → New image
+Node B → Old image
+
+Time 2:
+Node A → New image
+Node B → New image
+```
+
+This is useful in systems where temporary stale reads are acceptable.
+
+Examples include some:
+
+- Social media counters.
+- Product recommendation data.
+- Distributed caches.
+- Replicated catalogs.
+
+Do not confuse eventual consistency with a guarantee of immediate consistency.
+
+## **When should you choose SQL or NoSQL?**
+
+Consider an online shopping application.
+
+| Requirement                                    | Possible choice    | Reason                                |
+| ---------------------------------------------- | ------------------ | ------------------------------------- |
+| Orders and payments                            | PostgreSQL / MySQL | Transactions and relational integrity |
+| Product catalog with varying attributes        | MongoDB            | Flexible document model               |
+| Session and cache data                         | Redis              | Fast key-value access                 |
+| Large-scale event ingestion                    | Cassandra          | Distributed write-oriented workloads  |
+| Product recommendations based on relationships | Neo4j              | Relationship traversal                |
+
+A real application often uses more than one database.
+
+This is called polyglot persistence.
+
+It means choosing different storage technologies for different parts of the application.
+
+For example:
+
+```
+             Frontend
+                |
+             Backend
+                |
+       -------------------
+       |        |        |
+    MySQL    Redis    MongoDB
+    Orders   Cache    Products
+```
+
+Each database serves a different purpose.
+
+## **Solved Google interview questions**
+
+**What is NoSQL?**
+
+NoSQL is a category of databases that use non-relational data models or approaches beyond traditional relational SQL databases.
+
+**What are the four major types of NoSQL databases?**
+
+Document, key-value, column-family and graph databases.
+
+**What is the difference between MongoDB and MySQL?**
+
+MySQL is a relational database that organizes data into tables. MongoDB is a document database that stores JSON-like BSON documents.
+
+**What is Redis used for?**
+
+Caching, sessions, rate limiting, counters and other fast key-value operations.
+
+**Why is Cassandra suitable for distributed applications?**
+
+It supports distributed data storage, partitioning and high availability, with a data model designed around predictable query patterns.
+
+**When would you choose Neo4j?**
+
+When relationships and traversals between entities are central to the application, such as fraud detection or social networks.
+
+**What is CAP theorem?**
+
+During a network partition, a distributed data system cannot guarantee both consistency and availability for every request.
+
+**What is eventual consistency?**
+
+Replicas might temporarily contain different values, but they converge if updates stop and synchronization succeeds.
+
+**What is polyglot persistence?**
+
+Using multiple database technologies in one application, selecting each based on its particular workload.
+
+**Is NoSQL always faster than SQL?**
+
+No. Performance depends on the workload, query patterns, indexing, data model, hardware and database implementation.
+
+## **Quick revision**
+
+| Concept              | Remember                                                         |
+| -------------------- | ---------------------------------------------------------------- |
+| NoSQL                | Not Only SQL                                                     |
+| Document DB          | Stores JSON-like documents                                       |
+| Key-value DB         | Stores key-value pairs                                           |
+| Column-family DB     | Organizes distributed data around partitions and column families |
+| Graph DB             | Stores nodes and relationships                                   |
+| MongoDB              | Document database                                                |
+| Redis                | In-memory key-value data store                                   |
+| Cassandra            | Distributed wide-column database                                 |
+| Neo4j                | Graph database                                                   |
+| CAP                  | Consistency, Availability, Partition Tolerance                   |
+| Eventual consistency | Replicas converge over time                                      |
+| Polyglot persistence | Multiple database technologies in one application                |
+
+## **DBMS: SQL Window Functions**
+
+Window functions are important for SQL interviews. They help you perform calculations across related rows without combining those rows into a single result.
+
+We'll learn them from the basics, then solve interview problems.
+
+## **What is a window function?**
+
+A window function performs a calculation across a group of related rows called a window.
+
+Unlike aggregate functions with `GROUP BY`, a window function does not collapse multiple rows into one row.
+
+Consider this Employees table:
+
+| employee_id | name  | department  | salary |
+| ----------- | ----- | ----------- | ------ |
+| 101         | Ravi  | Engineering | 70000  |
+| 102         | Priya | HR          | 55000  |
+| 103         | Arjun | Engineering | 80000  |
+| 104         | Sneha | HR          | 60000  |
+| 105         | Kiran | Engineering | 75000  |
+
+Suppose you want to display every employee along with their department's average salary.
+
+Using `GROUP BY`:
+
+```
+SELECT
+    department,
+    AVG(salary) AS average_salary
+FROM Employees
+GROUP BY department;
+```
+
+Output:
+
+| department  | average_salary |
+| ----------- | -------------- |
+| Engineering | 75000          |
+| HR          | 57500          |
+
+Notice that you get only two rows. Individual employee details are no longer present.
+
+Now use a window function:
+
+```
+SELECT
+    name,
+    department,
+    salary,
+    AVG(salary) OVER (
+        PARTITION BY department
+    ) AS department_average
+FROM Employees;
+```
+
+Output:
+
+| name  | department  | salary | department_average |
+| ----- | ----------- | ------ | ------------------ |
+| Ravi  | Engineering | 70000  | 75000              |
+| Priya | HR          | 55000  | 57500              |
+| Arjun | Engineering | 80000  | 75000              |
+| Sneha | HR          | 60000  | 57500              |
+| Kiran | Engineering | 75000  | 75000              |
+
+Every employee remains in the result.
+
+The average salary is calculated separately for each department.
+
+This is the key difference:
+
+- `GROUP BY` combines rows into groups and returns group-level results.
+- Window functions calculate across related rows while preserving individual rows.
+
+## **Understanding OVER()**
+
+The `OVER()` clause tells SQL to perform a window calculation.
+
+Example:
+
+```
+SELECT
+    name,
+    salary,
+    AVG(salary) OVER() AS company_average
+FROM Employees;
+```
+
+Output:
+
+| name  | salary | company_average |
+| ----- | ------ | --------------- |
+| Ravi  | 70000  | 68000           |
+| Priya | 55000  | 68000           |
+| Arjun | 80000  | 68000           |
+| Sneha | 60000  | 68000           |
+| Kiran | 75000  | 68000           |
+
+There is no `PARTITION BY`.
+
+So the entire result set is treated as one window.
+
+The average is:
+
+(70000+55000+80000+60000+75000)/5=68000 
+
+## **Understanding PARTITION BY**
+
+`PARTITION BY` divides the rows into separate groups for window calculations.
+
+Example:
+
+```
+SELECT
+    name,
+    department,
+    salary,
+    AVG(salary) OVER (
+        PARTITION BY department
+    ) AS department_average
+FROM Employees;
+```
+
+The database logically creates these partitions:
+
+**Engineering partition**
+
+| Employee | Salary |
+| -------- | ------ |
+| Ravi     | 70000  |
+| Arjun    | 80000  |
+| Kiran    | 75000  |
+
+Average: ₹75,000
+
+**HR partition**
+
+| Employee | Salary |
+| -------- | ------ |
+| Priya    | 55000  |
+| Sneha    | 60000  |
+
+Average: ₹57,500
+
+Important:
+
+`PARTITION BY` does not necessarily sort the final output. It only defines the groups used by the window calculation.
+
+## **Understanding ORDER BY inside OVER()**
+
+You can use `ORDER BY` inside the window to define the order in which rows are processed.
+
+Example:
+
+```
+SELECT
+    name,
+    salary,
+    ROW_NUMBER() OVER (
+        ORDER BY salary DESC
+    ) AS row_num
+FROM Employees;
+```
+
+Output:
+
+| name  | salary | row_num |
+| ----- | ------ | ------- |
+| Arjun | 80000  | 1       |
+| Kiran | 75000  | 2       |
+| Ravi  | 70000  | 3       |
+| Sneha | 60000  | 4       |
+| Priya | 55000  | 5       |
+
+The highest salary receives row number 1.
+
+Notice the distinction:
+
+```
+OVER (ORDER BY salary DESC)
+```
+
+controls the order used by the window function.
+
+It does not guarantee the final presentation order. Add an outer `ORDER BY` when you need to guarantee the output order.
+
+## **ROW_NUMBER()**
+
+### **What is ROW_NUMBER()?**
+
+`ROW_NUMBER()` assigns a unique sequential number to each row in a window.
+
+Example:
+
+```
+SELECT
+    name,
+    department,
+    salary,
+    ROW_NUMBER() OVER (
+        PARTITION BY department
+        ORDER BY salary DESC
+    ) AS row_num
+FROM Employees;
+```
+
+Output:
+
+| name  | department  | salary | row_num |
+| ----- | ----------- | ------ | ------- |
+| Arjun | Engineering | 80000  | 1       |
+| Kiran | Engineering | 75000  | 2       |
+| Ravi  | Engineering | 70000  | 3       |
+| Sneha | HR          | 60000  | 1       |
+| Priya | HR          | 55000  | 2       |
+
+What happened?
+
+- Engineering has its own numbering.
+- HR has its own numbering.
+- The highest salary in each department gets 1.
+- Numbering restarts for every partition.
+
+### **What if salaries are equal?**
+
+Suppose two employees earn ₹80,000.
+
+`ROW_NUMBER()` still assigns different numbers.
+
+The order between tied rows is not guaranteed unless you add a tie-breaker.
+
+For predictable results:
+
+```
+ROW_NUMBER() OVER (
+    PARTITION BY department
+    ORDER BY salary DESC, employee_id ASC
+)
+```
+
+This sorts by salary first, then employee ID.
+
+### **When do you use ROW_NUMBER()?**
+
+- Assigning unique row numbers.
+- Pagination.
+- Finding the latest record per user.
+- Selecting one record from each group.
+- Removing duplicate records using a ranking rule.
+
+## **RANK()**
+
+### **What is RANK()?**
+
+`RANK()` assigns the same rank to rows with equal ordering values.
+
+But it leaves gaps after tied ranks.
+
+Suppose we have:
+
+| name  | salary |
+| ----- | ------ |
+| Arjun | 80000  |
+| Kiran | 75000  |
+| Ravi  | 75000  |
+| Sneha | 60000  |
+| Priya | 55000  |
+
+Query:
+
+```
+SELECT
+    name,
+    salary,
+    RANK() OVER (
+        ORDER BY salary DESC
+    ) AS salary_rank
+FROM Employees;
+```
+
+Output:
+
+| name  | salary | salary_rank |
+| ----- | ------ | ----------- |
+| Arjun | 80000  | 1           |
+| Kiran | 75000  | 2           |
+| Ravi  | 75000  | 2           |
+| Sneha | 60000  | 4           |
+| Priya | 55000  | 5           |
+
+Why does Sneha receive rank 4?
+
+Because two employees share rank 2. The next rank is 4.
+
+## **DENSE_RANK()**
+
+### **What is DENSE_RANK()?**
+
+`DENSE_RANK()` also assigns the same rank to tied values.
+
+But it does not leave gaps.
+
+Using the same salary data:
+
+```
+SELECT
+    name,
+    salary,
+    DENSE_RANK() OVER (
+        ORDER BY salary DESC
+    ) AS salary_rank
+FROM Employees;
+```
+
+Output:
+
+| name  | salary | salary_rank |
+| ----- | ------ | ----------- |
+| Arjun | 80000  | 1           |
+| Kiran | 75000  | 2           |
+| Ravi  | 75000  | 2           |
+| Sneha | 60000  | 3           |
+| Priya | 55000  | 4           |
+
+### **ROW_NUMBER vs RANK vs DENSE_RANK**
+
+| Salary | ROW_NUMBER | RANK | DENSE_RANK |
+| ------ | ---------- | ---- | ---------- |
+| 80000  | 1          | 1    | 1          |
+| 75000  | 2          | 2    | 2          |
+| 75000  | 3          | 2    | 2          |
+| 60000  | 4          | 4    | 3          |
+| 55000  | 5          | 5    | 4          |
+
+Remember:
+
+- `ROW_NUMBER()` gives every row a unique number.
+- `RANK()` gives ties the same rank and leaves gaps.
+- `DENSE_RANK()` gives ties the same rank without gaps.
+
+This difference is frequently tested in SQL interviews.
+
+## **LEAD()**
+
+### **What is LEAD()?**
+
+`LEAD()` retrieves a value from a following row in the ordered window.
+
+Example:
+
+```
+SELECT
+    name,
+    salary,
+    LEAD(salary) OVER (
+        ORDER BY salary DESC
+    ) AS next_salary
+FROM Employees;
+```
+
+Output:
+
+| name  | salary | next_salary |
+| ----- | ------ | ----------- |
+| Arjun | 80000  | 75000       |
+| Kiran | 75000  | 70000       |
+| Ravi  | 70000  | 60000       |
+| Sneha | 60000  | 55000       |
+| Priya | 55000  | NULL        |
+
+For each row, `LEAD()` retrieves the salary from the next row.
+
+The last row has no following row, so it returns `NULL` by default.
+
+You can also specify an offset and a default value.
+
+```
+LEAD(salary, 2, 0) OVER (
+    ORDER BY salary DESC
+)
+```
+
+This retrieves the salary two rows ahead. If no such row exists, it returns 0.
+
+## **LAG()**
+
+### **What is LAG()?**
+
+`LAG()` retrieves a value from a preceding row.
+
+```
+SELECT
+    name,
+    salary,
+    LAG(salary) OVER (
+        ORDER BY salary DESC
+    ) AS previous_salary
+FROM Employees;
+```
+
+Output:
+
+| name  | salary | previous_salary |
+| ----- | ------ | --------------- |
+| Arjun | 80000  | NULL            |
+| Kiran | 75000  | 80000           |
+| Ravi  | 70000  | 75000           |
+| Sneha | 60000  | 70000           |
+| Priya | 55000  | 60000           |
+
+### **LEAD vs LAG**
+
+| Function | Retrieves               |
+| -------- | ----------------------- |
+| LEAD()   | A following row's value |
+| LAG()    | A preceding row's value |
+
+### **Practical use case**
+
+Suppose you track monthly sales:
+
+| month    | sales |
+| -------- | ----- |
+| January  | 10000 |
+| February | 12000 |
+| March    | 15000 |
+
+You want to calculate the difference from the previous month.
+
+```
+SELECT
+    month,
+    sales,
+    LAG(sales) OVER (
+        ORDER BY month_number
+    ) AS previous_sales,
+    sales - LAG(sales) OVER (
+        ORDER BY month_number
+    ) AS sales_difference
+FROM MonthlySales;
+```
+
+Output:
+
+| month    | sales | previous_sales | sales_difference |
+| -------- | ----- | -------------- | ---------------- |
+| January  | 10000 | NULL           | NULL             |
+| February | 12000 | 10000          | 2000             |
+| March    | 15000 | 12000          | 3000             |
+
+This is useful for:
+
+- Month-over-month growth.
+- Comparing current and previous transactions.
+- Detecting changes in prices.
+- Analyzing user activity.
+
+## **Aggregate Window Functions**
+
+You can use aggregate functions with `OVER()`.
+
+Common examples:
+
+- `SUM()`
+- `AVG()`
+- `COUNT()`
+- `MIN()`
+- `MAX()`
+
+### **Running total**
+
+A running total adds each row's value to the total accumulated so far.
+
+Consider:
+
+| month    | sales |
+| -------- | ----- |
+| January  | 10000 |
+| February | 12000 |
+| March    | 15000 |
+| April    | 8000  |
+
+Query:
+
+```
+SELECT
+    month,
+    sales,
+    SUM(sales) OVER (
+        ORDER BY month_number
+        ROWS BETWEEN UNBOUNDED PRECEDING
+        AND CURRENT ROW
+    ) AS running_total
+FROM MonthlySales;
+```
+
+Output:
+
+| month    | sales | running_total |
+| -------- | ----- | ------------- |
+| January  | 10000 | 10000         |
+| February | 12000 | 22000         |
+| March    | 15000 | 37000         |
+| April    | 8000  | 45000         |
+
+### **Understanding the window frame**
+
+This part is important:
+
+```
+ROWS BETWEEN UNBOUNDED PRECEDING
+AND CURRENT ROW
+```
+
+It means:
+
+- `UNBOUNDED PRECEDING`: Start from the first row in the window.
+- `CURRENT ROW`: End at the current row.
+
+So each row includes all previous rows and itself.
+
+**Running total calculation**
+
+| Month    | Sales | Calculation   | Total |
+| -------- | ----- | ------------- | ----- |
+| January  | 10000 | 10000         | 10000 |
+| February | 12000 | 10000 + 12000 | 22000 |
+| March    | 15000 | 22000 + 15000 | 37000 |
+| April    | 8000  | 37000 + 8000  | 45000 |
+
+### **Moving average**
+
+A moving average calculates the average over a fixed number of nearby rows.
+
+Suppose you need a three-month moving average.
+
+```
+SELECT
+    month,
+    sales,
+    AVG(sales) OVER (
+        ORDER BY month_number
+        ROWS BETWEEN 2 PRECEDING
+        AND CURRENT ROW
+    ) AS moving_average
+FROM MonthlySales;
+```
+
+Output:
+
+| Month    | Sales | Moving average |
+| -------- | ----- | -------------- |
+| January  | 10000 | 10000          |
+| February | 12000 | 11000          |
+| March    | 15000 | 12333.33       |
+| April    | 8000  | 11666.67       |
+
+How did April's average become ₹11,666.67?
+
+It uses the latest three rows:
+
+(12000+15000+8000)/3=11666.67
+
+The first two rows use fewer than three available rows.
+
+If you need a full three-row average only, you must handle those initial rows separately.
+
+## **Window Functions with PARTITION BY**
+
+You can combine partitioning, ranking and ordering.
+
+Suppose you need to rank employees within each department.
+
+```
+SELECT
+    name,
+    department,
+    salary,
+    DENSE_RANK() OVER (
+        PARTITION BY department
+        ORDER BY salary DESC
+    ) AS department_rank
+FROM Employees;
+```
+
+Output:
+
+| name  | department  | salary | department_rank |
+| ----- | ----------- | ------ | --------------- |
+| Arjun | Engineering | 80000  | 1               |
+| Kiran | Engineering | 75000  | 2               |
+| Ravi  | Engineering | 70000  | 3               |
+| Sneha | HR          | 60000  | 1               |
+| Priya | HR          | 55000  | 2               |
+
+The ranking restarts inside each department.
+
+## **Important interview problems**
+
+Let's solve common Google-style SQL problems.
+
+### **Find the second-highest salary**
+
+Suppose salaries are:
+
+| employee | salary |
+| -------- | ------ |
+| Ravi     | 80000  |
+| Priya    | 75000  |
+| Arjun    | 75000  |
+| Sneha    | 60000  |
+| Kiran    | 55000  |
+
+You need the second-highest distinct salary.
+
+Use `DENSE_RANK()`:
+
+```
+WITH SalaryRanks AS (
+    SELECT
+        salary,
+        DENSE_RANK() OVER (
+            ORDER BY salary DESC
+        ) AS salary_rank
+    FROM Employees
+)
+SELECT DISTINCT salary
+FROM SalaryRanks
+WHERE salary_rank = 2;
+```
+
+Output:
+
+| salary |
+| ------ |
+| 75000  |
+
+Why use `DENSE_RANK()`?
+
+Because both employees earning ₹75,000 share rank 2.
+
+The second-highest distinct salary is ₹75,000.
+
+### **Find the top three employees in each department**
+
+```
+WITH RankedEmployees AS (
+    SELECT
+        employee_id,
+        name,
+        department,
+        salary,
+        DENSE_RANK() OVER (
+            PARTITION BY department
+            ORDER BY salary DESC
+        ) AS salary_rank
+    FROM Employees
+)
+SELECT *
+FROM RankedEmployees
+WHERE salary_rank <= 3
+ORDER BY department, salary DESC;
+```
+
+This returns all employees whose salary ranks are in the top three positions in their department.
+
+Important distinction:
+
+- `ROW_NUMBER() <= 3` returns at most three rows per department.
+- `RANK() <= 3` includes ties and might skip rank numbers.
+- `DENSE_RANK() <= 3` includes the top three distinct salary levels.
+
+Choose the function based on the requirement.
+
+### **Find the highest-paid employee in each department**
+
+```
+WITH RankedEmployees AS (
+    SELECT
+        name,
+        department,
+        salary,
+        ROW_NUMBER() OVER (
+            PARTITION BY department
+            ORDER BY salary DESC, employee_id
+        ) AS row_num
+    FROM Employees
+)
+SELECT
+    name,
+    department,
+    salary
+FROM RankedEmployees
+WHERE row_num = 1;
+```
+
+This returns exactly one employee per department.
+
+If multiple employees tie for the highest salary and you want all of them, use `RANK()` instead.
+
+### **Find employees earning more than their department average**
+
+```
+SELECT
+    name,
+    department,
+    salary
+FROM (
+    SELECT
+        name,
+        department,
+        salary,
+        AVG(salary) OVER (
+            PARTITION BY department
+        ) AS department_average
+    FROM Employees
+) AS EmployeeData
+WHERE salary > department_average;
+```
+
+The inner query calculates the department average for every employee.
+
+The outer query filters employees whose salary exceeds that average.
+
+### **Find the latest order for each customer**
+
+Suppose Orders contains:
+
+| order_id | customer_id | order_date |
+| -------- | ----------- | ---------- |
+| 1        | 101         | 2026-01-10 |
+| 2        | 102         | 2026-01-15 |
+| 3        | 101         | 2026-02-05 |
+| 4        | 102         | 2026-02-10 |
+
+Query:
+
+```
+WITH RankedOrders AS (
+    SELECT
+        order_id,
+        customer_id,
+        order_date,
+        ROW_NUMBER() OVER (
+            PARTITION BY customer_id
+            ORDER BY order_date DESC, order_id DESC
+        ) AS row_num
+    FROM Orders
+)
+SELECT
+    order_id,
+    customer_id,
+    order_date
+FROM RankedOrders
+WHERE row_num = 1;
+```
+
+Output:
+
+| order_id | customer_id | order_date |
+| -------- | ----------- | ---------- |
+| 3        | 101         | 2026-02-05 |
+| 4        | 102         | 2026-02-10 |
+
+The query creates a separate partition for each customer and ranks the latest order first.
+
+## **Window Functions vs GROUP BY**
+
+| GROUP BY                                                                                   | Window Functions                                             |
+| ------------------------------------------------------------------------------------------ | ------------------------------------------------------------ |
+| Combines rows into groups                                                                  | Preserves individual rows                                    |
+| Usually returns one row per group                                                          | Returns a result for each input row                          |
+| Used for group-level aggregation                                                           | Used for ranking, comparisons and calculations               |
+| Cannot directly provide individual row details after grouping unless grouped or aggregated | Can show individual row details alongside group calculations |
+
+Example:
+
+`GROUP BY`:
+
+```
+SELECT department, AVG(salary)
+FROM Employees
+GROUP BY department;
+```
+
+Window function:
+
+```
+SELECT
+    name,
+    department,
+    AVG(salary) OVER (
+        PARTITION BY department
+    )
+FROM Employees;
+```
+
+## **Solved interview questions**
+
+**What is a window function?**
+
+A function that performs calculations across related rows while preserving individual rows in the result.
+
+**What does OVER() do?**
+
+Defines the window of rows used by a window function.
+
+**What does PARTITION BY do?**
+
+Divides rows into groups for independent window calculations.
+
+**What is the difference between ROW_NUMBER() and RANK()?**
+
+ROW_NUMBER assigns a unique number to every row. RANK gives tied rows the same rank and leaves gaps.
+
+**What is the difference between RANK() and DENSE_RANK()?**
+
+RANK leaves gaps after ties. DENSE_RANK does not.
+
+**What is the difference between LEAD() and LAG()?**
+
+LEAD retrieves a value from a following row. LAG retrieves a value from a preceding row.
+
+**How do you calculate a running total?**
+
+Use `SUM()` with an ordered window and a frame ending at the current row.
+
+**How do you find the top three salaries in each department?**
+
+Use `DENSE_RANK()` with `PARTITION BY department` and filter for ranks up to 3.
+
+**Can you use a window function directly in WHERE?**
+
+Generally, no. Window functions are evaluated after WHERE in the logical query processing order. Use a subquery or CTE to filter their results.
+
+**Does PARTITION BY sort the final output?**
+
+No. Use the outer query's ORDER BY to guarantee final output order.
+
+## **Quick revision**
+
+| Function or clause | Purpose                         |
+| ------------------ | ------------------------------- |
+| OVER()             | Defines the window              |
+| PARTITION BY       | Divides rows into groups        |
+| ORDER BY           | Defines order inside the window |
+| ROW_NUMBER()       | Unique sequential numbering     |
+| RANK()             | Ranking with gaps               |
+| DENSE_RANK()       | Ranking without gaps            |
+| LEAD()             | Reads a following row           |
+| LAG()              | Reads a preceding row           |
+| SUM() OVER()       | Window total                    |
+| AVG() OVER()       | Window average                  |
+| ROWS BETWEEN       | Defines a window frame          |
+
+### **One important point**
+
+Window functions are supported by modern versions of major relational databases, including PostgreSQL, MySQL 8.0+, SQL Server and Oracle. Exact syntax and supported features vary.
+
+## **DBMS: Comprehensive SQL and Interview Practice**
+
+We will use one sample database throughout the SQL exercises.
+
+### **Sample database**
+
+`Employees`
+
+| employee_id | name  | department_id | salary | manager_id |
+| ----------- | ----- | ------------- | ------ | ---------- |
+| 101         | Ravi  | 10            | 70000  | NULL       |
+| 102         | Priya | 20            | 60000  | 101        |
+| 103         | Arjun | 10            | 80000  | 101        |
+| 104         | Sneha | 30            | 50000  | 102        |
+| 105         | Kiran | NULL          | 60000  | 101        |
+| 106         | Meera | 20            | 90000  | 101        |
+| 107         | Dev   | 10            | 80000  | 103        |
+
+`Departments`
+
+| department_id | department_name |
+| ------------- | --------------- |
+| 10            | Engineering     |
+| 20            | HR              |
+| 30            | Sales           |
+| 40            | Marketing       |
+
+`Orders`
+
+| order_id | customer_id | order_date | amount |
+| -------- | ----------- | ---------- | ------ |
+| 1        | 201         | 2026-01-10 | 500    |
+| 2        | 202         | 2026-01-12 | 800    |
+| 3        | 201         | 2026-01-15 | 300    |
+| 4        | 203         | 2026-01-18 | 900    |
+| 5        | 201         | 2026-01-20 | 700    |
+
+Assume these tables exist and contain the rows shown.
+
+## **SQL interview problems**
+
+### **Find employees who earn more than the company average**
+
+```
+SELECT employee_id, name, salary
+FROM Employees
+WHERE salary > (
+    SELECT AVG(salary)
+    FROM Employees
+);
+```
+
+The subquery calculates the average salary across all employees.
+
+The outer query returns employees whose salary exceeds that value.
+
+Average:
+
+(70000+60000+80000+50000+60000+90000+80000)/7 = 70000
+
+Expected result:
+
+| employee_id | name  | salary |
+| ----------- | ----- | ------ |
+| 103         | Arjun | 80000  |
+| 106         | Meera | 90000  |
+| 107         | Dev   | 80000  |
+
+Ravi earns exactly the average, so the `>` condition excludes him.
+
+### **Find employees who earn more than their department's average**
+
+```
+SELECT e.employee_id, e.name, e.salary, e.department_id
+FROM Employees e
+WHERE e.department_id IS NOT NULL
+  AND e.salary > (
+      SELECT AVG(e2.salary)
+      FROM Employees e2
+      WHERE e2.department_id = e.department_id
+  );
+```
+
+This is a correlated subquery.
+
+The inner query refers to `e.department_id` from the outer query. It calculates the average for the current employee's department.
+
+Expected result:
+
+| employee_id | name  | salary | department_id |
+| ----------- | ----- | ------ | ------------- |
+| 103         | Arjun | 80000  | 10            |
+| 106         | Meera | 90000  | 20            |
+
+Engineering average = ₹76,666.67.
+
+HR average = ₹75,000.
+
+Sales has only Sneha, so she does not earn more than her department average.
+
+### **Find employees who do not belong to any valid department**
+
+```
+SELECT e.employee_id, e.name, e.department_id
+FROM Employees e
+LEFT JOIN Departments d
+    ON e.department_id = d.department_id
+WHERE d.department_id IS NULL;
+```
+
+Expected result:
+
+| employee_id | name  | department_id |
+| ----------- | ----- | ------------- |
+| 105         | Kiran | NULL          |
+
+A `LEFT JOIN` keeps every employee. The `WHERE` condition selects employees without a matching department.
+
+This technique is called an anti-join pattern.
+
+### **Find departments that have no employees**
+
+```
+SELECT d.department_id, d.department_name
+FROM Departments d
+LEFT JOIN Employees e
+    ON d.department_id = e.department_id
+WHERE e.employee_id IS NULL;
+```
+
+Expected result:
+
+| department_id | department_name |
+| ------------- | --------------- |
+| 40            | Marketing       |
+
+The department exists, but no employee references it.
+
+### **Find the second-highest distinct salary**
+
+```
+SELECT MAX(salary) AS second_highest_salary
+FROM Employees
+WHERE salary < (
+    SELECT MAX(salary)
+    FROM Employees
+);
+```
+
+Expected result:
+
+| second_highest_salary |
+| --------------------- |
+| 80000                 |
+
+Why?
+
+- Highest salary is ₹90,000.
+- Remove salaries equal to ₹90,000.
+- Find the maximum remaining salary.
+- The answer is ₹80,000.
+
+This returns the second-highest distinct salary, even when multiple employees share it.
+
+### **Find duplicate salaries**
+
+```
+SELECT salary, COUNT(*) AS employee_count
+FROM Employees
+GROUP BY salary
+HAVING COUNT(*) > 1;
+```
+
+Expected result:
+
+| salary | employee_count |
+| ------ | -------------- |
+| 60000  | 2              |
+| 80000  | 2              |
+
+`GROUP BY` groups equal salary values. `HAVING` keeps groups containing more than one employee.
+
+### **Find the top two employees by salary in each department**
+
+```
+WITH RankedEmployees AS (
+    SELECT
+        employee_id,
+        name,
+        department_id,
+        salary,
+        DENSE_RANK() OVER (
+            PARTITION BY department_id
+            ORDER BY salary DESC
+        ) AS salary_rank
+    FROM Employees
+    WHERE department_id IS NOT NULL
+)
+SELECT employee_id, name, department_id, salary
+FROM RankedEmployees
+WHERE salary_rank <= 2
+ORDER BY department_id, salary DESC;
+```
+
+Expected result:
+
+| employee_id | name  | department_id | salary |
+| ----------- | ----- | ------------- | ------ |
+| 103         | Arjun | 10            | 80000  |
+| 107         | Dev   | 10            | 80000  |
+| 101         | Ravi  | 10            | 70000  |
+| 106         | Meera | 20            | 90000  |
+| 102         | Priya | 20            | 60000  |
+| 104         | Sneha | 30            | 50000  |
+
+Notice that Engineering returns three employees. Arjun and Dev share the highest salary, so both receive rank 1. Ravi receives rank 2.
+
+`DENSE_RANK()` returns the top two distinct salary levels, not necessarily two rows.
+
+### **Calculate each customer's total order amount**
+
+```
+SELECT
+    customer_id,
+    SUM(amount) AS total_amount
+FROM Orders
+GROUP BY customer_id;
+```
+
+Expected result:
+
+| customer_id | total_amount |
+| ----------- | ------------ |
+| 201         | 1500         |
+| 202         | 800          |
+| 203         | 900          |
+
+This is a standard aggregation problem.
+
+### **Calculate a running total of orders**
+
+```
+SELECT
+    order_id,
+    customer_id,
+    order_date,
+    amount,
+    SUM(amount) OVER (
+        PARTITION BY customer_id
+        ORDER BY order_date, order_id
+        ROWS BETWEEN UNBOUNDED PRECEDING
+                 AND CURRENT ROW
+    ) AS running_total
+FROM Orders
+ORDER BY customer_id, order_date, order_id;
+```
+
+Expected result:
+
+| order_id | customer_id | amount | running_total |
+| -------- | ----------- | ------ | ------------- |
+| 1        | 201         | 500    | 500           |
+| 3        | 201         | 300    | 800           |
+| 5        | 201         | 700    | 1500          |
+| 2        | 202         | 800    | 800           |
+| 4        | 203         | 900    | 900           |
+
+The running total resets for each customer because of `PARTITION BY customer_id`.
+
+The explicit `ROWS` frame makes the calculation operate from the first row in the partition through the current row.
+
+## **Transactions and ACID interview scenarios**
+
+### **A bank transfer fails halfway. How does ACID protect the money?**
+
+Suppose a customer transfers ₹1,000 from Account A to Account B.
+
+The transaction performs two operations:
+
+```
+BEGIN;
+
+UPDATE Accounts
+SET balance = balance - 1000
+WHERE account_id = 1;
+
+UPDATE Accounts
+SET balance = balance + 1000
+WHERE account_id = 2;
+
+COMMIT;
+```
+
+If the second update fails, the application must roll back the transaction:
+
+```
+ROLLBACK;
+```
+
+The four ACID properties explain the expected behavior:
+
+| Property    | What it guarantees                                   | Bank example                                          |
+| ----------- | ---------------------------------------------------- | ----------------------------------------------------- |
+| Atomicity   | All operations succeed or none do                    | Both account updates succeed, or neither takes effect |
+| Consistency | Constraints remain satisfied                         | Balances follow the database's integrity rules        |
+| Isolation   | Concurrent transactions do not interfere incorrectly | Simultaneous transfers do not corrupt balances        |
+| Durability  | Committed changes survive failures                   | A completed transfer remains recorded after a crash   |
+
+Important distinction: ACID does not automatically enforce every business rule. You must define constraints and transaction logic correctly.
+
+### **Two users try to book the last ticket. What can go wrong?**
+
+Suppose only one ticket remains.
+
+Both users read:
+
+```
+Available tickets = 1
+```
+
+Both then attempt to book it.
+
+Without suitable concurrency control, both might succeed. This is a race condition.
+
+One solution is an atomic conditional update:
+
+```
+UPDATE Events
+SET available_tickets = available_tickets - 1
+WHERE event_id = 101
+  AND available_tickets > 0;
+```
+
+Then check the affected row count:
+
+- One affected row means the booking acquired the ticket.
+- Zero affected rows means no ticket was available.
+
+The check and update happen as one database operation. This avoids the unsafe separate read-then-update pattern.
+
+For a complete booking, perform the ticket update and booking-record insertion in the same transaction.
+
+### **Explain the four isolation levels with examples**
+
+| Isolation level  | Dirty reads | Non-repeatable reads | Phantom reads         |
+| ---------------- | ----------- | -------------------- | --------------------- |
+| Read Uncommitted | Possible    | Possible             | Possible              |
+| Read Committed   | Prevented   | Possible             | Possible              |
+| Repeatable Read  | Prevented   | Prevented            | Standard permits them |
+| Serializable     | Prevented   | Prevented            | Prevented             |
+
+These are the SQL standard's general guarantees. Actual behavior differs across database systems.
+
+A dirty read happens when one transaction reads another transaction's uncommitted change.
+
+A non-repeatable read happens when a transaction reads the same row twice and gets different committed values.
+
+A phantom read happens when the same range query returns a different set of rows because another transaction inserted or deleted matching rows.
+
+Interview example:
+
+Transaction A:
+
+```
+BEGIN;
+
+SELECT salary
+FROM Employees
+WHERE employee_id = 101;
+```
+
+Transaction B:
+
+```
+UPDATE Employees
+SET salary = 75000
+WHERE employee_id = 101;
+
+COMMIT;
+```
+
+Transaction A repeats its SELECT.
+
+- Under Read Committed, it might see the new salary.
+- Under Repeatable Read, it normally sees the same row version throughout the transaction.
+- Under Serializable, the database enforces an outcome equivalent to some serial execution.
+
+### **What is optimistic concurrency control?**
+
+Optimistic concurrency assumes conflicts are relatively uncommon.
+
+A table stores a version number:
+
+| employee_id | salary | version |
+| ----------- | ------ | ------- |
+| 101         | 70000  | 3       |
+
+An application reads version 3. Before saving, it checks whether the version is still 3.
+
+```
+UPDATE Employees
+SET salary = 75000,
+    version = version + 1
+WHERE employee_id = 101
+  AND version = 3;
+```
+
+If one row is updated, the operation succeeds.
+
+If zero rows are updated, another transaction changed the record first. The application must reload and resolve the conflict.
+
+This is useful when conflicts are uncommon and locking every read would be expensive.
+
+## **Normalization interview problems**
+
+### **Identify the problem in this table**
+
+| student_id | student_name | course_id | course_name | instructor |
+| ---------- | ------------ | --------- | ----------- | ---------- |
+| 1          | Ravi         | 101       | SQL         | Meera      |
+| 1          | Ravi         | 102       | Java        | Arjun      |
+| 2          | Priya        | 101       | SQL         | Meera      |
+
+Suppose the business rules are:
+
+- Each student has one student name.
+- Each course has one course name and one instructor.
+- A student can enroll in multiple courses.
+
+The candidate key is `(student_id, course_id)`.
+
+Functional dependencies:
+
+```
+student_id → student_name
+
+course_id → course_name, instructor
+
+(student_id, course_id) → all attributes
+```
+
+The table violates 2NF because `student_name` depends only on part of the composite key. Course details also depend only on `course_id`.
+
+Decompose it into three tables.
+
+`Students`
+
+| student_id | student_name |
+| ---------- | ------------ |
+| 1          | Ravi         |
+| 2          | Priya        |
+
+`Courses`
+
+| course_id | course_name | instructor |
+| --------- | ----------- | ---------- |
+| 101       | SQL         | Meera      |
+| 102       | Java        | Arjun      |
+
+`Enrollments`
+
+| student_id | course_id |
+| ---------- | --------- |
+| 1          | 101       |
+| 1          | 102       |
+| 2          | 101       |
+
+Now each fact is stored in the appropriate table.
+
+This reduces duplication and prevents update anomalies. For example, changing the SQL instructor requires one update in `Courses`, not an update to every student's enrollment row.
+
+### **Find a candidate key from functional dependencies**
+
+Consider relation:
+
+```
+R(A, B, C, D)
+```
+
+Functional dependencies:
+
+```
+A → B
+B → C
+C → D
+```
+
+Find the candidate key.
+
+Start with A's closure:
+
+```
+A+
+= {A}
+= {A, B}
+= {A, B, C}
+= {A, B, C, D}
+```
+
+A determines every attribute. Therefore, A is a superkey.
+
+It is also minimal because A alone is sufficient.
+
+So the candidate key is:
+
+```
+A
+```
+
+Because A is the candidate key, the relation satisfies BCNF for these dependencies: every non-trivial determinant is a superkey.
+
+### **How do you recognize 3NF and BCNF violations?**
+
+Suppose:
+
+```
+StudentID → DepartmentID
+DepartmentID → DepartmentName
+```
+
+Then:
+
+```
+StudentID → DepartmentName
+```
+
+through DepartmentID.
+
+This creates a transitive dependency if StudentID is the key and DepartmentName is a non-key attribute.
+
+A suitable decomposition is:
+
+`Students(StudentID, DepartmentID)`
+
+`Departments(DepartmentID, DepartmentName)`
+
+Remember the formal distinction:
+
+- 3NF permits a non-superkey determinant when the dependent attribute is prime, meaning it belongs to at least one candidate key.
+- BCNF requires every determinant in every non-trivial functional dependency to be a superkey.
+
+BCNF is stricter than 3NF. A BCNF decomposition does not always preserve every functional dependency.
+
+## **Indexing and query optimization interview scenarios**
+
+### **You have this query. Which index would you consider?**
+
+```
+SELECT *
+FROM Orders
+WHERE customer_id = 201
+  AND order_date >= '2026-01-01'
+ORDER BY order_date;
+```
+
+A useful composite index is:
+
+```
+CREATE INDEX idx_orders_customer_date
+ON Orders(customer_id, order_date);
+```
+
+Why this order?
+
+- `customer_id` is tested for equality.
+- `order_date` is used for a range condition and sorting.
+- The index places entries in customer and then date order.
+
+This index is a good candidate for this query. The optimizer still decides whether using it is cheaper than scanning the table.
+
+### **Why might a database ignore an index?**
+
+Common reasons:
+
+- The table is small. A full scan might cost less.
+- The query returns a large percentage of the table.
+- The indexed column has low selectivity.
+- The query applies a function or transformation that prevents efficient use of the index.
+- Statistics are stale or estimates are inaccurate.
+- The index does not match the query's filtering and sorting pattern.
+
+For example:
+
+```
+SELECT *
+FROM Employees
+WHERE LOWER(name) = 'ravi';
+```
+
+A normal index on `name` might not support this expression efficiently.
+
+Depending on the DBMS, you might create an expression index:
+
+```
+CREATE INDEX idx_employee_lower_name
+ON Employees(LOWER(name));
+```
+
+Or store and search a normalized value.
+
+### **What is a covering index?**
+
+A covering index contains all the columns needed by a query.
+
+For example:
+
+```
+SELECT customer_id, order_date, amount
+FROM Orders
+WHERE customer_id = 201;
+```
+
+An index on:
+
+```
+CREATE INDEX idx_orders_covering
+ON Orders(customer_id, order_date, amount);
+```
+
+contains the filtering and selected columns.
+
+The database might satisfy the query from the index without fetching the corresponding table rows. This is called an index-only or covering access path, depending on the DBMS.
+
+### **Explain the N+1 query problem**
+
+Suppose an application needs to display 100 employees and their department names.
+
+It first runs one query:
+
+```
+SELECT *
+FROM Employees;
+```
+
+Then it runs one department query for each employee.
+
+That creates:
+
+```
+1 query to fetch employees
+100 queries to fetch departments
+101 queries total
+```
+
+This is the N+1 query problem.
+
+One solution is a JOIN:
+
+```
+SELECT
+    e.employee_id,
+    e.name,
+    d.department_name
+FROM Employees e
+LEFT JOIN Departments d
+    ON e.department_id = d.department_id;
+```
+
+This fetches the required information in one query.
+
+Other solutions include batch fetching and carefully configured eager loading in an ORM.
+
+### **How do you investigate a slow query?**
+
+A practical sequence:
+
+- Reproduce the query with representative data.
+- Run `EXPLAIN` to inspect the estimated execution plan.
+- Where supported, use `EXPLAIN ANALYZE` to inspect actual execution.
+- Check whether the database scans the entire table.
+- Inspect join order, join algorithms, row estimates, and index usage.
+- Check whether filters are selective.
+- Review indexes and table statistics.
+- Reduce unnecessary columns and rows.
+- Check for repeated application queries such as N+1.
+- Measure again after each change.
+
+Important: `EXPLAIN ANALYZE` executes the query in systems such as PostgreSQL. Be careful with statements that modify data.
+
+## **Recovery and database deadlocks**
+
+### **A database crashes after a transaction commits. How does it recover?**
+
+Databases use transaction logs to recover changes.
+
+A key concept is Write-Ahead Logging, or WAL.
+
+The basic rule is:
+
+The required log record must reach durable storage before the corresponding modified data page is written to the database files.
+
+Why?
+
+Suppose a transaction updates a balance and commits. The data page has not yet been written to its final location when the system crashes.
+
+The log provides enough information for recovery.
+
+Two important operations are:
+
+- REDO: reapply changes when necessary.
+- UNDO: reverse incomplete transactions when necessary.
+
+A simplified recovery example:
+
+| Transaction | Status at crash                        | Recovery action              |
+| ----------- | -------------------------------------- | ---------------------------- |
+| T1          | Committed, data page not fully written | REDO if required             |
+| T2          | Incomplete                             | UNDO its uncommitted changes |
+
+A checkpoint helps recovery by recording a known recovery position. It reduces the amount of log that needs to be examined, though exact checkpoint behavior differs across database systems.
+
+### **How does a database detect a deadlock?**
+
+Suppose:
+
+- Transaction T1 holds Lock A and waits for Lock B.
+- Transaction T2 holds Lock B and waits for Lock A.
+
+The wait-for graph looks like:
+
+```
+T1 ───waits for───> T2
+ ^                  |
+ |                  |
+ └────waits for─────┘
+```
+
+The cycle indicates a deadlock in this usual lock-based model.
+
+The database selects a victim transaction, rolls it back, and releases its locks. The other transaction then proceeds.
+
+A good application should handle deadlock errors and retry the failed transaction when safe.
+
+### **How do you reduce deadlocks?**
+
+- Acquire locks in a consistent order.
+- Keep transactions short.
+- Avoid unnecessary updates.
+- Access only the rows needed.
+- Avoid waiting for user interaction while holding locks.
+- Retry transactions after deadlock failures when appropriate.
+
+Deadlock and starvation are different.
+
+- Deadlock: transactions block one another in a cycle.
+- Starvation: a transaction waits indefinitely because other transactions keep getting priority.
+
+## **Views, procedures, functions and triggers**
+
+### **When would you use a view?**
+
+A view stores a SQL query definition and presents its result like a table.
+
+```
+CREATE VIEW EmployeeDepartments AS
+SELECT
+    e.employee_id,
+    e.name,
+    d.department_name
+FROM Employees e
+LEFT JOIN Departments d
+    ON e.department_id = d.department_id;
+```
+
+Then:
+
+```
+SELECT *
+FROM EmployeeDepartments;
+```
+
+Common uses:
+
+- Simplify complex queries.
+- Restrict access to selected columns or rows.
+- Provide a consistent interface to underlying tables.
+
+A regular view generally does not store its query result.
+
+### **What is a materialized view?**
+
+A materialized view stores the result of a query.
+
+It is useful for expensive reports and repeated aggregations.
+
+Example:
+
+```
+CREATE MATERIALIZED VIEW DepartmentSalarySummary AS
+SELECT
+    department_id,
+    AVG(salary) AS average_salary
+FROM Employees
+GROUP BY department_id;
+```
+
+The stored result needs refreshing when underlying data changes. Refresh mechanisms and automatic-update support vary by DBMS.
+
+### **Stored procedure vs function vs trigger**
+
+| Feature      | Stored procedure     | Function                                                    | Trigger                                    |
+| ------------ | -------------------- | ----------------------------------------------------------- | ------------------------------------------ |
+| How it runs  | Called explicitly    | Called explicitly or used in expressions, depending on DBMS | Runs automatically on a triggering event   |
+| Main purpose | Perform an operation | Return a calculated value or result                         | Enforce or automate event-related behavior |
+| Example      | Process a payment    | Calculate tax                                               | Record salary changes                      |
+
+Example trigger use case:
+
+When an employee's salary changes, insert the old and new salary into an audit table.
+
+A trigger is useful when the database itself must enforce or record an action regardless of which application performs the update.
+
+Avoid putting every business rule into triggers. Hidden side effects make applications harder to understand and debug.
+
+## **NoSQL and distributed database scenarios**
+
+### **When would you choose SQL over NoSQL?**
+
+Choose a relational database when:
+
+- Data has clear relationships.
+- Transactions across related records matter.
+- You need joins and complex queries.
+- Strong integrity constraints are important.
+
+Choose a NoSQL database when its data model and distribution characteristics fit the workload.
+
+Examples:
+
+| Requirement                        | Possible choice     |
+| ---------------------------------- | ------------------- |
+| Banking transactions               | PostgreSQL or MySQL |
+| Flexible product documents         | MongoDB             |
+| Session and cache storage          | Redis               |
+| Large distributed event workloads  | Cassandra           |
+| Relationship-heavy recommendations | Neo4j               |
+
+These are typical choices, not strict rules. Modern databases overlap in capabilities.
+
+### **Explain CAP theorem with a practical example**
+
+CAP describes three properties:
+
+- Consistency: every successful read gets the latest committed value, under the chosen consistency model.
+- Availability: every request to a non-failed node receives a response.
+- Partition tolerance: the system continues operating despite communication failures between nodes.
+
+During a network partition, a distributed system must make a tradeoff between consistency and availability for affected operations.
+
+A CP-style system might reject or delay some requests to avoid returning conflicting data.
+
+An AP-style system might continue accepting requests and reconcile conflicting updates later.
+
+CAP does not mean a database permanently chooses only two properties. The tradeoff matters during a partition.
+
+### **What is replication?**
+
+Replication means keeping copies of data on multiple database nodes.
+
+Common reasons:
+
+- Improve availability.
+- Support read traffic.
+- Recover from node failures.
+- Place data closer to users.
+
+In primary-replica replication:
+
+```
+          Application
+               |
+               v
+          Primary DB
+               |
+          Replication
+          /         \
+         v           v
+    Replica 1    Replica 2
+```
+
+The primary generally handles writes. Replicas can serve reads, depending on the design.
+
+A replication delay can cause stale reads. For example, a user updates their profile on the primary and immediately reads from a replica that has not received the update yet.
+
+### **What is sharding?**
+
+Sharding splits a dataset across multiple database nodes.
+
+For example, customer records might be distributed using:
+
+```
+Shard 1: customer_id 1–100000
+Shard 2: customer_id 100001–200000
+Shard 3: customer_id 200001–300000
+```
+
+This is range-based sharding.
+
+Another approach uses a hash of the customer ID.
+
+A good shard key distributes data evenly and supports common queries. A poor shard key creates hotspots or forces queries to contact many shards.
+
+Replication creates copies. Sharding divides the data. A system can use both.
+
+## **Database design interview scenarios**
+
+### **Design a basic e-commerce database**
+
+Start with the core entities:
+
+- Customers
+- Products
+- Orders
+- OrderItems
+- Payments
+
+A possible relational design:
+
+```
+CREATE TABLE Customers (
+    customer_id INT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(255) UNIQUE NOT NULL
+);
+
+CREATE TABLE Products (
+    product_id INT PRIMARY KEY,
+    product_name VARCHAR(150) NOT NULL,
+    price DECIMAL(10, 2) NOT NULL
+);
+
+CREATE TABLE Orders (
+    order_id INT PRIMARY KEY,
+    customer_id INT NOT NULL,
+    order_date TIMESTAMP NOT NULL,
+    status VARCHAR(30) NOT NULL,
+    FOREIGN KEY (customer_id)
+        REFERENCES Customers(customer_id)
+);
+
+CREATE TABLE OrderItems (
+    order_id INT NOT NULL,
+    product_id INT NOT NULL,
+    quantity INT NOT NULL CHECK (quantity > 0),
+    unit_price DECIMAL(10, 2) NOT NULL,
+    PRIMARY KEY (order_id, product_id),
+    FOREIGN KEY (order_id)
+        REFERENCES Orders(order_id),
+    FOREIGN KEY (product_id)
+        REFERENCES Products(product_id)
+);
+
+CREATE TABLE Payments (
+    payment_id INT PRIMARY KEY,
+    order_id INT NOT NULL,
+    amount DECIMAL(10, 2) NOT NULL,
+    payment_status VARCHAR(30) NOT NULL,
+    FOREIGN KEY (order_id)
+        REFERENCES Orders(order_id)
+);
+```
+
+Why do we store `unit_price` in `OrderItems`?
+
+A product's current price might change after the order. The order must preserve the price the customer agreed to pay.
+
+Why is `OrderItems` a separate table?
+
+One order can contain multiple products, and one product can appear in multiple orders. This is a many-to-many relationship resolved through a junction table.
+
+Why use `DECIMAL` for money?
+
+It represents decimal values exactly within its defined precision and scale. Floating-point types can introduce rounding errors.
+
+### **Design a ticket-booking system**
+
+Core tables:
+
+```
+Events
+------
+event_id
+event_name
+available_tickets
+
+Bookings
+--------
+booking_id
+user_id
+event_id
+booking_status
+created_at
+```
+
+A booking flow should:
+
+- Start a transaction.
+- Atomically reserve an available ticket.
+- Insert the booking record.
+- Commit both operations together.
+- Roll back if the booking insertion fails.
+
+The conditional update shown earlier prevents two users from claiming the same last ticket.
+
+For more complex systems, you also need to consider payment confirmation, reservation expiry, retries, idempotency, and distributed transaction boundaries.
+
+### **What is idempotency, and why does booking need it?**
+
+An operation is idempotent when repeating the same request has the same intended effect as performing it once.
+
+Suppose a customer clicks Pay, but the network times out. The customer retries.
+
+Without protection, the application might create two payments or two bookings.
+
+An idempotency key identifies the logical request:
+
+```
+idempotency_key = "booking-request-abc123"
+```
+
+The server stores the key with the operation result. If the same request arrives again, it returns the existing result rather than creating another booking.
+
+This is an application and database design technique. It is especially important when clients retry requests after uncertain failures.
+
+## **Rapid-fire DBMS questions**
+
+### **What is the difference between DELETE, TRUNCATE and DROP?**
+
+| Command  | Effect                                   |
+| -------- | ---------------------------------------- |
+| DELETE   | Removes selected rows or all rows        |
+| TRUNCATE | Removes all rows while keeping the table |
+| DROP     | Removes the table itself                 |
+
+`DELETE` supports a `WHERE` condition. `TRUNCATE` generally does not. Transactional behavior, identity reset, and rollback support vary by database.
+
+### **What is the difference between primary key and unique key?**
+
+- A primary key uniquely identifies each row and does not allow NULL.
+- A table has one primary key constraint, which can contain multiple columns.
+- A table can have multiple UNIQUE constraints.
+- NULL handling in UNIQUE constraints differs across DBMSs.
+
+### **What is the difference between UNION and UNION ALL?**
+
+- `UNION` combines results and removes duplicates.
+- `UNION ALL` combines results and retains duplicates.
+- `UNION ALL` generally requires less work because it does not eliminate duplicates.
+
+### **What is the difference between WHERE and HAVING?**
+
+- `WHERE` filters individual rows before grouping.
+- `HAVING` filters groups after grouping.
+
+### **What is the difference between a clustered and non-clustered index?**
+
+A clustered index determines or represents the table's primary data organization, depending on the database.
+
+A non-clustered index is a separate index structure that points to the underlying rows.
+
+Implementation differs significantly. For example, InnoDB organizes table data using the primary key, while PostgreSQL does not automatically reorder table storage when a primary key is created.
+
+### **What is a composite index?**
+
+An index containing multiple columns.
+
+```
+CREATE INDEX idx_employee_department_salary
+ON Employees(department_id, salary);
+```
+
+The column order matters. In many systems, the index efficiently supports lookups using the leading column or leading column combination.
+
+### **What is a database connection pool?**
+
+Instead of opening a new database connection for every request, an application maintains a pool of reusable connections.
+
+Benefits:
+
+- Reduces connection creation overhead.
+- Limits database connection usage.
+- Improves application efficiency under load.
+
+### **What is the difference between replication and sharding?**
+
+Replication creates copies of data across nodes.
+
+Sharding splits data across nodes.
+
+Replication helps availability and read scaling. Sharding helps distribute storage and workload.
+
+### **What is a database constraint?**
+
+A rule enforced by the database to protect data integrity.
+
+Examples include:
+
+- `PRIMARY KEY`
+- `FOREIGN KEY`
+- `UNIQUE`
+- `NOT NULL`
+- `CHECK`
+
+### **Why should passwords not be stored as plain text?**
+
+A database leak would expose users' actual passwords.
+
+Applications should store passwords using a suitable password-hashing algorithm with a unique salt, such as Argon2id or bcrypt. Passwords should not be encrypted for later recovery or stored as plain text.
+
+DBMS: Advanced Internals and Distributed Databases
+
+This is the final DBMS lesson. We will look inside the database engine and understand how it stores data, handles memory, manages connections, and operates across multiple servers.
+Database storage internals
+How does a database store a table?
+You write:
+INSERT INTO Employees
+(employee_id, name, salary)
+VALUES
+(101, 'Ravi', 70000);
+
+
+The database does not normally store each row as a separate operating-system file.
+
+Instead, it organizes data into structures such as:
+Database
+   |
+   v
+Tablespace / Database files
+   |
+   v
+Pages
+   |
+   v
+Rows / Records
+   |
+   v
+Column values
+
+
+A page is a fixed-size unit of database storage and I/O.
+
+Common page sizes include 4 KB, 8 KB and 16 KB, depending on the database system and configuration.
+
+For example, PostgreSQL commonly uses 8 KB pages by default. InnoDB commonly uses 16 KB pages by default.
+
+A page might contain several employee records:
+Page
++--------------------------------+
+| Page Header                    |
++--------------------------------+
+| Record 1: 101, Ravi, 70000      |
+| Record 2: 102, Priya, 60000     |
+| Record 3: 103, Arjun, 80000     |
++--------------------------------+
+| Free Space                     |
++--------------------------------+
+| Row Pointers / Page Metadata   |
++--------------------------------+
+
+
+The exact layout varies by storage engine.
+What is a database page?
+A page is the basic unit used to organize and transfer blocks of table or index data.
+
+When a database needs a row, it often reads the page containing that row rather than reading only the individual row.
+
+Why does this matter?
+
+Suppose a query needs 10 rows stored on the same page.
+
+The database might fetch the page once and access all 10 rows from memory.
+
+If those rows are spread across 10 different pages, it might need more page reads.
+
+This is one reason physical data organization and locality affect performance.
+What is a storage engine?
+A storage engine is the component responsible for storing, retrieving, and managing table data.
+
+Different database systems use different storage engines.
+
+Examples:
+- MySQL supports InnoDB and other storage engines.
+- PostgreSQL uses its own storage and table access mechanisms rather than MySQL-style pluggable storage engines.
+- SQLite uses a page-based storage architecture.
+InnoDB provides features such as transactions, row-level locking, foreign keys, and crash recovery.
+What is a buffer pool?
+Reading data from storage is generally slower than reading data from memory.
+
+Databases therefore keep frequently used data pages in memory.
+
+In InnoDB, this memory area is called the buffer pool.
+             SQL Query
+                 |
+                 v
+          Database Engine
+                 |
+                 v
+           Buffer Pool
+             /     \
+            /       \
+      Page found   Page missing
+          |             |
+          v             v
+      Use memory    Read from disk
+                        |
+                        v
+                  Load into memory
+                        |
+                        v
+                    Use page
+
+
+The buffer pool caches both table and index pages.
+
+When a page is modified, it becomes a dirty page. The database writes dirty pages back to storage later, following its recovery and durability rules.
+What is a cache hit and cache miss?
+Cache hit:
+
+The requested page is already in memory.
+
+Cache miss:
+
+The requested page is not in memory, so the database needs to fetch it from storage.
+
+Example:
+- First query accesses a page that is not cached. It causes a cache miss.
+- A later query accesses the same page while it remains cached. It gets a cache hit.
+A high cache-hit ratio often helps performance, but it does not guarantee a fast query. Poor query design, CPU work, locking, and network delays still matter.
+What happens when a database updates a row?
+Consider:
+UPDATE Employees
+SET salary = 75000
+WHERE employee_id = 101;
+
+
+A simplified sequence:
+1. The database identifies the required row.
+2. It finds the page containing the row.
+3. It obtains the necessary locks or uses the relevant concurrency mechanisms.
+4. It records the change in its transaction log.
+5. It modifies the in-memory page.
+6. The transaction commits according to the database's durability rules.
+7. The modified page is written to storage, often later.
+The exact order and mechanisms vary across database systems.
+
+The key idea: a successful commit does not necessarily mean every modified table page has already been written to its final data-file location. The transaction log supports recovery.
+Database architecture and connection management
+What is client-server database architecture?
+A typical application uses a database server to manage data.
+User
+ |
+ v
+Vue Frontend
+ |
+ v
+Backend API
+ |
+ v
+Database Driver
+ |
+ v
+Database Server
+ |
+ v
+Storage
+
+
+For example, when you open an employee details page:
+1. Vue sends an HTTP request to the backend.
+2. The backend validates the request.
+3. The backend sends an SQL query through a database driver.
+4. The database executes the query.
+5. The database returns the result.
+6. The backend sends a response to Vue.
+The frontend normally should not connect directly to a production database. The backend protects database credentials and enforces authorization and business rules.
+What is a database connection?
+A connection is a communication session between an application and a database server.
+
+It allows the application to send queries and receive results.
+
+Opening a new connection has overhead. The database must allocate resources, authenticate the client, and initialize session state.
+
+Opening a new connection for every request is inefficient.
+What is connection pooling?
+Connection pooling keeps a group of database connections ready for reuse.
+Without connection pooling
+Application requests
+
+Open DB connection
+
+Open DB connection
+
+Open DB connection
+
+
+
+With connection pooling
+Application requests
+
+Connection pool
+DB 1
+
+DB 2
+
+DB 3
+
+
+Connections are reused by incoming requests.
+
+Suppose your backend receives 100 requests at once and has a pool of 10 connections.
+- Up to 10 requests use database connections at the same time.
+- Other requests wait for a connection to become available.
+- Once a request finishes, its connection returns to the pool.
+A pool needs sensible limits. Too many connections consume database memory and resources. Too few connections create unnecessary waiting.
+What happens when all connections are occupied?
+New requests wait in a connection queue until:
+- A connection becomes available.
+- A configured timeout expires.
+- The application returns an error.
+This is why connection-pool size and timeout configuration matter in production.
+Replication and failover
+What is primary-replica replication?
+Replication maintains copies of database data on other servers.
+                Application
+                     |
+                     v
+                Primary DB
+                     |
+               Replication log
+                /          \
+               v            v
+          Replica A     Replica B
+
+
+The primary usually handles writes. Replicas receive changes and might serve read queries.
+
+Benefits:
+- Read scaling.
+- High availability.
+- Disaster recovery.
+- Additional copies of important data.
+Synchronous vs asynchronous replication
+Synchronous replication waits for the required replica acknowledgement before the primary confirms a commit, according to the configured replication protocol.
+
+Asynchronous replication allows the primary to confirm a commit without waiting for replicas to receive the change.
+Synchronous	Asynchronous
+Stronger commit acknowledgement guarantees	Lower write latency in many setups
+Replication delay affects commit latency	Replicas might temporarily contain old data
+Useful when replica acknowledgement matters	Useful when performance and availability tradeoffs favor it
+
+Actual guarantees depend on the replication protocol and configuration.
+What is replication lag?
+Replication lag is the delay between a change being committed on the primary and becoming visible on a replica.
+
+Example:
+1. You update your profile name.
+2. The primary stores the new name.
+3. Your next read goes to a replica.
+4. The replica has not received the update yet.
+5. You temporarily see your old name.
+This is called a stale read.
+
+A common solution is read-after-write routing: send a user's immediate read to the primary or to a replica known to have applied the required change.
+What is database failover?
+Failover means switching database service to another server when the current primary fails.
+
+Example:
+Before failure:
+
+Application → Primary A
+                  |
+                  v
+              Replica B
+
+After failover:
+
+Application → Primary B
+
+
+The replica is promoted to primary.
+
+Important concerns:
+- Was all committed data replicated?
+- How quickly can the new primary become available?
+- How does the application learn the new primary address?
+- How do you prevent two servers from accepting writes as primary?
+The last problem is called split-brain.
+What is split-brain?
+Split-brain happens when multiple database nodes believe they are the active primary and accept conflicting writes.
+
+This can create inconsistent data.
+
+Systems use mechanisms such as quorum, leader election, and fencing to prevent or limit this situation.
+
+A fencing mechanism prevents an old leader from continuing to act as the valid leader after a new one takes over.
+Partitioning and distributed transactions
+What is partitioning?
+Partitioning divides a large table into smaller logical pieces.
+
+For example, an Orders table might be partitioned by year:
+Orders
+  |
+  +-- Orders_2024
+  |
+  +-- Orders_2025
+  |
+  +-- Orders_2026
+
+
+A query for 2026 orders might access only the relevant partition. This is called partition pruning.
+
+Example using PostgreSQL-style range partitioning:
+CREATE TABLE Orders (
+    order_id BIGINT,
+    order_date DATE NOT NULL,
+    amount DECIMAL(10, 2)
+)
+PARTITION BY RANGE (order_date);
+
+
+Partitioning is useful for large datasets, retention policies, and queries that filter on the partition key.
+Partitioning vs sharding
+These terms are related but not identical.
+Partitioning	Sharding
+Splits a table or dataset into partitions	Distributes partitions across multiple database nodes
+Often managed within one database system	Typically involves multiple servers
+Helps manage large tables and query access	Helps distribute storage and workload
+
+Sharding is a form of horizontal data distribution.
+What is a distributed transaction?
+A distributed transaction involves changes across multiple independent systems or database nodes.
+
+Example:
+
+An online order might involve:
+- Order database.
+- Inventory database.
+- Payment service.
+The system needs to coordinate these operations.
+
+One traditional approach is two-phase commit.
+What is two-phase commit (2PC)?
+Two-phase commit coordinates a transaction across multiple participants.
+
+Phase 1: Prepare
+- The coordinator asks every participant whether it is ready to commit.
+- Each participant prepares its transaction and reports success or failure.
+Phase 2: Commit or abort
+- If all participants vote yes, the coordinator tells them to commit.
+- If any participant votes no, the coordinator tells them to abort.
+Two-phase commit
+Coordinator
+Phase 1: Prepare request
+Inventory DB
+Ready
+
+
+Payment DB
+Ready
+
+
+
+Phase 2: Commit if all participants are ready
+Commit decision
+
+The main drawback is that participants might hold resources while waiting for the coordinator's decision. Coordinator failures can leave participants blocked.
+
+2PC is useful for atomic coordination, but it introduces operational complexity.
+What is the Saga pattern?
+The Saga pattern coordinates a business transaction through a sequence of local transactions.
+
+Example: placing an order.
+Create Order
+     |
+     v
+Reserve Inventory
+     |
+     v
+Process Payment
+     |
+     v
+Confirm Order
+
+
+If payment fails after inventory reservation, a compensating action releases the reserved inventory.
+
+A compensation is a new business operation that reverses the effect of an earlier operation. It is not necessarily a database rollback.
+
+Sagas are common in microservices because one global ACID transaction across all services is often impractical.
+Two-phase commit vs Saga
+Two-phase commit	Saga
+Coordinates atomic commit across participants	Coordinates a sequence of local transactions
+Participants prepare before commit	Each step commits independently
+Can block while waiting	Uses compensating actions after failures
+Stronger atomic transaction model	Eventual business consistency
+
+Consistency models in distributed systems
+What is strong consistency?
+After a successful write, subsequent reads return the latest committed value, subject to the system's consistency guarantees.
+
+Example:
+Write: balance = 5000
+Read:  balance = 5000
+
+
+The user does not see an older value after the write has been acknowledged.
+What is eventual consistency?
+Replicas might temporarily return different values, but they converge if updates stop and replication completes.
+
+Example:
+Time 1:
+Primary: 5000
+Replica: 4500
+
+Time 2:
+Primary: 5000
+Replica: 5000
+
+
+Eventual consistency is useful for some distributed applications where temporary stale reads are acceptable.
+What is read-after-write consistency?
+If a user writes a value and then reads it, they should see their own update.
+
+Example:
+- You update your profile picture.
+- You immediately open your profile.
+- You see the new picture.
+A system might achieve this by routing the read to the primary or by tracking replication progress.
+What is quorum?
+A quorum is a minimum number of nodes that must participate or agree for an operation to proceed.
+
+Suppose a distributed database has 5 replicas.
+
+A majority quorum is:
+\[
+\left\lfloor \frac{5}{2} \right\rfloor + 1 = 3
+\]
+
+Three nodes form a majority.
+
+In systems using quorum reads and writes, the read and write quorum sizes are chosen to provide the required overlap and consistency guarantees. A majority alone does not guarantee strong consistency in every replication protocol.
+DBMS interview questions: advanced concepts
+What is the difference between a buffer pool and a connection pool?
+A buffer pool caches database data and index pages in memory.
+
+A connection pool reuses communication connections between the application and database.
+
+They solve different problems.
+What is a dirty page?
+A dirty page is a page in memory that has been modified but has not yet been written to its corresponding database storage location.
+
+The database uses its recovery mechanisms to ensure committed changes survive crashes.
+What is a checkpoint?
+A checkpoint records a recovery position and helps the database limit recovery work after a crash.
+
+Depending on the DBMS, checkpoint processing also coordinates writing modified pages to storage.
+What is a hot spot in sharding?
+A hot spot occurs when one shard receives a disproportionate amount of traffic.
+
+For example, if most new orders belong to one customer and the shard key is customer ID, one shard might receive much more traffic than others.
+
+Solutions include choosing a better shard key, distributing high-volume entities, or using additional partitioning strategies.
+What is a write-ahead log?
+A write-ahead log records database changes before the corresponding modified data pages are written to their final storage locations.
+
+It supports crash recovery through operations such as redo and undo.
+Why is a database index usually a tree?
+Balanced tree indexes support efficient searches, insertions, deletions, and range queries.
+
+B+ trees are widely used because their leaf-level entries support efficient sequential and range access.
+
+Hash indexes are also useful for equality lookups, depending on the DBMS.
+What is the difference between horizontal and vertical scaling?
+Horizontal scaling adds more servers.
+
+Vertical scaling increases the resources of one server, such as CPU, RAM, or storage.
+Horizontal	Vertical
+Add database nodes	Upgrade one database server
+Supports distributed workloads	Simpler architecture in many cases
+Requires coordination and distribution	Limited by machine capacity
+
+What is database normalization's tradeoff in large systems?
+Normalization reduces duplicate data and protects consistency.
+
+However, queries might need more joins to retrieve related information.
+
+Some systems selectively denormalize data to improve read performance. This introduces additional work to keep duplicated data consistent.
+What is the difference between OLTP and OLAP?
+OLTP means Online Transaction Processing.
+
+It handles operational transactions such as:
+- Placing orders.
+- Transferring money.
+- Updating employee records.
+OLAP means Online Analytical Processing.
+
+It handles analytical queries such as:
+- Monthly revenue reports.
+- Sales trends.
+- Customer behavior analysis.
+OLTP	OLAP
+Frequent short transactions	Complex analytical queries
+Many inserts and updates	Often large scans and aggregations
+Operational workloads	Reporting and analytics
+Usually normalized schemas	Often dimensional or denormalized schemas
+
+A data warehouse is commonly designed for analytical workloads.
+What is a star schema?
+A star schema is a common data warehouse design.
+
+It has a central fact table connected to dimension tables.
+             Customers
+                 |
+                 |
+Products ---- Sales Fact ---- Dates
+                 |
+                 |
+               Stores
+
+
+The fact table stores measurable events such as sales quantity and revenue.
+
+Dimension tables describe the context, such as customer, product, date, and store.
+
+This design makes analytical queries easier to understand and execute.
