@@ -17174,3 +17174,10355 @@ The fact table stores measurable events such as sales quantity and revenue.
 Dimension tables describe the context, such as customer, product, date, and store.
 
 This design makes analytical queries easier to understand and execute.
+
+
+## **Computer Networks: Fundamentals**
+
+We'll start from zero. First, understand what a computer network is, how devices communicate, and what happens when you access a website.
+
+## **What is a computer network?**
+
+A computer network is a group of connected devices that exchange data and share resources.
+
+Examples:
+
+- Your laptop connecting to a Wi-Fi router.
+- Your phone accessing a website.
+- Office computers sharing files and printers.
+- Servers communicating with each other in a data center.
+
+A network connection allows devices to exchange information using agreed rules called protocols.
+
+### **Why do we need computer networks?**
+
+Without networks, devices would work mostly in isolation.
+
+Networks help you:
+
+- Share files and resources.
+- Access websites and online services.
+- Communicate through email and messaging.
+- Connect to remote servers.
+- Transfer data between applications.
+- Build distributed systems.
+
+## **Basic components of a network**
+
+Let's understand the important components.
+
+### **Network devices**
+
+**Computer / Host**
+
+A device that sends or receives data. Examples include laptops, phones, desktops and servers.
+
+**Router**
+
+Connects different networks and forwards packets between them. Your home router connects your local network to your internet provider's network.
+
+**Switch**
+
+Connects devices within a local network and forwards Ethernet frames using MAC addresses.
+
+**Modem**
+
+Connects your network to an internet service provider's access technology, such as cable or DSL. Fiber networks use optical network equipment such as an ONT.
+
+**Firewall**
+
+Controls network traffic based on security rules. It allows or blocks traffic according to its configuration.
+
+### **What is a server?**
+
+A server is a computer or software system that provides services or resources to other devices.
+
+Examples:
+
+- A web server sends website content.
+- A database server stores and retrieves data.
+- A file server provides shared files.
+- A DNS server helps translate domain names into IP addresses.
+
+A client requests a service. A server responds to the request.
+
+```
+Client                         Server
+  |                               |
+  |------ Request --------------->|
+  |                               |
+  |<----- Response ---------------|
+  |                               |
+```
+
+Your browser is a client when it requests a webpage from a web server.
+
+## **Types of networks**
+
+Networks are often classified by their geographical coverage.
+
+**PAN: Personal Area Network**
+
+A small network around one person.
+
+Example: phone connected to wireless earbuds using Bluetooth.
+
+**LAN: Local Area Network**
+
+Connects devices in a limited area.
+
+Example: computers connected within an office or home.
+
+**MAN: Metropolitan Area Network**
+
+Connects networks across a city or metropolitan region.
+
+**WAN: Wide Area Network**
+
+Connects networks over large geographical areas.
+
+Example: a company's offices connected across different countries.
+
+The internet is a global network of interconnected networks. It is the largest example of a WAN-like internetwork.
+
+## **How devices communicate**
+
+Two devices need more than a physical connection to communicate.
+
+They need:
+
+- A communication medium, such as Ethernet cable, fiber or Wi-Fi.
+- Addressing to identify devices.
+- Protocols that define how data is exchanged.
+- Network equipment to forward data where needed.
+
+### **What is a protocol?**
+
+A protocol is a set of rules that devices follow when communicating.
+
+Examples:
+
+| Protocol | Purpose                                     |
+| -------- | ------------------------------------------- |
+| HTTP     | Transfers web content                       |
+| HTTPS    | HTTP protected using TLS                    |
+| TCP      | Reliable, ordered byte-stream transport     |
+| UDP      | Connectionless datagram transport           |
+| IP       | Addresses and routes packets                |
+| DNS      | Resolves domain names to IP addresses       |
+| DHCP     | Assigns network configuration automatically |
+| Ethernet | Communication over wired local networks     |
+| Wi-Fi    | Wireless local network communication        |
+
+Different protocols handle different parts of communication.
+
+## **Network topology**
+
+Network topology describes how devices are connected in a network.
+
+### **Bus topology**
+
+All devices share one communication cable.
+
+```
+PC 1 ───── PC 2 ───── PC 3 ───── PC 4
+```
+
+- Simple and inexpensive.
+- A cable failure can disrupt the network.
+- Collisions can occur when devices transmit simultaneously.
+- Rare in modern Ethernet LANs.
+
+### **Star topology**
+
+All devices connect to a central switch or hub.
+
+```
+             PC 1
+               |
+PC 2 ─────── Switch ─────── PC 3
+               |
+             PC 4
+```
+
+- Easy to manage and expand.
+- A single cable failure usually affects one device.
+- If the central switch fails, connected devices lose communication through it.
+- Common in modern LANs.
+
+### **Ring topology**
+
+Each device connects to two neighboring devices, forming a ring.
+
+```
+       PC 1 ───── PC 2
+        |           |
+       PC 4 ───── PC 3
+```
+
+- Data travels around the ring according to the topology's protocol.
+- A break can disrupt a basic ring unless protection mechanisms exist.
+- Used in certain specialized network technologies.
+
+### **Mesh topology**
+
+Devices have multiple connections to other devices.
+
+```
+       Router A
+        /    \
+       /      \
+ Router B ─── Router C
+       \      /
+        \    /
+       Router D
+```
+
+- Provides multiple possible paths.
+- Improves resilience.
+- Requires more links and management.
+
+### **Which topology is common in offices?**
+
+Star topology is common in wired office LANs. End devices connect to switches, and switches connect to other network devices.
+
+## **Bandwidth, throughput, latency and jitter**
+
+These four terms are important in networking interviews.
+
+### **Bandwidth**
+
+Bandwidth is the maximum data-carrying capacity of a communication link.
+
+Example:
+
+A network link has a bandwidth of 100 Mbps.
+
+This represents its nominal capacity, not a guarantee that every application will achieve 100 Mbps.
+
+### **Throughput**
+
+Throughput is the actual rate at which data is successfully transferred.
+
+Example:
+
+- Link bandwidth: 100 Mbps.
+- Actual throughput: 75 Mbps.
+
+The actual throughput is lower because of protocol overhead, congestion, retransmissions, and other factors.
+
+### **Latency**
+
+Latency is the time taken for data to travel from one point to another.
+
+It is commonly measured in milliseconds.
+
+Example:
+
+If a server responds after 40 ms, the measured response time includes network and server processing effects, depending on how the measurement was taken.
+
+Low latency matters for:
+
+- Video calls.
+- Online gaming.
+- Remote desktop.
+- Real-time applications.
+
+### **Jitter**
+
+Jitter is variation in packet delay.
+
+Example:
+
+| Packet | Delay |
+| ------ | ----- |
+| 1      | 20 ms |
+| 2      | 22 ms |
+| 3      | 55 ms |
+| 4      | 24 ms |
+
+The delay varies significantly for packet 3.
+
+High jitter affects real-time voice and video because packets arrive at irregular intervals.
+
+### **Compare the four terms**
+
+| Term       | Meaning                     |
+| ---------- | --------------------------- |
+| Bandwidth  | Maximum link capacity       |
+| Throughput | Actual successful data rate |
+| Latency    | Delay                       |
+| Jitter     | Variation in delay          |
+
+Remember:
+
+A network can have high bandwidth but still have high latency.
+
+For example, a satellite connection might offer substantial bandwidth but have higher latency due to the long distance signals travel.
+
+## **Packet switching and circuit switching**
+
+### **What is circuit switching?**
+
+Circuit switching establishes a dedicated communication path between two endpoints for the duration of a connection.
+
+Traditional telephone networks used circuit switching.
+
+```
+Phone A ===== Dedicated path ===== Phone B
+```
+
+Characteristics:
+
+- Dedicated path.
+- Resources reserved for the connection.
+- Predictable transmission once established.
+- Resources might remain reserved even during silence.
+
+### **What is packet switching?**
+
+Packet switching divides data into smaller units called packets.
+
+Each packet carries information needed to deliver it to the destination.
+
+```
+Original message
+       |
+       v
++--------+--------+--------+
+| Packet1| Packet2| Packet3|
++--------+--------+--------+
+       |
+       v
+     Network
+       |
+       v
+   Destination
+       |
+       v
+ Reassembled data
+```
+
+Characteristics:
+
+- Network resources are shared.
+- Packets are forwarded independently.
+- Packets might take different routes.
+- Congestion and packet loss are possible.
+- Protocols such as TCP help provide reliable delivery when needed.
+
+The internet primarily uses packet switching.
+
+### **What happens if packets arrive out of order?**
+
+Suppose the sender transmits:
+
+```
+Packet 1
+Packet 2
+Packet 3
+```
+
+The receiver gets:
+
+```
+Packet 2
+Packet 1
+Packet 3
+```
+
+TCP uses sequence numbers to arrange received data in the correct order and handles missing data through retransmission mechanisms.
+
+UDP does not provide built-in ordering or retransmission.
+
+## **Unicast, broadcast, multicast and anycast**
+
+These terms describe how data is delivered.
+
+| Type      | Meaning                                                                    | Example                                         |
+| --------- | -------------------------------------------------------------------------- | ----------------------------------------------- |
+| Unicast   | One sender to one receiver                                                 | Your laptop requests a webpage                  |
+| Broadcast | One sender to all devices in a broadcast domain                            | ARP request in IPv4 LAN                         |
+| Multicast | One sender to a selected group                                             | Live video distribution to subscribed receivers |
+| Anycast   | One address served by multiple locations, routing to one suitable instance | DNS services                                    |
+
+Anycast is common in large distributed services. Routing generally directs a request to a suitable advertised destination, often a nearby or low-cost instance.
+
+## **A practical example: accessing a website**
+
+Suppose you enter:
+
+```
+https://www.example.com
+```
+
+A simplified communication flow is:
+
+```
+Your Browser
+     |
+     v
+DNS lookup
+     |
+     v
+Find server IP address
+     |
+     v
+Establish transport connection
+     |
+     v
+Establish TLS security
+     |
+     v
+Send HTTPS request
+     |
+     v
+Web Server
+     |
+     v
+Return response
+     |
+     v
+Browser displays webpage
+```
+
+We will study every part separately in later lessons.
+
+For now, understand these roles:
+
+- DNS finds the IP address associated with the domain.
+- IP provides addressing and packet routing.
+- TCP provides a reliable ordered byte stream, when used.
+- TLS protects the connection.
+- HTTP defines the web request and response.
+
+HTTP/3 uses QUIC over UDP rather than TCP. We will cover this when we study transport protocols.
+
+## **Solved interview questions**
+
+### **What is the difference between a switch and a router?**
+
+A switch connects devices within a LAN and forwards Ethernet frames using MAC addresses.
+
+A router connects different IP networks and forwards packets using IP addresses.
+
+Example:
+
+- Your office switch connects employee computers.
+- Your office router connects the office network to the internet.
+
+### **What is the difference between LAN and WAN?**
+
+LAN covers a limited geographical area, such as an office.
+
+WAN connects networks across larger geographical areas, such as different cities or countries.
+
+### **What is the difference between bandwidth and throughput?**
+
+Bandwidth is the maximum capacity of a link.
+
+Throughput is the actual successful data-transfer rate.
+
+A 100 Mbps connection might deliver 75 Mbps of actual throughput.
+
+### **Why does TCP provide reliable communication?**
+
+TCP uses mechanisms such as:
+
+- Sequence numbers.
+- Acknowledgements.
+- Retransmissions.
+- Error detection.
+- Flow control.
+- Congestion control.
+
+These help deliver an ordered, reliable byte stream.
+
+### **Does every packet follow the same route?**
+
+No. IP packets might travel through different routes depending on network conditions and routing decisions.
+
+TCP reassembles the byte stream in order at the receiving endpoint.
+
+### **What is the difference between TCP and UDP?**
+
+TCP provides a reliable, ordered byte stream.
+
+UDP provides connectionless datagram delivery without built-in reliability or ordering guarantees.
+
+Applications choose based on their requirements.
+
+### **What is a MAC address?**
+
+A MAC address identifies a network interface at the data-link layer.
+
+Ethernet uses MAC addresses to deliver frames within a local network.
+
+### **What is an IP address?**
+
+An IP address identifies a network interface for communication at the network layer.
+
+Routers use IP addresses to forward packets between networks.
+
+We will study MAC and IP addressing in detail in upcoming lessons.
+
+### **What is packet loss?**
+
+Packet loss occurs when transmitted packets fail to reach their destination.
+
+Common causes include:
+
+- Network congestion.
+- Faulty cables or hardware.
+- Wireless interference.
+- Configuration problems.
+
+Packet loss can cause slow downloads, interrupted calls, and poor application performance.
+
+### **Why is packet switching useful?**
+
+It allows multiple users to share network resources instead of reserving a dedicated path for each communication session.
+
+# **Computer Networks: OSI Model and TCP/IP Model**
+
+The OSI model is one of the most important networking topics for interviews. It explains how data moves between applications on different devices.
+
+## **What is the OSI model?**
+
+OSI stands for Open Systems Interconnection.
+
+It is a conceptual model that divides network communication into seven layers.
+
+Each layer has a specific responsibility. Together, they describe how data travels from one application to another.
+
+The seven layers, from top to bottom:
+
+## **OSI model**
+
+## **7**
+
+**Application**
+
+Network services for applications
+
+## **6**
+
+**Presentation**
+
+Data format, encryption, compression
+
+## **5**
+
+**Session**
+
+Session establishment and management
+
+## **4**
+
+**Transport**
+
+End-to-end delivery, ports, reliability
+
+## **3**
+
+**Network**
+
+Logical addressing and routing
+
+## **2**
+
+**Data Link**
+
+Frames and MAC addressing
+
+## **1**
+
+**Physical**
+
+Bits and physical signals
+
+Mnemonic to remember the layers from 7 to 1:
+
+"All People Seem To Need Data Processing."
+
+- Application
+- Presentation
+- Session
+- Transport
+- Network
+- Data Link
+- Physical
+
+You should know the layers in both directions.
+
+## **Understand each OSI layer**
+
+### **Application Layer, Layer 7**
+
+This is the layer closest to the applications you use.
+
+It provides network services to application software.
+
+Examples:
+
+- HTTP and HTTPS for web communication.
+- DNS for domain-name resolution.
+- SMTP for sending email.
+- FTP for file transfer.
+- SSH for secure remote access.
+
+Example:
+
+You enter:
+
+```
+https://www.example.com
+```
+
+Your browser uses HTTP semantics to request a webpage.
+
+The browser is an application. HTTP is an application-layer protocol.
+
+Important distinction: the browser itself is not the Application layer. It is software that uses application-layer protocols.
+
+### **Presentation Layer, Layer 6**
+
+This layer deals with how data is represented.
+
+Its traditional responsibilities include:
+
+- Data translation and formatting.
+- Encryption and decryption.
+- Compression and decompression.
+
+Examples:
+
+- Converting data between formats.
+- Encoding text.
+- Representing structured data.
+- Encryption-related presentation functions in the conceptual OSI model.
+
+Example:
+
+An application prepares data in a format the receiving application understands.
+
+In modern networks, encryption such as TLS is implemented through protocol stacks that do not map perfectly to one OSI layer. TLS is commonly associated with the space between application and transport layers.
+
+### **Session Layer, Layer 5**
+
+This layer manages communication sessions between applications.
+
+Its conceptual responsibilities include:
+
+- Establishing sessions.
+- Maintaining sessions.
+- Coordinating communication.
+- Terminating sessions.
+
+Example:
+
+Two applications establish a logical communication session, exchange information, and then close it.
+
+In real-world TCP/IP networks, many session functions are handled by application protocols and libraries rather than a separate Session layer.
+
+### **Transport Layer, Layer 4**
+
+This layer provides end-to-end transport between application processes.
+
+Important protocols:
+
+- TCP
+- UDP
+
+Main responsibilities:
+
+- Segmentation of data.
+- Port-based process identification.
+- Reliability when using TCP.
+- Flow control.
+- Congestion control.
+- Multiplexing multiple application communications.
+
+Example:
+
+Your browser communicates with a web server using a transport connection.
+
+TCP provides reliable, ordered byte-stream delivery. UDP provides datagram delivery without built-in reliability or ordering.
+
+**Important terms:**
+
+- TCP segment: TCP transport data unit.
+- UDP datagram: UDP transport data unit.
+- Port number: identifies an application endpoint on a host.
+
+Common port examples:
+
+| Protocol        | Default port |
+| --------------- | ------------ |
+| HTTP            | 80           |
+| HTTPS           | 443          |
+| FTP control     | 21           |
+| SSH             | 22           |
+| DNS             | 53           |
+| SMTP submission | 587          |
+| DHCP server     | 67           |
+| DHCP client     | 68           |
+
+These are common default ports. Applications and services sometimes use different ports.
+
+### **Network Layer, Layer 3**
+
+This layer handles logical addressing and routing between networks.
+
+The main protocol is IP.
+
+Responsibilities:
+
+- IP addressing.
+- Routing.
+- Packet forwarding.
+- Fragmentation in IPv4, where required and permitted.
+
+Example:
+
+Your laptop has an IP address. When it sends data to a server on another network, routers forward the IP packet toward its destination.
+
+Important device:
+
+**Router**
+
+A router primarily operates at Layer 3. It uses destination IP addresses and its routing table to choose where to forward packets.
+
+Data unit: Packet.
+
+### **Data Link Layer, Layer 2**
+
+This layer handles communication over a directly connected network link.
+
+Responsibilities:
+
+- Framing.
+- MAC addressing in Ethernet and Wi-Fi.
+- Error detection.
+- Media access control.
+
+Example:
+
+Your laptop sends an Ethernet frame to the next device on the local network.
+
+Important device:
+
+**Switch**
+
+A traditional Ethernet switch forwards frames using MAC addresses.
+
+Data unit: Frame.
+
+### **Physical Layer, Layer 1**
+
+This layer transmits raw bits using physical signals.
+
+Responsibilities:
+
+- Electrical, optical or radio signals.
+- Cables and connectors.
+- Signal transmission.
+- Physical data rates.
+- Physical interface characteristics.
+
+Examples:
+
+- Ethernet cables.
+- Fiber-optic cables.
+- Radio waves used by Wi-Fi.
+- Physical network interfaces.
+
+Data unit: Bits.
+
+A repeater and traditional hub operate at this layer.
+
+## **Compare all seven layers**
+
+| Layer           | Main responsibility            | Examples                          |
+| --------------- | ------------------------------ | --------------------------------- |
+| 7. Application  | Application network services   | HTTP, DNS, SMTP                   |
+| 6. Presentation | Data representation            | Encoding, encryption, compression |
+| 5. Session      | Session management             | Session coordination              |
+| 4. Transport    | Process-to-process delivery    | TCP, UDP                          |
+| 3. Network      | Logical addressing and routing | IP, routers                       |
+| 2. Data Link    | Local frame delivery           | Ethernet, MAC, switches           |
+| 1. Physical     | Bit transmission               | Cables, radio, hubs               |
+
+A useful interview distinction:
+
+- IP address belongs to Layer 3.
+- MAC address belongs to Layer 2.
+- Port number belongs to Layer 4.
+- HTTP belongs to Layer 7.
+
+## **What is encapsulation?**
+
+Encapsulation is the process of adding protocol information to data as it moves down the network layers.
+
+Suppose you send a request from your laptop to a web server.
+
+The process looks like this:
+
+**Sender: encapsulation**
+
+Application data
+
+Transport layer
+
+**TCP header**
+
+Application data
+
+Network layer
+
+**IP header**
+
+TCP header
+
+Data
+
+Data Link layer
+
+**Frame header**
+
+IP packet
+
+Trailer
+
+Physical layer transmits bits
+
+Each layer adds information needed by the corresponding protocol.
+
+For example:
+
+- TCP adds source and destination port information.
+- IP adds source and destination IP addresses.
+- Ethernet adds source and destination MAC addresses and frame-check information.
+
+The resulting data units have different names.
+
+| Layer       | Data unit                       |
+| ----------- | ------------------------------- |
+| Application | Data                            |
+| Transport   | Segment (TCP) or datagram (UDP) |
+| Network     | Packet                          |
+| Data Link   | Frame                           |
+| Physical    | Bits                            |
+
+These are common terms. Some protocols use different terminology.
+
+## **What is decapsulation?**
+
+Decapsulation is the reverse process.
+
+When the server receives the frame, it processes the information layer by layer.
+
+```
+Received bits
+     |
+     v
+Physical layer
+     |
+     v
+Remove Data Link header/trailer
+     |
+     v
+Extract IP packet
+     |
+     v
+Remove IP header
+     |
+     v
+Extract TCP segment
+     |
+     v
+Process TCP header
+     |
+     v
+Deliver application data
+     |
+     v
+Web server processes request
+```
+
+The receiving device removes the relevant protocol headers and passes the payload upward.
+
+This is how data reaches the correct application.
+
+## **What is the TCP/IP model?**
+
+The TCP/IP model describes the architecture used by the internet.
+
+Unlike the seven-layer OSI model, the commonly taught TCP/IP model has four layers.
+
+## **TCP/IP model**
+
+### **Application**
+
+HTTP, DNS, SMTP, SSH
+
+### **Transport**
+
+TCP, UDP
+
+### **Internet**
+
+IP, ICMP
+
+### **Network Access**
+
+Ethernet, Wi-Fi
+
+### **Application layer**
+
+Provides network services to applications.
+
+Examples:
+
+- HTTP
+- HTTPS
+- DNS
+- SMTP
+- SSH
+
+It combines the responsibilities traditionally represented by the OSI Application, Presentation and Session layers.
+
+### **Transport layer**
+
+Provides communication between application processes.
+
+Examples:
+
+- TCP
+- UDP
+
+It handles transport services, including ports and, with TCP, reliable ordered delivery.
+
+### **Internet layer**
+
+Handles logical addressing and routing across networks.
+
+Main protocol:
+
+\- IP
+
+Other important protocols include ICMP, which supports network diagnostics and error reporting.
+
+### **Network Access layer**
+
+Handles communication over the local network link.
+
+Examples:
+
+- Ethernet
+- Wi-Fi
+
+It covers the responsibilities of the OSI Data Link and Physical layers.
+
+## **OSI vs TCP/IP model**
+
+| OSI model    | TCP/IP model   |
+| ------------ | -------------- |
+| Application  | Application    |
+| Presentation | Application    |
+| Session      | Application    |
+| Transport    | Transport      |
+| Network      | Internet       |
+| Data Link    | Network Access |
+| Physical     | Network Access |
+
+Key differences:
+
+- OSI has seven layers.
+- The commonly taught TCP/IP model has four layers.
+- OSI is a conceptual reference model.
+- TCP/IP describes the practical protocol architecture used by the internet.
+
+Some textbooks use a five-layer TCP/IP teaching model by separating Physical from Data Link. The four-layer model is also widely used.
+
+## **Follow a real website request through the layers**
+
+Suppose you open `https://www.google.com` in your browser.
+
+Here is a simplified sequence:
+
+| Step | What happens                                 | Layer       |
+| ---- | -------------------------------------------- | ----------- |
+| 1    | Browser prepares an HTTPS request            | Application |
+| 2    | DNS resolves the domain name                 | Application |
+| 3    | TCP or QUIC provides transport               | Transport   |
+| 4    | IP addresses identify the destination        | Network     |
+| 5    | Ethernet or Wi-Fi creates local frames       | Data Link   |
+| 6    | Signals travel through cable, fiber or radio | Physical    |
+
+One important detail: DNS resolution normally happens before the browser connects to the web server. HTTPS uses TLS for security. HTTP/3 uses QUIC over UDP, while HTTP/1.1 and HTTP/2 commonly use TCP.
+
+### **What happens when data travels through a router?**
+
+A router receives a frame, processes its network-layer packet, decides the next hop, and forwards the packet in a new link-layer frame.
+
+The important distinction:
+
+- The source and destination IP addresses generally remain the same across ordinary routing.
+- The source and destination MAC addresses change at each Ethernet or Wi-Fi link.
+- NAT, when used, modifies IP addresses and sometimes transport ports.
+
+Example:
+
+```
+Laptop
+  |
+  | Frame: Laptop MAC → Router MAC
+  v
+Router
+  |
+  | New frame: Router MAC → Next-hop MAC
+  v
+Next Router
+  |
+  v
+Destination Network
+```
+
+The router does not normally forward the original Ethernet frame unchanged.
+
+## **Solved interview questions**
+
+### **Why do we need the OSI model?**
+
+It provides a structured way to understand network communication, troubleshoot problems, and separate responsibilities into layers.
+
+For example, if a cable is disconnected, start investigating the Physical layer rather than debugging HTTP.
+
+### **At which layer does a router operate?**
+
+Primarily Layer 3, the Network layer.
+
+It forwards packets using IP addresses and routing information.
+
+### **At which layer does a switch operate?**
+
+A traditional Ethernet switch operates at Layer 2 and forwards frames using MAC addresses.
+
+Some multilayer switches also perform Layer 3 routing.
+
+### **At which layer does TCP operate?**
+
+Layer 4, the Transport layer.
+
+### **At which layer does DNS operate?**
+
+Application layer, Layer 7.
+
+DNS commonly uses UDP port 53 and TCP port 53. Other DNS transport mechanisms also exist.
+
+### **What is the difference between a packet and a frame?**
+
+A packet is the network-layer data unit.
+
+A frame is the data-link-layer data unit that carries the packet over a local link.
+
+### **Does a MAC address change when data passes through a router?**
+
+The link-layer source and destination MAC addresses are replaced for the next link.
+
+The IP addresses generally remain unchanged unless a function such as NAT modifies them.
+
+### **Which layer handles encryption?**
+
+In the traditional OSI model, encryption is associated with the Presentation layer.
+
+In real-world internet communication, TLS operates between application protocols and transport services, rather than fitting neatly into one OSI layer.
+
+### **Why is TCP called connection-oriented?**
+
+TCP establishes a logical connection before transmitting application data. It uses connection management, acknowledgements, sequence numbers and retransmission mechanisms.
+
+### **What happens if the Data Link layer fails?**
+
+Communication over the affected link fails. Possible causes include a faulty cable, incorrect VLAN configuration, a disconnected switch port, or a network-interface problem.
+
+## **Real-world troubleshooting examples**
+
+| Problem                        | First area to investigate  |
+| ------------------------------ | -------------------------- |
+| Cable disconnected             | Physical                   |
+| Incorrect MAC learning or VLAN | Data Link                  |
+| Wrong IP address or routing    | Network                    |
+| TCP connection timeout         | Transport and lower layers |
+| DNS name not resolving         | Application, DNS           |
+| Website returns HTTP 404       | Application                |
+
+These are starting points, not exclusive diagnoses. A failure at a lower layer often causes symptoms at higher layers.
+
+## **Computer Networks: MAC Address, IP Address and ARP**
+
+In the previous lesson, you learned that the Data Link layer uses MAC addresses and the Network layer uses IP addresses.
+
+Now let's understand what each address does, why networks need both, and how your laptop uses them to communicate with other devices.
+
+### **MAC Address**
+
+A MAC (Media Access Control) address is a link-layer address assigned to a network interface.
+
+A network interface is the component that connects a device to a network. For example:
+
+- Your laptop's Wi-Fi adapter.
+- Your laptop's Ethernet adapter.
+- Your phone's Wi-Fi interface.
+
+A MAC address identifies a network interface on its local network link.
+
+Example:
+
+```
+A4:5E:60:C3:12:9B
+```
+
+A MAC address is typically 48 bits long, or 6 bytes.
+
+Each hexadecimal pair represents 8 bits.
+
+| Part        | Example |
+| ----------- | ------- |
+| First byte  | A4      |
+| Second byte | 5E      |
+| Third byte  | 60      |
+| Fourth byte | C3      |
+| Fifth byte  | 12      |
+| Sixth byte  | 9B      |
+
+There are 12 hexadecimal digits in total.
+
+**Why hexadecimal?**
+
+One hexadecimal digit represents four binary bits.
+
+For example:
+
+```
+A = 1010
+4 = 0100
+```
+
+Therefore:
+
+```
+A4 = 10100100
+```
+
+Six bytes × 8 bits = 48 bits.
+
+**Important:** A MAC address is generally assigned to a network interface by its manufacturer. However, operating systems and network software support MAC address changes or spoofing. So, don't assume a MAC address is always permanent.
+
+### **IP Address**
+
+An IP (Internet Protocol) address is a logical address assigned to a device's network interface.
+
+It helps networks identify where to send packets.
+
+Example:
+
+```
+192.168.1.10
+```
+
+Unlike a MAC address, an IP address is used for communication across different networks.
+
+There are two main versions.
+
+**IPv4**
+
+- 32 bits long.
+- Divided into four octets.
+- Each octet contains 8 bits.
+- Each octet ranges from 0 to 255.
+
+Example:
+
+```
+192.168.1.10
+```
+
+Its binary representation:
+
+```
+192       168       1         10
+11000000.10101000.00000001.00001010
+```
+
+**IPv6**
+
+- 128 bits long.
+- Uses hexadecimal notation.
+- Designed to provide a much larger address space.
+
+Example:
+
+```
+2001:db8:1234:5678:0000:0000:0000:0001
+```
+
+IPv6 allows leading zeros within a group to be omitted and consecutive zero groups to be compressed.
+
+The example above becomes:
+
+```
+2001:db8:1234:5678::1
+```
+
+### **MAC Address vs IP Address**
+
+| MAC Address                                    | IP Address                                             |
+| ---------------------------------------------- | ------------------------------------------------------ |
+| Link-layer address                             | Network-layer address                                  |
+| Identifies a network interface on a local link | Provides logical addressing for network communication  |
+| Typically 48 bits                              | IPv4: 32 bits, IPv6: 128 bits                          |
+| Used by Data Link layer                        | Used by Network layer                                  |
+| Used for local frame delivery                  | Used for routing between networks                      |
+| Usually assigned to the interface              | Assigned through configuration, DHCP, or other methods |
+
+Here's a practical example.
+
+Your laptop has:
+
+```
+MAC Address: A4:5E:60:C3:12:9B
+IP Address:  192.168.1.10
+```
+
+Your router has:
+
+```
+MAC Address: 10:AA:BB:CC:DD:EE
+IP Address:  192.168.1.1
+```
+
+The IP address tells your laptop which network destination it needs to reach.
+
+The MAC address helps deliver the frame to the next device on the local network.
+
+### **Public IP and Private IP**
+
+IP addresses also fall into public and private categories.
+
+**Private IP address**
+
+A private IP is used inside a local network, such as your home, office, or college network.
+
+Common private IPv4 ranges:
+
+| Range                          | Example      |
+| ------------------------------ | ------------ |
+| 10.0.0.0 to 10.255.255.255     | 10.0.0.5     |
+| 172.16.0.0 to 172.31.255.255   | 172.16.2.10  |
+| 192.168.0.0 to 192.168.255.255 | 192.168.1.10 |
+
+Your router commonly assigns private IP addresses to devices in your home.
+
+**Public IP address**
+
+A public IP address is globally routable on the internet.
+
+Your Internet Service Provider (ISP) assigns a public IP to your internet connection.
+
+For example:
+
+```
+Laptop private IP:  192.168.1.10
+Router public IP:   203.0.113.25
+```
+
+These addresses are illustrative. The public IP shown belongs to a documentation-only range.
+
+### **Static IP and Dynamic IP**
+
+**Static IP**
+
+An IP address configured to remain the same unless someone changes it.
+
+Common use cases:
+
+- Servers.
+- Network printers.
+- Network devices that need predictable addresses.
+
+**Dynamic IP**
+
+An IP address assigned automatically, commonly through DHCP.
+
+For example:
+
+Today:
+
+```
+Laptop IP: 192.168.1.10
+```
+
+After a future DHCP lease renewal, it might receive:
+
+```
+Laptop IP: 192.168.1.15
+```
+
+The address doesn't have to change every time. DHCP manages the assignment and lease.
+
+### **Subnet Mask**
+
+A subnet mask helps a device identify which portion of an IPv4 address represents the network and which portion represents the host.
+
+Example:
+
+```
+IP Address:  192.168.1.10
+Subnet Mask: 255.255.255.0
+```
+
+The equivalent CIDR notation is:
+
+```
+192.168.1.10/24
+```
+
+Here, `/24` means the first 24 bits represent the network portion.
+
+For this example:
+
+```
+Network: 192.168.1.0
+Host:    10
+```
+
+Another device with this configuration:
+
+```
+192.168.1.20/24
+```
+
+belongs to the same subnet.
+
+But a device with:
+
+```
+192.168.2.20/24
+```
+
+belongs to a different subnet.
+
+We'll study binary subnet masks, CIDR calculations, network addresses, broadcast addresses, and subnetting problems in the next lesson.
+
+### **Default Gateway**
+
+A default gateway is the device your computer sends traffic to when the destination is outside its local network.
+
+In most home networks, your router acts as the default gateway.
+
+Example:
+
+```
+Laptop
+IP:             192.168.1.10
+Subnet Mask:    255.255.255.0
+Default Gateway:192.168.1.1
+```
+
+Suppose your laptop wants to communicate with:
+
+```
+192.168.1.20
+```
+
+That destination belongs to the same subnet. Your laptop sends the frame directly to that device.
+
+Now suppose it wants to communicate with:
+
+```
+142.250.183.14
+```
+
+That destination is outside its local subnet.
+
+Your laptop sends the packet to its default gateway, `192.168.1.1`.
+
+The router then forwards it toward the destination.
+
+### **ARP: Address Resolution Protocol**
+
+This is one of the most important concepts in this lesson.
+
+ARP resolves an IPv4 address to a MAC address on a local network.
+
+Let's understand why.
+
+Your laptop wants to send data to your router.
+
+It knows:
+
+```
+Router IP: 192.168.1.1
+```
+
+But Ethernet delivery requires the destination MAC address.
+
+How does your laptop find it?
+
+It uses ARP.
+
+**How ARP works**
+
+**Laptop**
+
+192.168.1.10
+
+MAC: A4:5E:60:C3:12:9B
+
+**ARP Request**
+
+Who has 192.168.1.1? Tell 192.168.1.10.
+
+Broadcast to local network
+
+**Router**
+
+192.168.1.1
+
+MAC: 10:AA:BB:CC:DD:EE
+
+**ARP Reply**
+
+192.168.1.1 is at 10:AA:BB:CC:DD:EE.
+
+Unicast reply
+
+**Laptop learns the router's MAC address**
+
+It stores the mapping in its ARP cache.
+
+Let's break this into steps.
+
+**Step 1: Laptop checks its ARP cache**
+
+The laptop checks whether it already knows the MAC address for `192.168.1.1`.
+
+If the entry exists and is valid, it uses it.
+
+**Step 2: Laptop sends an ARP Request**
+
+If it doesn't know the MAC address, it broadcasts an ARP request.
+
+```
+Who has 192.168.1.1?
+Tell 192.168.1.10.
+```
+
+All devices on the local broadcast domain receive the request.
+
+**Step 3: Router sends an ARP Reply**
+
+The router recognizes its own IP address and responds:
+
+```
+192.168.1.1 is at 10:AA:BB:CC:DD:EE
+```
+
+**Step 4: Laptop stores the mapping**
+
+The laptop stores the IP-to-MAC mapping in its ARP cache.
+
+It can now send an Ethernet frame to the router.
+
+Important points:
+
+- ARP is used for IPv4 address resolution.
+- ARP requests are broadcast on the local network.
+- ARP replies are commonly unicast.
+- ARP works within a local broadcast domain.
+- IPv6 uses Neighbor Discovery Protocol (NDP), not ARP.
+
+### **What happens when you access a website?**
+
+Let's combine the concepts.
+
+Your laptop:
+
+```
+IP:      192.168.1.10
+MAC:     A4:5E:60:C3:12:9B
+Gateway: 192.168.1.1
+```
+
+You open a website hosted at:
+
+```
+142.250.183.14
+```
+
+Here's the simplified process:
+
+- Your laptop checks whether the destination IP belongs to its local subnet.
+- It identifies the destination as being outside the subnet.
+- It checks its ARP cache for the gateway's MAC address.
+- If needed, it uses ARP to resolve the gateway's MAC address.
+- It creates an IP packet with the website server's IP as the destination.
+- It places that packet inside a local network frame addressed to the router's MAC.
+- The router receives the frame, removes the link-layer header, examines the IP packet, and forwards it.
+- At each routed link, a new link-layer frame is created for the next hop.
+
+The key distinction:
+
+The IP packet is addressed to the remote server. The local frame is addressed to the next-hop router.
+
+### **Practical Windows commands**
+
+Since you're using Windows, open PowerShell or Command Prompt.
+
+**View your IP and MAC addresses**
+
+```
+ipconfig /all
+```
+
+Look for:
+
+```
+IPv4 Address
+Subnet Mask
+Default Gateway
+Physical Address
+```
+
+Physical Address means MAC address.
+
+**View your ARP cache**
+
+```
+arp -a
+```
+
+You might see:
+
+```
+Internet Address      Physical Address      Type
+192.168.1.1           10-aa-bb-cc-dd-ee      dynamic
+192.168.1.20          34-12-ab-cd-ef-90      dynamic
+```
+
+This shows known IPv4-to-MAC mappings.
+
+**Test connectivity**
+
+```
+ping 192.168.1.1
+```
+
+This tests whether your laptop receives responses from the router.
+
+**Clear the ARP cache**
+
+```
+arp -d *
+```
+
+Run Command Prompt as Administrator if Windows requires elevated permissions.
+
+Then run:
+
+```
+arp -a
+```
+
+The cache will repopulate as your computer communicates with local devices.
+
+## **Interview questions with answers**
+
+**What is a MAC address?**
+
+A MAC address is a link-layer address used to identify a network interface on a local network link. A typical MAC address is 48 bits long.
+
+**What is an IP address?**
+
+An IP address is a logical network-layer address used to identify a network interface and route packets across networks.
+
+**Why do we need both MAC and IP addresses?**
+
+IP addresses support logical addressing and routing between networks. MAC addresses support frame delivery over a local network link.
+
+**Does a MAC address change when a packet passes through a router?**
+
+The link-layer source and destination addresses change at each routed hop. The IP addresses usually remain the same, except when NAT or another address-changing mechanism is involved.
+
+**What is ARP?**
+
+ARP resolves an IPv4 address into a MAC address on a local network.
+
+**Why does a laptop send an ARP request?**
+
+It sends an ARP request when it needs a local MAC address but doesn't have a valid mapping in its ARP cache.
+
+**Does ARP work across the internet?**
+
+No. ARP works within a local broadcast domain. Routers do not forward ordinary ARP broadcasts between networks.
+
+**What is a default gateway?**
+
+It is the next-hop device used to send packets outside the local subnet. A home router commonly serves this purpose.
+
+**What is the difference between public and private IP addresses?**
+
+Private IP addresses are used within private networks and are not globally routable. Public IP addresses are globally routable.
+
+**Does IPv6 use ARP?**
+
+No. IPv6 uses Neighbor Discovery Protocol (NDP) to perform functions such as address resolution.
+
+## **Important points to remember**
+
+- MAC address: local link-layer identification.
+- IP address: logical network addressing.
+- IPv4: 32 bits.
+- IPv6: 128 bits.
+- Private IP: used inside private networks.
+- Public IP: globally routable.
+- Subnet mask: identifies network and host portions.
+- Default gateway: forwards traffic outside the local subnet.
+- ARP: resolves IPv4 addresses to MAC addresses.
+- NDP: performs corresponding neighbor-discovery functions in IPv6.
+
+## **Computer Networks: IPv4 Addressing and Subnetting**
+
+This lesson covers how IPv4 addresses work, how computers identify networks, and how to calculate subnets.
+
+Subnetting is an important networking and interview topic. We'll start with binary numbers and build up to numerical problems.
+
+### **IPv4 address structure**
+
+An IPv4 address contains 32 bits.
+
+It is divided into four groups of 8 bits. Each group is called an octet.
+
+Example:
+
+```
+192.168.1.10
+```
+
+Each octet has a value between 0 and 255.
+
+| Octet  | Decimal | Binary   |
+| ------ | ------- | -------- |
+| First  | 192     | 11000000 |
+| Second | 168     | 10101000 |
+| Third  | 1       | 00000001 |
+| Fourth | 10      | 00001010 |
+
+Therefore:
+
+```
+192.168.1.10
+
+11000000.10101000.00000001.00001010
+```
+
+### **Understanding binary conversion**
+
+Computers represent numbers using binary, which has only two digits: 0 and 1.
+
+Each bit in an 8-bit octet has a positional value.
+
+| Bit position | 8   | 7  | 6  | 5  | 4 | 3 | 2 | 1 |
+| ------------ | --- | -- | -- | -- | - | - | - | - |
+| Value        | 128 | 64 | 32 | 16 | 8 | 4 | 2 | 1 |
+
+To convert binary to decimal, add the values where the bit is 1.
+
+Example:
+
+```
+11000000
+```
+
+Calculation:
+
+```
+128 + 64 + 0 + 0 + 0 + 0 + 0 + 0
+
+= 192
+```
+
+So:
+
+```
+11000000 = 192
+```
+
+Another example:
+
+```
+00001010
+```
+
+Calculation:
+
+```
+8 + 2 = 10
+```
+
+So:
+
+```
+00001010 = 10
+```
+
+### **Convert decimal to binary**
+
+Let's convert 168 into binary.
+
+Check each positional value from largest to smallest.
+
+| Value | Can subtract?       | Bit |
+| ----- | ------------------- | --- |
+| 128   | Yes, 168 - 128 = 40 | 1   |
+| 64    | No                  | 0   |
+| 32    | Yes, 40 - 32 = 8    | 1   |
+| 16    | No                  | 0   |
+| 8     | Yes, 8 - 8 = 0      | 1   |
+| 4     | No                  | 0   |
+| 2     | No                  | 0   |
+| 1     | No                  | 0   |
+
+Result:
+
+```
+168 = 10101000
+```
+
+Therefore:
+
+```
+192.168.1.10
+
+11000000.10101000.00000001.00001010
+```
+
+You should become comfortable converting individual octets in both directions.
+
+### **What is a subnet mask?**
+
+A subnet mask separates an IPv4 address into two parts:
+
+- Network portion: identifies the network.
+- Host portion: identifies a device within that network.
+
+Example:
+
+```
+IP Address:  192.168.1.10
+Subnet Mask: 255.255.255.0
+```
+
+In binary:
+
+```
+IP:
+11000000.10101000.00000001.00001010
+
+Mask:
+11111111.11111111.11111111.00000000
+```
+
+The rule:
+
+- Mask bit `1` means the corresponding IP bit belongs to the network portion.
+- Mask bit `0` means the corresponding IP bit belongs to the host portion.
+
+Here, the first 24 bits represent the network.
+
+The remaining 8 bits represent the host.
+
+### **CIDR notation**
+
+CIDR stands for Classless Inter-Domain Routing.
+
+Instead of writing the complete subnet mask, we use a slash followed by the number of network bits.
+
+Example:
+
+```
+192.168.1.10/24
+```
+
+This means:
+
+- 24 network bits.
+- 8 host bits.
+- Subnet mask: `255.255.255.0`.
+
+Some common subnet masks:
+
+| CIDR | Subnet mask     | Network bits | Host bits |
+| ---- | --------------- | ------------ | --------- |
+| /8   | 255.0.0.0       | 8            | 24        |
+| /16  | 255.255.0.0     | 16           | 16        |
+| /24  | 255.255.255.0   | 24           | 8         |
+| /25  | 255.255.255.128 | 25           | 7         |
+| /26  | 255.255.255.192 | 26           | 6         |
+| /27  | 255.255.255.224 | 27           | 5         |
+| /28  | 255.255.255.240 | 28           | 4         |
+| /30  | 255.255.255.252 | 30           | 2         |
+
+Notice how the number of network bits increases as the subnet gets smaller.
+
+### **How many hosts fit in a subnet?**
+
+The formula for the number of usable IPv4 host addresses in a conventional subnet is:
+
+2^h - 2
+
+Here, `h` represents the number of host bits.
+
+Why subtract 2?
+
+In a conventional IPv4 subnet:
+
+- One address identifies the network itself.
+- One address is the broadcast address.
+
+These two addresses are not assigned to ordinary hosts.
+
+Example: `/24`
+
+```
+Total bits = 32
+Network bits = 24
+Host bits = 32 - 24 = 8
+```
+
+Calculate:
+
+2^8 - 2 = 256 - 2 = 254
+
+A `/24` subnet has 254 usable host addresses.
+
+Let's compare:
+
+| CIDR | Host bits | Total addresses | Usable hosts |
+| ---- | --------- | --------------- | ------------ |
+| /24  | 8         | 256             | 254          |
+| /25  | 7         | 128             | 126          |
+| /26  | 6         | 64              | 62           |
+| /27  | 5         | 32              | 30           |
+| /28  | 4         | 16              | 14           |
+| /29  | 3         | 8               | 6            |
+| /30  | 2         | 4               | 2            |
+
+Special cases exist. For example, `/31` is used for point-to-point links under RFC 3021, and `/32` identifies a single address. The usual subtract-two formula does not apply to these in the same way.
+
+### **Network address, broadcast address and host range**
+
+Let's take:
+
+```
+IP Address:  192.168.1.10/24
+Subnet Mask: 255.255.255.0
+```
+
+The network portion is:
+
+```
+192.168.1
+```
+
+The host portion is the final octet.
+
+**Network address**
+
+The first address in the subnet.
+
+```
+192.168.1.0
+```
+
+It identifies the subnet.
+
+**Broadcast address**
+
+The last address in the subnet.
+
+```
+192.168.1.255
+```
+
+It is used to send a packet to all IPv4 hosts on that subnet.
+
+**Usable host range**
+
+```
+192.168.1.1 to 192.168.1.254
+```
+
+So the complete result is:
+
+| Property          | Value         |
+| ----------------- | ------------- |
+| Network address   | 192.168.1.0   |
+| First usable host | 192.168.1.1   |
+| Last usable host  | 192.168.1.254 |
+| Broadcast address | 192.168.1.255 |
+| Usable hosts      | 254           |
+
+### **What is subnetting?**
+
+Subnetting means dividing a larger network into smaller networks.
+
+Suppose an office has 100 computers.
+
+Instead of keeping all devices in one large network, the network administrator divides them into smaller subnets.
+
+For example:
+
+- Engineering: 50 devices.
+- HR: 20 devices.
+- Finance: 15 devices.
+- Administration: 15 devices.
+
+Each department gets its own subnet.
+
+Benefits include:
+
+- Better network organization.
+- Smaller broadcast domains.
+- Easier network management.
+- Better control through routing and access policies.
+- Reduced unnecessary broadcast traffic.
+
+
+### **Subnetting calculation using the block size method**
+
+This is one of the most useful methods for solving subnetting problems quickly.
+
+Let's solve:
+
+```
+192.168.1.70/26
+```
+
+**Step: Find the subnet mask**
+
+A `/26` has 26 network bits.
+
+```
+11111111.11111111.11111111.11000000
+```
+
+Convert the final octet:
+
+```
+11000000 = 128 + 64 = 192
+```
+
+Therefore:
+
+```
+Subnet mask = 255.255.255.192
+```
+
+**Step: Find the block size**
+
+Use:
+
+256 - interesting mask octet
+
+The interesting octet is the one that is neither 255 nor 0.
+
+Here:
+
+256 - 192 = 64
+
+The block size is 64.
+
+**Step: Find the subnet ranges**
+
+The subnets increase in blocks of 64.
+
+```
+Subnet 1: 192.168.1.0   to 192.168.1.63
+Subnet 2: 192.168.1.64  to 192.168.1.127
+Subnet 3: 192.168.1.128 to 192.168.1.191
+Subnet 4: 192.168.1.192 to 192.168.1.255
+```
+
+**Step: Identify where 192.168.1.70 belongs**
+
+The number 70 falls between 64 and 127.
+
+So:
+
+| Property          | Answer          |
+| ----------------- | --------------- |
+| Given IP          | 192.168.1.70    |
+| CIDR              | /26             |
+| Subnet mask       | 255.255.255.192 |
+| Network address   | 192.168.1.64    |
+| First usable host | 192.168.1.65    |
+| Last usable host  | 192.168.1.126   |
+| Broadcast address | 192.168.1.127   |
+| Usable hosts      | 62              |
+
+### **More worked subnetting problems**
+
+**Problem: Find the network address and broadcast address of&#x20;**`192.168.1.150/25`**.**
+
+First, find the subnet mask:
+
+```
+/25 = 255.255.255.128
+```
+
+Block size:
+
+```
+256 - 128 = 128
+```
+
+Subnet ranges:
+
+```
+192.168.1.0   to 192.168.1.127
+192.168.1.128 to 192.168.1.255
+```
+
+The given IP, 150, belongs to the second subnet.
+
+Answer:
+
+- Network: `192.168.1.128`
+- First host: `192.168.1.129`
+- Last host: `192.168.1.254`
+- Broadcast: `192.168.1.255`
+- Usable hosts: `126`
+
+**Problem: Find the usable host count for&#x20;**`10.0.0.0/27`**.**
+
+Host bits:
+
+```
+32 - 27 = 5
+```
+
+Usable hosts:
+
+2^5 - 2 = 32 - 2 = 30
+
+Answer: 30 usable host addresses.
+
+**Problem: Find the subnet mask for&#x20;**`/28`**.**
+
+A `/28` mask has:
+
+```
+11111111.11111111.11111111.11110000
+```
+
+The final octet:
+
+```
+128 + 64 + 32 + 16 = 240
+```
+
+Answer:
+
+```
+255.255.255.240
+```
+
+### **Interview questions with answers**
+
+**What is IPv4?**
+
+IPv4 is a network-layer protocol that uses 32-bit addresses to identify network interfaces and route packets.
+
+**Why is an IPv4 octet limited to 255?**
+
+An octet contains 8 bits. Its maximum unsigned value is:
+
+2^8 - 1 = 255
+
+**What does&#x20;**`/24`**&#x20;mean?**
+
+It means 24 bits represent the network portion and 8 bits represent the host portion.
+
+**What is the difference between a network address and a broadcast address?**
+
+The network address identifies the subnet. The broadcast address sends a packet to all IPv4 hosts on that subnet.
+
+**How many usable hosts are in a&#x20;**`/26`**&#x20;subnet?**
+
+2^{32-26} - 2 = 2^6 - 2 = 62
+
+**What happens when you divide a network into smaller subnets?**
+
+You create smaller network segments with fewer host addresses in each subnet. You also increase the number of network portions.
+
+**Can two devices in different subnets communicate directly using only a switch?**
+
+A traditional Layer 2 switch does not route between IP subnets. Communication between different subnets requires a router or Layer 3 device.
+
+**What is CIDR?**
+
+CIDR is a method of representing IP network prefixes using slash notation, such as `/24`. It supports flexible network allocation instead of relying on fixed address classes.
+
+### **Quick reference**
+
+| CIDR | Usable hosts | Block size in final octet |
+| ---- | ------------ | ------------------------- |
+| /24  | 254          | 256                       |
+| /25  | 126          | 128                       |
+| /26  | 62           | 64                        |
+| /27  | 30           | 32                        |
+| /28  | 14           | 16                        |
+| /29  | 6            | 8                         |
+| /30  | 2            | 4                         |
+
+The block-size column applies to these examples where the subnet boundary falls in the fourth octet.
+
+## **Computer Networks: IPv6 Addressing**
+
+IPv4 uses 32-bit addresses. As the internet grew, the available IPv4 address space became insufficient.
+
+IPv6 was introduced to provide a much larger address space and improve several aspects of IP networking.
+
+Let's understand IPv6 from the basics.
+
+### **Why do we need IPv6?**
+
+An IPv4 address contains 32 bits.
+
+The total number of possible IPv4 addresses is:
+
+2^{32} = 4,294,967,296
+
+That's approximately 4.3 billion addresses.
+
+The number of internet-connected devices grew beyond what the available IPv4 address space could comfortably support.
+
+IPv6 solves this with 128-bit addresses.
+
+2^{128}
+
+This provides an enormous address space.
+
+Other IPv6 features include:
+
+- A simpler base header than IPv4.
+- Stateless Address Autoconfiguration (SLAAC).
+- No broadcast addressing.
+- More efficient handling of certain network functions.
+- Built-in support for IPsec in the IPv6 specifications, though IPsec is not mandatory for every IPv6 connection.
+
+### **IPv6 address structure**
+
+An IPv6 address contains 128 bits.
+
+It is represented using eight groups of hexadecimal digits, separated by colons.
+
+Each group contains 16 bits.
+
+Example:
+
+```
+2001:0DB8:0000:0000:0000:0000:0000:0001
+```
+
+Let's break it down:
+
+| Group | Value |
+| ----- | ----- |
+| 1     | 2001  |
+| 2     | 0DB8  |
+| 3     | 0000  |
+| 4     | 0000  |
+| 5     | 0000  |
+| 6     | 0000  |
+| 7     | 0000  |
+| 8     | 0001  |
+
+Each hexadecimal digit represents 4 bits.
+
+Therefore:
+
+- 4 hexadecimal digits = 16 bits.
+- 8 groups × 16 bits = 128 bits.
+
+### **IPv6 shorthand rules**
+
+IPv6 addresses are long. Two rules help shorten them.
+
+**Rule: Remove leading zeros**
+
+You can remove zeros at the beginning of each group.
+
+Example:
+
+```
+2001:0DB8:0000:0000:0000:0000:0000:0001
+```
+
+Remove leading zeros:
+
+```
+2001:DB8:0:0:0:0:0:1
+```
+
+Important: You cannot remove zeros at the end of a group.
+
+For example:
+
+```
+00A0
+```
+
+becomes:
+
+```
+A0
+```
+
+It does not become `A`.
+
+**Rule: Replace consecutive zero groups with&#x20;**`::`
+
+You can replace one consecutive sequence of zero groups with a double colon.
+
+Example:
+
+```
+2001:DB8:0:0:0:0:0:1
+```
+
+Becomes:
+
+```
+2001:DB8::1
+```
+
+Important rules:
+
+- Use `::` only once in an address.
+- It represents one or more consecutive zero groups.
+- Using it twice would make the original address ambiguous.
+
+Another example:
+
+```
+2001:0DB8:0000:0000:ABCD:0000:0000:0001
+```
+
+First remove leading zeros:
+
+```
+2001:DB8:0:0:ABCD:0:0:1
+```
+
+Compress the first longest sequence of consecutive zero groups:
+
+```
+2001:DB8::ABCD:0:0:1
+```
+
+### **IPv4 vs IPv6**
+
+| Feature               | IPv4              | IPv6                        |
+| --------------------- | ----------------- | --------------------------- |
+| Address size          | 32 bits           | 128 bits                    |
+| Representation        | Decimal           | Hexadecimal                 |
+| Separator             | Dot               | Colon                       |
+| Example               | 192.168.1.10      | 2001:DB8::1                 |
+| Address space         | About 4.3 billion | 2¹²⁸                        |
+| Broadcast             | Supported         | Not supported               |
+| Address configuration | Manual or DHCP    | Manual, SLAAC or DHCPv6     |
+| Address resolution    | ARP               | Neighbor Discovery Protocol |
+
+### **Types of IPv6 addresses**
+
+IPv6 has several address types. These are important for interviews and practical networking.
+
+**Global Unicast Address**
+
+A globally routable IPv6 address.
+
+It is similar in purpose to a public IPv4 address.
+
+Example:
+
+```
+2001:4860:4860::8888
+```
+
+This is a Google Public DNS IPv6 address.
+
+Global unicast addresses generally belong to the range:
+
+```
+2000::/3
+```
+
+**Link-Local Address**
+
+Used for communication within a local network link.
+
+Example:
+
+```
+FE80::1
+```
+
+Important points:
+
+- Every IPv6-enabled interface normally has a link-local address.
+- Routers use link-local addresses for certain local routing operations.
+- Link-local addresses are not forwarded by routers.
+- They are not used for general communication across the internet.
+
+The link-local range is:
+
+```
+FE80::/10
+```
+
+**Unique Local Address**
+
+Used for private communication within an organization or private network.
+
+It is similar in purpose to private IPv4 addressing.
+
+Range:
+
+```
+FC00::/7
+```
+
+In practice, locally assigned unique local addresses commonly use the `FD` prefix.
+
+Example:
+
+```
+FD12:3456:789A::1
+```
+
+These addresses are not intended to be globally routed on the public internet.
+
+**Multicast Address**
+
+Used to send packets to a group of interested interfaces.
+
+Example:
+
+```
+FF02::1
+```
+
+This represents all IPv6 nodes on the local link.
+
+IPv6 uses multicast instead of broadcast.
+
+**Loopback Address**
+
+Used by a device to communicate with itself.
+
+```
+::1
+```
+
+Its IPv4 equivalent is:
+
+```
+127.0.0.1
+```
+
+### **What is an IPv6 prefix?**
+
+IPv6 uses prefix lengths, just like CIDR in IPv4.
+
+Example:
+
+```
+2001:DB8:1234:5678::1/64
+```
+
+Here:
+
+- Total address size = 128 bits.
+- Network prefix = 64 bits.
+- Interface identifier portion = 64 bits.
+
+The `/64` prefix is commonly used for ordinary IPv6 LAN subnets.
+
+Example:
+
+```
+Network prefix: 2001:DB8:1234:5678::/64
+Device 1:       2001:DB8:1234:5678::10
+Device 2:       2001:DB8:1234:5678::20
+```
+
+Both devices belong to the same `/64` subnet.
+
+### **How does a device get an IPv6 address?**
+
+There are three common methods.
+
+**Manual configuration**
+
+An administrator configures the IPv6 address, prefix and other network settings.
+
+**SLAAC**
+
+SLAAC stands for Stateless Address Autoconfiguration.
+
+Here's the simplified process:
+
+**Router**
+
+Sends Router Advertisement (RA)
+
+**Laptop receives the network prefix**
+
+Example: 2001:DB8:1234:5678::/64
+
+**Laptop configures its own address**
+
+Example: 2001:DB8:1234:5678::A1
+
+**Duplicate Address Detection**
+
+Checks whether another device is already using the address.
+
+The router advertises the network prefix. The device forms an address using that prefix and an interface identifier.
+
+The interface identifier does not always come from the MAC address. Modern systems often use privacy-oriented methods to generate addresses.
+
+**DHCPv6**
+
+DHCPv6 is another method for providing IPv6 configuration.
+
+Depending on the network setup, it can provide addresses, DNS information and other configuration details.
+
+SLAAC and DHCPv6 can also operate together.
+
+### **How does IPv6 replace ARP?**
+
+In IPv4, ARP resolves an IP address to a MAC address.
+
+IPv6 uses Neighbor Discovery Protocol (NDP).
+
+NDP works through ICMPv6 messages.
+
+Important NDP messages include:
+
+| Message                     | Purpose                                                                 |
+| --------------------------- | ----------------------------------------------------------------------- |
+| Router Solicitation (RS)    | Device asks routers to advertise network information                    |
+| Router Advertisement (RA)   | Router advertises network information                                   |
+| Neighbor Solicitation (NS)  | Resolves a neighbor's link-layer address or checks address availability |
+| Neighbor Advertisement (NA) | Responds with neighbor information                                      |
+| Redirect                    | Router suggests a better next hop                                       |
+
+For example:
+
+Your laptop wants to communicate with another IPv6 device on the same link.
+
+- It checks its neighbor cache.
+- If the MAC mapping is missing, it sends a Neighbor Solicitation.
+- The target device responds with a Neighbor Advertisement.
+- Your laptop stores the mapping in its neighbor cache.
+
+Unlike IPv4 ARP, NDP uses multicast rather than broadcast for neighbor discovery.
+
+### **How do IPv4 and IPv6 coexist?**
+
+IPv4 and IPv6 are both used on networks today.
+
+Organizations don't need to switch every device at once.
+
+There are three common coexistence approaches.
+
+**Dual Stack**
+
+A device or network runs both IPv4 and IPv6.
+
+Example:
+
+```
+Laptop IPv4: 192.168.1.10
+Laptop IPv6: 2001:DB8:1234::10
+```
+
+The device communicates using whichever protocol is suitable and available.
+
+**Tunneling**
+
+IPv6 packets are carried inside IPv4 packets, or vice versa, to cross a network that doesn't support the original protocol.
+
+This allows communication across networks that don't natively support the required IP version.
+
+**Translation**
+
+A translation mechanism allows IPv4-only and IPv6-only systems to communicate.
+
+Examples include NAT64 and DNS64.
+
+NAT64 translates between IPv6 and IPv4 addressing and packet formats. DNS64 helps IPv6-only clients obtain synthesized IPv6 records for certain IPv4-only destinations.
+
+### **Can IPv4 and IPv6 communicate directly?**
+
+Not normally.
+
+IPv4 and IPv6 use different packet formats and address systems.
+
+A translation mechanism or suitable dual-stack endpoint is required for communication between IPv4-only and IPv6-only systems.
+
+### **Practical Windows commands**
+
+Open PowerShell.
+
+**View IPv4 and IPv6 configuration**
+
+```
+ipconfig /all
+```
+
+Look for:
+
+```
+IPv4 Address
+IPv6 Address
+Link-local IPv6 Address
+Default Gateway
+```
+
+**View IPv6 neighbors**
+
+```
+netsh interface ipv6 show neighbors
+```
+
+This displays IPv6 neighbor information.
+
+**Test IPv6 connectivity**
+
+```
+ping -6 google.com
+```
+
+This attempts to use IPv6.
+
+**Display IPv6 routing table**
+
+```
+route print -6
+```
+
+This displays IPv6 routes.
+
+## **Interview questions with answers**
+
+**Why was IPv6 introduced?**
+
+IPv6 was introduced primarily to address IPv4 address exhaustion. It provides 128-bit addressing and supports a much larger address space.
+
+**How many bits does IPv6 use?**
+
+128 bits.
+
+**What is the difference between IPv4 and IPv6?**
+
+IPv4 uses 32-bit addresses written in decimal notation. IPv6 uses 128-bit addresses written in hexadecimal notation.
+
+**What does&#x20;**`::`**&#x20;mean in IPv6?**
+
+It compresses one or more consecutive groups containing zeros. It can appear only once in an address.
+
+**What is a link-local IPv6 address?**
+
+An address used for communication on the local network link. It is not forwarded by routers.
+
+**What is SLAAC?**
+
+Stateless Address Autoconfiguration allows an IPv6 device to configure its own address using information advertised by a router.
+
+**Does IPv6 use ARP?**
+
+No. IPv6 uses Neighbor Discovery Protocol, which operates through ICMPv6.
+
+**Does IPv6 support broadcast?**
+
+No. IPv6 uses multicast for group communication.
+
+**What is dual stack?**
+
+A networking approach where devices and networks support both IPv4 and IPv6.
+
+**What is the IPv6 loopback address?**
+
+`::1`. It is used by a device to communicate with itself.
+
+**What is the difference between global unicast and unique local addresses?**
+
+Global unicast addresses are globally routable. Unique local addresses are intended for communication within private networks.
+
+## **Quick revision**
+
+| Concept                   | Remember    |
+| ------------------------- | ----------- |
+| IPv6 size                 | 128 bits    |
+| Representation            | Hexadecimal |
+| Number of groups          | 8           |
+| Group size                | 16 bits     |
+| Loopback                  | `::1`       |
+| Link-local                | `FE80::/10` |
+| Unique local              | `FC00::/7`  |
+| Multicast                 | `FF00::/8`  |
+| Neighbor discovery        | NDP         |
+| Automatic configuration   | SLAAC       |
+| Both IP versions together | Dual Stack  |
+
+## **Computer Networks: DHCP, DNS, NAT and PAT**
+
+These four concepts work together whenever your laptop connects to the internet.
+
+Let's use a practical example.
+
+You connect your laptop to your home Wi-Fi and open `www.google.com`.
+
+Several things happen behind the scenes:
+
+- DHCP helps your laptop obtain network configuration.
+- DNS resolves the website name into an IP address.
+- NAT translates private IP addresses into a public IP address.
+- PAT allows multiple devices to share one public IPv4 address using different port numbers.
+
+Let's understand each concept.
+
+## **DHCP: Dynamic Host Configuration Protocol**
+
+DHCP automatically provides network configuration to devices.
+
+Without DHCP, you would need to configure network settings manually.
+
+A device commonly needs:
+
+- IP address.
+- Subnet mask or prefix length.
+- Default gateway.
+- DNS server address.
+
+For example, when your laptop connects to your Wi-Fi:
+
+**Laptop**
+
+Needs network configuration
+
+**DHCP Discover**
+
+Broadcasts a request to find a DHCP server
+
+**DHCP Server**
+
+Usually your home router
+
+**DHCP Offer**
+
+Offers an available IP configuration
+
+**DHCP Request**
+
+Laptop requests the offered configuration
+
+**DHCP Acknowledgment**
+
+Server confirms the assignment
+
+**Laptop receives configuration**
+
+IP, subnet mask, gateway and DNS information
+
+This four-step process is called DORA.
+
+### **DORA process**
+
+| Step | Message        | Meaning                             |
+| ---- | -------------- | ----------------------------------- |
+| D    | Discover       | Client searches for a DHCP server   |
+| O    | Offer          | Server offers an IP address         |
+| R    | Request        | Client requests the offered address |
+| A    | Acknowledgment | Server confirms the assignment      |
+
+Let's see an example.
+
+Your laptop connects to the router.
+
+The router offers:
+
+```
+IP Address:       192.168.1.10
+Subnet Mask:      255.255.255.0
+Default Gateway:  192.168.1.1
+DNS Server:       192.168.1.1
+```
+
+Your laptop now has the information required to communicate on the network.
+
+### **DHCP lease**
+
+DHCP addresses are generally assigned for a specific period called a lease.
+
+Example:
+
+```
+Assigned IP: 192.168.1.10
+Lease time:  24 hours
+```
+
+Before the lease expires, the client attempts to renew it.
+
+If renewal succeeds, the device keeps the address for another lease period.
+
+If the lease expires without successful renewal, the client must obtain valid configuration again.
+
+Important DHCP details:
+
+- DHCP uses UDP.
+- Server port: 67.
+- Client port: 68.
+- DHCP normally uses broadcast messages during initial discovery because the client does not yet know its network configuration.
+- A DHCP relay agent helps clients reach a DHCP server on another subnet.
+
+### **Static IP vs DHCP reservation**
+
+These are different ways to keep a device on a predictable IP address.
+
+Static IP:
+
+An administrator manually configures the IP address on the device.
+
+DHCP reservation:
+
+The DHCP server is configured to assign a particular IP address to a particular device, often identified by its MAC address or DHCP client identifier.
+
+Example:
+
+```
+Printer MAC:  AA:BB:CC:11:22:33
+Reserved IP:  192.168.1.50
+```
+
+Whenever the printer requests an address, the DHCP server offers its reserved address.
+
+## **DNS: Domain Name System**
+
+DNS converts domain names into IP addresses.
+
+You normally type:
+
+```
+www.google.com
+```
+
+But computers use IP addresses to send packets.
+
+DNS helps your device find the IP address associated with the domain name.
+
+For example:
+
+```
+www.example.com
+        |
+        | DNS lookup
+        v
+93.184.216.34
+```
+
+The IP address is illustrative of a documentation example.
+
+### **Why do we need DNS?**
+
+Remembering IP addresses for every website would be difficult.
+
+DNS lets you use readable domain names instead.
+
+Think of DNS as a distributed naming system.
+
+It doesn't store every domain name in one central server. DNS information is distributed across many servers.
+
+### **How DNS resolution works**
+
+Suppose you enter:
+
+```
+www.example.com
+```
+
+Your laptop needs its IP address.
+
+Here's a simplified lookup process.
+
+**Your laptop**
+
+Needs the IP address of www\.example.com
+
+**Checks local DNS cache**
+
+**Recursive DNS resolver**
+
+Finds the answer on behalf of your laptop
+
+**Root DNS server**
+
+Points toward the appropriate TLD servers
+
+**TLD DNS server**
+
+Points toward the domain's authoritative DNS servers
+
+**Authoritative DNS server**
+
+Provides the domain's DNS record
+
+**Recursive resolver returns the IP address**
+
+Your laptop receives the result and caches it according to its TTL.
+
+Let's understand these servers.
+
+**Recursive DNS resolver**
+
+Your device usually sends its DNS query to a recursive resolver.
+
+The resolver does the work of finding the answer.
+
+Examples include:
+
+- Your ISP's DNS resolver.
+- Google Public DNS.
+- Cloudflare DNS.
+
+**Root DNS server**
+
+Root servers direct resolvers toward the appropriate top-level domain servers.
+
+**TLD DNS server**
+
+TLD means Top-Level Domain.
+
+Examples:
+
+- `.com`
+- `.org`
+- `.in`
+- `.net`
+
+A `.com` TLD server points the resolver toward the authoritative DNS servers for the requested domain.
+
+**Authoritative DNS server**
+
+This server provides the authoritative DNS records for a domain.
+
+It contains information such as the domain's IP address records.
+
+### **Common DNS record types**
+
+DNS stores different types of records.
+
+| Record | Purpose                               | Example                     |
+| ------ | ------------------------------------- | --------------------------- |
+| A      | Maps a name to an IPv4 address        | example.com → 93.184.216.34 |
+| AAAA   | Maps a name to an IPv6 address        | example.com → IPv6 address  |
+| CNAME  | Alias for another domain name         | www → example.com           |
+| MX     | Identifies mail servers               | Mail delivery               |
+| NS     | Identifies authoritative name servers | Domain DNS servers          |
+| TXT    | Stores text information               | Domain verification, SPF    |
+| PTR    | Reverse lookup from IP to name        | IP → hostname               |
+| SRV    | Identifies a service endpoint         | Service discovery           |
+
+### **DNS caching and TTL**
+
+DNS responses are cached to reduce repeated lookups.
+
+TTL means Time To Live.
+
+Example:
+
+```
+Domain: example.com
+IP:     93.184.216.34
+TTL:    300 seconds
+```
+
+The resolver is allowed to cache this response for 300 seconds.
+
+After the TTL expires, it needs to refresh the information before continuing to rely on that cached record.
+
+Caching improves performance and reduces DNS query traffic.
+
+### **DNS uses which port?**
+
+DNS traditionally uses:
+
+- UDP port 53 for many ordinary queries.
+- TCP port 53 when required, including some large responses and zone transfers.
+
+Encrypted DNS options also exist:
+
+- DNS over TLS (DoT).
+- DNS over HTTPS (DoH).
+
+### **DNS practical commands**
+
+In Windows PowerShell:
+
+Check DNS resolution:
+
+```
+nslookup google.com
+```
+
+Example output:
+
+```
+Server:  router.local
+Address: 192.168.1.1
+
+Non-authoritative answer:
+Name:    google.com
+Address: 142.250.183.14
+```
+
+The IP shown is illustrative.
+
+Check DNS cache:
+
+```
+ipconfig /displaydns
+```
+
+Clear DNS cache:
+
+```
+ipconfig /flushdns
+```
+
+## **NAT: Network Address Translation**
+
+NAT translates IP addresses as packets pass through a network device, commonly a router or firewall.
+
+Let's understand why it is useful.
+
+Suppose your home has three devices.
+
+| Device   | Private IP   |
+| -------- | ------------ |
+| Laptop   | 192.168.1.10 |
+| Mobile   | 192.168.1.11 |
+| Smart TV | 192.168.1.12 |
+
+These devices use private IP addresses.
+
+Private IPv4 addresses are not globally routable on the public internet.
+
+Your ISP provides your router with a public IP address:
+
+```
+203.0.113.25
+```
+
+Your router performs NAT so your private network devices can communicate with internet servers.
+
+### **How NAT works**
+
+Suppose your laptop sends a request to a website.
+
+```
+Laptop:
+192.168.1.10
+
+Destination:
+142.250.183.14
+```
+
+The router changes the packet's source IP address from the laptop's private IP to its public IP.
+
+Before NAT:
+
+```
+Source IP:      192.168.1.10
+Destination IP: 142.250.183.14
+```
+
+After NAT:
+
+```
+Source IP:      203.0.113.25
+Destination IP: 142.250.183.14
+```
+
+When the website responds, the router translates the destination address back to the appropriate private address.
+
+NAT maintains translation information to associate outgoing connections with their internal devices.
+
+### **Types of NAT**
+
+**Static NAT**
+
+A fixed one-to-one mapping between a private IP address and a public IP address.
+
+Example:
+
+```
+Private IP: 192.168.1.10
+     |
+     v
+Public IP:  203.0.113.10
+```
+
+This mapping remains fixed.
+
+Common use case: making an internal server reachable through a dedicated public IP.
+
+**Dynamic NAT**
+
+Maps private IP addresses to public IP addresses from a configured pool.
+
+Example:
+
+```
+Private IP: 192.168.1.10
+     |
+     v
+Public IP pool:
+203.0.113.10
+203.0.113.11
+203.0.113.12
+```
+
+The router selects an available public IP address for the translation.
+
+**PAT: Port Address Translation**
+
+PAT allows multiple private devices to share one public IPv4 address by using different transport-layer port numbers.
+
+It is also called NAT overload.
+
+This is the most common approach in home routers.
+
+Let's understand it properly.
+
+## **PAT: Port Address Translation**
+
+Suppose your laptop and mobile both access the same website.
+
+Your devices have different private IP addresses.
+
+```
+Laptop: 192.168.1.10
+Mobile: 192.168.1.11
+```
+
+Both devices share the router's public IP:
+
+```
+203.0.113.25
+```
+
+How does the router know which response belongs to which device?
+
+It tracks port numbers and connection information.
+
+Example:
+
+**Private network**
+
+**Laptop**
+
+192.168.1.10:51000
+
+**Mobile**
+
+192.168.1.11:51000
+
+**Router performs PAT**
+
+**Public IP: 203.0.113.25**
+
+Laptop translated to port 40001
+
+Mobile translated to port 40002
+
+**Internet server**
+
+142.250.183.14:443
+
+The router keeps a translation table.
+
+Illustrative example:
+
+| Original private endpoint | Translated public endpoint |
+| ------------------------- | -------------------------- |
+| 192.168.1.10:51000        | 203.0.113.25:40001         |
+| 192.168.1.11:51000        | 203.0.113.25:40002         |
+
+When responses arrive:
+
+- Response to public port `40001` goes to the laptop.
+- Response to public port `40002` goes to the mobile.
+
+The router uses its translation table to identify the correct internal destination.
+
+Important: These port numbers are illustrative. The router chooses available mappings based on its implementation and connection state.
+
+### **NAT vs PAT**
+
+| NAT                                  | PAT                                                           |
+| ------------------------------------ | ------------------------------------------------------------- |
+| Translates IP addresses              | Translates IP addresses and transport-layer ports             |
+| Includes several translation methods | A specific form of NAT                                        |
+| Static and dynamic NAT are examples  | Commonly allows many devices to share one public IPv4 address |
+| Can use one-to-one mappings          | Commonly uses many-to-one mappings                            |
+
+### **Important: NAT is not the same as a firewall**
+
+NAT changes address information.
+
+A firewall applies security rules to allow or block traffic.
+
+Many home routers combine NAT and firewall functions, but they perform different jobs.
+
+Also, NAT alone does not guarantee security. Security depends on firewall rules, device configuration and other protections.
+
+## **Complete website access flow**
+
+Now let's combine DHCP, DNS, NAT and PAT.
+
+Your laptop connects to Wi-Fi and opens:
+
+```
+https://www.google.com
+```
+
+Here's the simplified sequence.
+
+1. **DHCP**
+
+   Your laptop obtains its IP address, subnet mask, default gateway and DNS server.
+2. **DNS**
+
+   Your laptop resolves `www.google.com` into an IP address.
+3. **Gateway and ARP**
+
+   Your laptop determines that the destination is outside its subnet and resolves the router's MAC address if needed.
+4. **PAT/NAT**
+
+   Your router translates the laptop's private address and tracks the connection.
+5. **Routing**
+
+   Routers forward packets toward the destination server.
+6. **HTTPS**
+
+   Your browser establishes a secure connection and sends the HTTP request.
+7. **Response**
+
+   The response returns through the network. Your router uses its translation state to forward it to your laptop.
+
+One important detail: DNS resolution often happens before the browser establishes its connection to the website. DNS itself might use a cached answer, so the full server lookup isn't required every time.
+
+## **Interview questions with answers**
+
+**What is DHCP?**
+
+DHCP automatically assigns IP configuration to devices, including an IP address, subnet mask, default gateway and DNS server.
+
+**What does DORA stand for?**
+
+Discover, Offer, Request and Acknowledgment. These are the four main steps of the DHCP address assignment process.
+
+**Which ports does DHCP use?**
+
+UDP port 67 for the server and UDP port 68 for the client.
+
+**What is DNS?**
+
+DNS is a distributed naming system that resolves domain names into IP addresses and provides other DNS information.
+
+**What is the difference between a recursive resolver and an authoritative DNS server?**
+
+A recursive resolver finds answers on behalf of clients. An authoritative server provides the definitive DNS records for the zones it serves.
+
+**What is a DNS TTL?**
+
+TTL specifies how long a DNS record is allowed to remain cached.
+
+**Which port does DNS use?**
+
+Traditionally UDP and TCP port 53.
+
+**What is NAT?**
+
+NAT translates IP addresses as packets pass through a network device, commonly allowing private IPv4 devices to communicate with public networks.
+
+**What is PAT?**
+
+PAT allows multiple devices to share a public IP address by tracking different transport-layer port mappings.
+
+**Why do home routers use PAT?**
+
+It allows several devices with private IP addresses to share one public IPv4 address.
+
+**Is NAT a firewall?**
+
+No. NAT translates addresses. A firewall enforces traffic security rules.
+
+**What happens if DNS stops working?**
+
+Domain-name lookups fail. You might still reach a server using its IP address, provided routing and the service itself work.
+
+**What happens if DHCP stops working?**
+
+New devices might fail to obtain valid network configuration automatically. Devices with existing valid leases might continue working until renewal becomes necessary.
+
+## **Practical Windows commands**
+
+Try these in PowerShell.
+
+| Command                | Purpose                                |
+| ---------------------- | -------------------------------------- |
+| `ipconfig /all`        | View IP, gateway and DNS configuration |
+| `ipconfig /release`    | Release DHCP IPv4 configuration        |
+| `ipconfig /renew`      | Request DHCP IPv4 configuration        |
+| `ipconfig /flushdns`   | Clear local DNS cache                  |
+| `ipconfig /displaydns` | View local DNS cache                   |
+| `nslookup google.com`  | Query DNS                              |
+| `ping google.com`      | Test connectivity and name resolution  |
+| `tracert google.com`   | Trace the route toward a destination   |
+
+Note: Releasing and renewing an address temporarily interrupts network connectivity. Use these commands when appropriate.
+
+## **Quick revision**
+
+| Concept    | Main purpose                                             |
+| ---------- | -------------------------------------------------------- |
+| DHCP       | Automatically provides IP configuration                  |
+| DNS        | Resolves domain names                                    |
+| NAT        | Translates IP addresses                                  |
+| PAT        | Allows multiple devices to share a public IP using ports |
+| DORA       | DHCP assignment process                                  |
+| TTL        | DNS cache lifetime                                       |
+| UDP 67/68  | DHCP server/client                                       |
+| TCP/UDP 53 | Traditional DNS                                          |
+
+## **Computer Networks: TCP and UDP in Depth**
+
+TCP and UDP are two important transport-layer protocols.
+
+When your browser communicates with a website, it needs a way to send data between applications running on different devices.
+
+TCP and UDP provide this communication.
+
+Let's understand how they work.
+
+### **What is the Transport Layer?**
+
+The Transport Layer is Layer 4 of the OSI model.
+
+Its main responsibility is communication between applications running on different devices.
+
+For example:
+
+Your laptop runs several applications:
+
+- Chrome
+- WhatsApp
+- VS Code
+- Outlook
+
+All these applications use the network.
+
+The Transport Layer helps deliver data to the correct application using port numbers.
+
+Two major transport protocols are:
+
+- TCP, Transmission Control Protocol.
+- UDP, User Datagram Protocol.
+
+### **What is TCP?**
+
+TCP is a connection-oriented transport protocol.
+
+It provides reliable, ordered delivery of a byte stream between applications.
+
+This means TCP provides:
+
+- Connection establishment.
+- Reliable delivery.
+- Ordered data delivery.
+- Error detection.
+- Retransmission of lost data.
+- Flow control.
+- Congestion control.
+
+Example:
+
+You download a PDF file.
+
+You need the complete file without missing or incorrectly ordered bytes.
+
+TCP provides mechanisms to achieve reliable, ordered delivery.
+
+### **What is UDP?**
+
+UDP is a connectionless transport protocol.
+
+It sends independent datagrams without establishing a connection first.
+
+UDP provides:
+
+- Low protocol overhead.
+- No connection establishment.
+- No built-in retransmission.
+- No guarantee of delivery.
+- No guarantee of ordering.
+- No built-in flow or congestion control equivalent to TCP.
+
+Example:
+
+A live voice or video application might use UDP because it often prefers receiving current audio or video data over waiting for delayed packets.
+
+The application itself might implement reliability or congestion-control mechanisms when needed.
+
+### **TCP vs UDP**
+
+| Feature            | TCP                           | UDP                                             |
+| ------------------ | ----------------------------- | ----------------------------------------------- |
+| Full form          | Transmission Control Protocol | User Datagram Protocol                          |
+| Connection         | Connection-oriented           | Connectionless                                  |
+| Reliability        | Reliable transport            | No delivery guarantee                           |
+| Ordering           | Ordered byte stream           | No ordering guarantee                           |
+| Retransmission     | Built in                      | Not built in                                    |
+| Flow control       | Yes                           | No built-in mechanism                           |
+| Congestion control | Yes                           | No built-in mechanism                           |
+| Data format        | Byte stream                   | Datagrams                                       |
+| Header size        | Minimum 20 bytes              | 8 bytes                                         |
+| Typical use        | Web, email, file transfer     | DNS queries, streaming, gaming, real-time media |
+
+Important: UDP is not automatically faster in every situation. Performance depends on the application, network conditions and protocol design.
+
+**TCP communication**
+
+**Sender**
+
+**Receiver**
+
+Data is tracked using sequence numbers and acknowledgments. Lost data can be retransmitted.
+
+**UDP communication**
+
+**Sender**
+
+**Receiver**
+
+Datagrams are sent without TCP-style delivery acknowledgments or retransmission.
+
+### **Understanding port numbers**
+
+An IP address identifies a network interface.
+
+A port number identifies a transport-layer endpoint used by an application or service.
+
+Example:
+
+```
+IP Address: 192.168.1.10
+Port:       50000
+```
+
+Together, the IP address and port identify an endpoint for communication.
+
+TCP and UDP each have their own port-number space.
+
+Port numbers range from 0 to 65535.
+
+They are divided into three ranges:
+
+| Range       | Category              |
+| ----------- | --------------------- |
+| 0–1023      | Well-known ports      |
+| 1024–49151  | Registered ports      |
+| 49152–65535 | Dynamic/private ports |
+
+Examples of common ports:
+
+| Service     | Port | Transport   |
+| ----------- | ---- | ----------- |
+| HTTP        | 80   | TCP         |
+| HTTPS       | 443  | TCP         |
+| DNS         | 53   | UDP and TCP |
+| DHCP server | 67   | UDP         |
+| DHCP client | 68   | UDP         |
+| SSH         | 22   | TCP         |
+| FTP control | 21   | TCP         |
+| SMTP        | 25   | TCP         |
+| POP3        | 110  | TCP         |
+| IMAP        | 143  | TCP         |
+| NTP         | 123  | UDP         |
+
+Note: HTTP/3 uses QUIC over UDP, usually on port 443. HTTPS therefore does not always mean TCP.
+
+### **What is a socket?**
+
+A socket is a communication endpoint used by an application.
+
+For a TCP connection, the connection is identified by four values:
+
+```
+Source IP
+Source Port
+Destination IP
+Destination Port
+```
+
+This combination is often called a four-tuple.
+
+Example:
+
+```
+Source:
+192.168.1.10:51000
+
+Destination:
+142.250.183.14:443
+```
+
+Here:
+
+- `192.168.1.10` is the client's IP.
+- `51000` is the client's temporary source port.
+- `142.250.183.14` is the server's IP.
+- `443` is the server's HTTPS port.
+
+This helps the operating system distinguish different network connections.
+
+### **TCP three-way handshake**
+
+Before TCP transfers application data, it establishes a connection.
+
+It uses a three-way handshake.
+
+The three messages are:
+
+1. SYN
+2. SYN-ACK
+3. ACK
+
+Let's understand them.
+
+**Client**\
+**Server**
+
+**SYN**
+
+Seq = 100
+
+Receives SYN
+
+Receives SYN-ACK
+
+**SYN-ACK**
+
+Seq = 500, Ack = 101
+
+**ACK**
+
+Ack = 501
+
+Connection established
+
+TCP connection established
+
+Let's understand each step.
+
+**First step: SYN**
+
+The client sends a SYN packet to the server.
+
+It means:
+
+"I want to establish a TCP connection."
+
+Example:
+
+```
+Client:
+SYN = 1
+Sequence Number = 100
+```
+
+The client chooses an initial sequence number.
+
+**Second step: SYN-ACK**
+
+The server receives the SYN and responds with SYN-ACK.
+
+It means:
+
+"I received your request. I am ready to establish the connection."
+
+Example:
+
+```
+Server:
+SYN = 1
+ACK = 1
+Sequence Number = 500
+Acknowledgment Number = 101
+```
+
+Why is the acknowledgment number 101?
+
+Because the server acknowledges the client's SYN sequence number 100.
+
+A SYN consumes one sequence number.
+
+**Third step: ACK**
+
+The client sends an ACK to acknowledge the server's SYN.
+
+```
+Client:
+ACK = 1
+Acknowledgment Number = 501
+```
+
+Now both sides have established the TCP connection.
+
+### **What are sequence and acknowledgment numbers?**
+
+These numbers help TCP track data and provide reliable, ordered delivery.
+
+Sequence number:
+
+Identifies the position of a byte in the TCP byte stream.
+
+Acknowledgment number:
+
+Indicates the next byte the receiver expects.
+
+Example:
+
+The sender transmits 100 bytes starting at sequence number 1000.
+
+```
+Starting sequence: 1000
+Bytes sent:        100
+```
+
+The receiver sends:
+
+```
+ACK = 1100
+```
+
+This means:
+
+"I have received bytes up to 1099. I expect byte 1100 next."
+
+TCP commonly uses cumulative acknowledgments. Selective acknowledgment (SACK) provides additional information about received blocks when negotiated.
+
+### **How TCP handles lost data**
+
+Suppose your laptop sends three segments.
+
+```
+Segment 1
+Segment 2
+Segment 3
+```
+
+But Segment 2 gets lost.
+
+The receiver gets:
+
+```
+Segment 1
+Segment 3
+```
+
+It cannot treat the byte stream as complete because bytes from Segment 2 are missing.
+
+TCP uses acknowledgments and retransmission mechanisms to recover lost data.
+
+Common mechanisms include:
+
+- Retransmission timeout (RTO).
+- Duplicate acknowledgments.
+- Fast retransmit.
+- Selective acknowledgment (SACK), when supported.
+
+Example:
+
+```
+Sender sends: Segment 1
+Receiver ACKs next byte.
+
+Sender sends: Segment 2
+Segment 2 is lost.
+
+Sender sends: Segment 3
+Receiver indicates it still expects bytes from Segment 2.
+```
+
+The sender retransmits the missing data based on TCP's loss-recovery mechanisms.
+
+Important: TCP does not necessarily retransmit the exact same packet. It retransmits the missing stream data in one or more segments.
+
+### **What is flow control?**
+
+Flow control prevents a fast sender from overwhelming a slow receiver.
+
+TCP uses a receive window.
+
+The receiver advertises how much additional data it is prepared to accept.
+
+Example:
+
+```
+Receiver Window = 4000 bytes
+```
+
+This tells the sender how much data the receiver is currently willing to buffer.
+
+If the receiver's available buffer space decreases, it advertises a smaller window.
+
+The sender adjusts how much unacknowledged data it sends.
+
+### **What is congestion control?**
+
+Congestion control prevents too much traffic from overwhelming the network.
+
+Flow control protects the receiver.
+
+Congestion control protects the network.
+
+TCP uses a congestion window, commonly called `cwnd`, to control how much data can be in flight.
+
+The sender's usable sending window is constrained by both the receiver's advertised window and the congestion window.
+
+A simplified relationship is:
+
+Send Window = min(Receive Window, Congestion Window)
+
+TCP congestion-control algorithms adjust `cwnd` based on network conditions.
+
+Common concepts include:
+
+- Slow start.
+- Congestion avoidance.
+- Fast retransmit.
+- Fast recovery.
+
+We'll understand these next.
+
+### **Flow control vs congestion control**
+
+| Flow control                       | Congestion control                 |
+| ---------------------------------- | ---------------------------------- |
+| Protects the receiver              | Protects the network               |
+| Uses receive window                | Uses congestion window             |
+| Considers receiver buffer capacity | Considers network congestion       |
+| Prevents receiver overload         | Prevents excessive network traffic |
+
+### **TCP connection termination**
+
+TCP connections need to close properly.
+
+A common graceful termination uses four segments.
+
+The typical sequence is:
+
+1. FIN
+2. ACK
+3. FIN
+4. ACK
+
+**Client**\
+**Server**
+
+**FIN**
+
+Requests closure
+
+Acknowledges FIN
+
+**ACK**
+
+Ready to close its side
+
+**FIN**
+
+**ACK**
+
+Acknowledges FIN
+
+Connection closed after the required TCP states complete
+
+Why four steps?
+
+TCP supports full-duplex communication.
+
+Each direction of the connection closes independently.
+
+The client might finish sending data while the server still has data to send.
+
+The first FIN closes one direction. The other side acknowledges it and later sends its own FIN.
+
+### **What is TIME_WAIT?**
+
+After a TCP connection closes, one endpoint often enters the TIME_WAIT state.
+
+The active closer commonly enters TIME_WAIT after sending the final ACK.
+
+TIME_WAIT serves two important purposes:
+
+- It allows retransmission of the final ACK if the other endpoint retransmits its FIN.
+- It helps prevent delayed segments from an old connection from interfering with a new connection using the same connection identifiers.
+
+TIME_WAIT commonly lasts 2 × MSL (Maximum Segment Lifetime), based on the TCP implementation.
+
+Do not assume every operating system uses the same fixed duration.
+
+### **What is MSS?**
+
+MSS stands for Maximum Segment Size.
+
+It represents the maximum amount of TCP application data carried in one TCP segment, excluding the TCP and IP headers.
+
+Example:
+
+For a typical Ethernet path with an MTU of 1500 bytes and no additional IP headers:
+
+IPv4:
+
+1500 - 20 - 20 = 1460 bytes
+
+IPv6:
+
+1500 - 40 - 20 = 1440 bytes
+
+These are common values under the stated assumptions. TCP options, tunnels and different path MTUs affect the usable payload.
+
+### **What is MTU?**
+
+MTU stands for Maximum Transmission Unit.
+
+It is the maximum size of an IP packet that a link can carry without fragmentation at that layer.
+
+A common Ethernet MTU is 1500 bytes.
+
+Remember:
+
+- MTU refers to the IP packet size supported by the link.
+- MSS refers to the TCP data payload size.
+
+### **UDP in more detail**
+
+UDP is simpler than TCP.
+
+Its header contains four fields:
+
+| Field            | Purpose                                        |
+| ---------------- | ---------------------------------------------- |
+| Source Port      | Identifies the sending application endpoint    |
+| Destination Port | Identifies the receiving application endpoint  |
+| Length           | Length of the UDP header and data              |
+| Checksum         | Detects corruption, with IPv4/IPv6 differences |
+
+UDP header size:
+
+8 bytes
+
+UDP does not establish a connection through a handshake.
+
+It sends datagrams directly.
+
+Example:
+
+A DNS client sends a query to a DNS server.
+
+```
+Source IP:      192.168.1.10
+Source Port:    53000
+
+Destination IP: 8.8.8.8
+Destination Port: 53
+
+Protocol: UDP
+```
+
+The DNS server sends a response.
+
+UDP does not itself guarantee delivery or ordering. The application decides how to handle missing responses or retries.
+
+### **When should you use TCP or UDP?**
+
+| Scenario                                  | Common choice    | Reason                                                |
+| ----------------------------------------- | ---------------- | ----------------------------------------------------- |
+| File download                             | TCP              | Reliable ordered transfer                             |
+| Traditional HTTPS over HTTP/1.1 or HTTP/2 | TCP              | Reliable transport                                    |
+| DNS query                                 | UDP commonly     | Small request/response, low overhead                  |
+| Live voice communication                  | UDP commonly     | Avoid waiting for delayed data                        |
+| Online gaming                             | UDP commonly     | Timely updates are important                          |
+| HTTP/3                                    | UDP through QUIC | QUIC provides reliable streams and congestion control |
+
+Important: QUIC is built on UDP but implements connection management, reliability, congestion control and secure communication itself. So saying "UDP is always unreliable" is incomplete when discussing higher-level protocols built on UDP.
+
+## **Interview questions with answers**
+
+**What is TCP?**
+
+TCP is a connection-oriented transport protocol that provides reliable, ordered byte-stream delivery.
+
+**What is UDP?**
+
+UDP is a connectionless transport protocol that sends independent datagrams without guaranteeing delivery or ordering.
+
+**Why does TCP use a three-way handshake?**
+
+It establishes the connection and allows both endpoints to synchronize initial sequence numbers and confirm that communication is possible in both directions.
+
+**What are SYN and ACK?**
+
+SYN is used to initiate a TCP connection and synchronize sequence numbers. ACK acknowledges received data or connection-control information.
+
+**What is a sequence number?**
+
+It identifies the position of a byte in the TCP stream.
+
+**What does an acknowledgment number represent?**
+
+It identifies the next byte the receiver expects.
+
+**What happens when a TCP segment is lost?**
+
+TCP detects loss through mechanisms such as retransmission timeouts or duplicate acknowledgments and retransmits missing data.
+
+**What is flow control?**
+
+Flow control prevents a sender from overwhelming the receiver. TCP uses the receiver's advertised window.
+
+**What is congestion control?**
+
+Congestion control adjusts the sending rate to avoid overwhelming the network.
+
+**What is the difference between flow control and congestion control?**
+
+Flow control protects the receiving device. Congestion control protects the network.
+
+**Why does TCP use a four-step termination process?**
+
+Because each direction of a full-duplex connection closes independently. Each endpoint needs to finish sending its data and close its sending direction.
+
+**What is TIME_WAIT?**
+
+A TCP state that helps ensure connection termination completes safely and prevents delayed segments from interfering with new connections.
+
+**What is MSS?**
+
+The maximum amount of TCP data carried in a segment, excluding TCP and IP headers.
+
+**What is the difference between MTU and MSS?**
+
+MTU is the maximum IP packet size supported by a link. MSS is the maximum TCP data payload size.
+
+**Why is UDP used for real-time applications?**
+
+UDP has low protocol overhead and does not require TCP-style retransmission. This helps applications prioritize timely delivery.
+
+## **Quick revision**
+
+| Concept            | Remember                          |
+| ------------------ | --------------------------------- |
+| TCP                | Reliable, ordered byte stream     |
+| UDP                | Connectionless datagrams          |
+| TCP handshake      | SYN, SYN-ACK, ACK                 |
+| TCP termination    | Commonly FIN, ACK, FIN, ACK       |
+| Sequence number    | Position of bytes in stream       |
+| Acknowledgment     | Next expected byte                |
+| Flow control       | Protects receiver                 |
+| Congestion control | Protects network                  |
+| Receive window     | Receiver's available capacity     |
+| Congestion window  | Sender's congestion limit         |
+| TIME_WAIT          | Helps safe connection termination |
+| MSS                | Maximum TCP data payload          |
+| MTU                | Maximum IP packet size on a link  |
+
+## **Computer Networks: HTTP, HTTPS and TLS**
+
+Whenever you open a website, your browser and the web server communicate using HTTP.
+
+When the website uses HTTPS, the communication is protected using TLS.
+
+These protocols are essential for frontend developers because browsers, APIs and web applications depend on them.
+
+Let's start with HTTP.
+
+## **HTTP: Hypertext Transfer Protocol**
+
+HTTP is an application-layer protocol used for communication between clients and servers.
+
+Example:
+
+You enter:
+
+```
+https://www.example.com
+```
+
+Your browser acts as the client.
+
+The website's server acts as the server.
+
+The browser sends an HTTP request. The server processes it and sends an HTTP response.
+
+**Browser**
+
+HTTP client
+
+**Web server**
+
+HTTP server
+
+HTTP Request
+
+HTTP Response
+
+For example, when you open an employee management application:
+
+- Browser requests employee information.
+- Server processes the request.
+- Server retrieves information from the database.
+- Server returns the response.
+- Browser displays the employee information.
+
+### **Structure of an HTTP request**
+
+An HTTP request commonly contains:
+
+- Request method.
+- Request URL or path.
+- Headers.
+- Optional body.
+
+Example:
+
+```
+GET /employees HTTP/1.1
+Host: example.com
+Accept: application/json
+Authorization: Bearer token123
+```
+
+Let's understand each part.
+
+| Part          | Meaning                    |
+| ------------- | -------------------------- |
+| GET           | HTTP method                |
+| /employees    | Requested resource path    |
+| HTTP/1.1      | HTTP version               |
+| Host          | Target hostname            |
+| Accept        | Expected response format   |
+| Authorization | Authentication information |
+
+The request body is generally absent in a GET request.
+
+For a POST request:
+
+```
+POST /employees HTTP/1.1
+Host: example.com
+Content-Type: application/json
+
+{
+  "name": "Ravi",
+  "department": "Engineering"
+}
+```
+
+The body contains the employee data being submitted.
+
+### **Structure of an HTTP response**
+
+The server returns an HTTP response.
+
+Example:
+
+```
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{
+  "id": 101,
+  "name": "Ravi",
+  "department": "Engineering"
+}
+```
+
+An HTTP response commonly contains:
+
+- Status line.
+- Response headers.
+- Optional response body.
+
+| Part         | Meaning              |
+| ------------ | -------------------- |
+| HTTP/1.1     | Protocol version     |
+| 200          | Status code          |
+| OK           | Status description   |
+| Content-Type | Response data format |
+| Body         | Actual returned data |
+
+## **HTTP methods**
+
+HTTP methods describe what the client wants to do with a resource.
+
+The most common methods are:
+
+| Method | Purpose                          | Example                  |
+| ------ | -------------------------------- | ------------------------ |
+| GET    | Retrieve data                    | Fetch employees          |
+| POST   | Submit data or create a resource | Add employee             |
+| PUT    | Replace a resource               | Replace employee details |
+| PATCH  | Partially update a resource      | Change employee name     |
+| DELETE | Delete a resource                | Remove employee          |
+
+Let's connect these methods to your Employee Management System.
+
+**GET**
+
+```
+GET /api/employees
+```
+
+Returns the employee list.
+
+**POST**
+
+```
+POST /api/employees
+```
+
+Creates an employee.
+
+**PUT**
+
+```
+PUT /api/employees/101
+```
+
+Replaces the representation of employee 101.
+
+**PATCH**
+
+```
+PATCH /api/employees/101
+```
+
+Updates selected fields of employee 101.
+
+**DELETE**
+
+```
+DELETE /api/employees/101
+```
+
+Requests deletion of employee 101.
+
+### **Safe and idempotent methods**
+
+These terms are common interview topics.
+
+Safe method:
+
+A safe method is intended to retrieve information without requesting a change to server state.
+
+GET and HEAD are safe methods.
+
+Idempotent method:
+
+Making the same request multiple times has the same intended effect on server state as making it once.
+
+| Method | Safe? | Idempotent?    |
+| ------ | ----- | -------------- |
+| GET    | Yes   | Yes            |
+| HEAD   | Yes   | Yes            |
+| POST   | No    | Not guaranteed |
+| PUT    | No    | Yes            |
+| PATCH  | No    | Not guaranteed |
+| DELETE | No    | Yes            |
+
+Important: Idempotency refers to the intended server-side effect. A DELETE request might return `404 Not Found` on a later attempt, but the resource remains deleted.
+
+## **HTTP status codes**
+
+Status codes tell the client what happened to its request.
+
+They are grouped into five categories.
+
+| Range | Category      | Meaning                                  |
+| ----- | ------------- | ---------------------------------------- |
+| 1xx   | Informational | Request processing continues             |
+| 2xx   | Success       | Request succeeded                        |
+| 3xx   | Redirection   | Further action or redirection            |
+| 4xx   | Client error  | Problem with the request                 |
+| 5xx   | Server error  | Server failed to fulfill a valid request |
+
+Important status codes:
+
+**Success**
+
+| Code | Meaning    | Example                                   |
+| ---- | ---------- | ----------------------------------------- |
+| 200  | OK         | Employee list returned                    |
+| 201  | Created    | Employee created                          |
+| 202  | Accepted   | Request accepted for processing           |
+| 204  | No Content | Successful deletion with no response body |
+
+**Redirection**
+
+| Code | Meaning                      |
+| ---- | ---------------------------- |
+| 301  | Moved Permanently            |
+| 302  | Found, temporary redirection |
+| 304  | Not Modified                 |
+
+**Client errors**
+
+| Code | Meaning                                         |
+| ---- | ----------------------------------------------- |
+| 400  | Bad Request                                     |
+| 401  | Unauthorized, authentication required or failed |
+| 403  | Forbidden                                       |
+| 404  | Not Found                                       |
+| 405  | Method Not Allowed                              |
+| 409  | Conflict                                        |
+| 422  | Unprocessable Content                           |
+| 429  | Too Many Requests                               |
+
+**Server errors**
+
+| Code | Meaning               |
+| ---- | --------------------- |
+| 500  | Internal Server Error |
+| 502  | Bad Gateway           |
+| 503  | Service Unavailable   |
+| 504  | Gateway Timeout       |
+
+### **Difference between 401 and 403**
+
+401:
+
+The request lacks valid authentication credentials.
+
+Example: You haven't logged in or your token is invalid.
+
+403:
+
+The server understands who you are but refuses access.
+
+Example: You are logged in, but your account lacks administrator permission.
+
+### **Difference between 502 and 504**
+
+502 Bad Gateway:
+
+A gateway or proxy received an invalid response from an upstream server.
+
+504 Gateway Timeout:
+
+A gateway or proxy did not receive a timely response from an upstream server.
+
+## **HTTPS: HTTP Secure**
+
+HTTPS is HTTP communication protected using TLS.
+
+TLS stands for Transport Layer Security.
+
+Without TLS, HTTP communication is not encrypted by the protocol itself.
+
+With HTTPS, TLS provides:
+
+- Confidentiality through encryption.
+- Integrity protection.
+- Authentication of the server through certificates.
+
+Example:
+
+```
+HTTP:
+http://example.com
+
+HTTPS:
+https://example.com
+```
+
+Traditional HTTP commonly uses port 80.
+
+HTTPS commonly uses port 443.
+
+For HTTP/1.1 and HTTP/2 over TCP, HTTPS uses TLS over TCP.
+
+HTTP/3 uses QUIC over UDP, with TLS 1.3 integrated into QUIC.
+
+### **Why do we need HTTPS?**
+
+Suppose you log in to a banking website.
+
+You enter:
+
+```
+Username: ravi
+Password: example-password
+```
+
+If you send information over an unencrypted HTTP connection, an attacker who can observe the traffic might read it.
+
+HTTPS protects the communication against passive observation and tampering in transit.
+
+It also helps authenticate the website you are connecting to.
+
+### **What is TLS?**
+
+TLS is a security protocol that protects communication between two endpoints.
+
+It evolved from SSL.
+
+SSL is obsolete and should not be used.
+
+Modern web connections use TLS, commonly TLS 1.2 or TLS 1.3.
+
+TLS provides three main security properties.
+
+**Confidentiality**
+
+Data is encrypted so unauthorized observers cannot read it.
+
+**Integrity**
+
+The receiver can detect unauthorized modification of protected data.
+
+**Authentication**
+
+The client verifies the server's identity using its digital certificate.
+
+Client authentication using certificates is also supported in some applications, but ordinary websites usually authenticate the server rather than the browser.
+
+## **What is a digital certificate?**
+
+A digital certificate is an electronic document used to associate a public key with an identity, such as a website's domain name.
+
+It is issued by a Certificate Authority (CA), or by an intermediate CA in a certificate chain.
+
+Example:
+
+```
+Website: www.example.com
+
+Certificate:
+Domain: www.example.com
+Issuer: Example CA
+Public Key: Website's public key
+Validity: Certificate validity period
+```
+
+Your browser checks important certificate properties:
+
+- Is the certificate valid for the requested domain?
+- Is it within its validity period?
+- Does the certificate chain lead to a trusted CA?
+- Are there certificate errors or other validation failures?
+
+If validation succeeds, the browser proceeds with the secure connection.
+
+### **Public key and private key**
+
+TLS uses asymmetric and symmetric cryptography.
+
+Asymmetric cryptography uses a key pair:
+
+- Public key: shared with others.
+- Private key: kept secret by its owner.
+
+Symmetric cryptography uses the same secret key for encryption and decryption.
+
+Why use both?
+
+Asymmetric cryptography supports authentication and key establishment.
+
+Symmetric cryptography efficiently protects the large amount of application data exchanged after the handshake.
+
+In modern TLS 1.3, ephemeral Diffie-Hellman key exchange is commonly used to establish shared secrets. The certificate's private key generally authenticates the server's handshake rather than directly encrypting the application data.
+
+## **TLS handshake**
+
+Before protected application data flows, TLS establishes security parameters and shared keys.
+
+Let's understand a simplified TLS 1.3 handshake.
+
+**Browser**\
+**Web server**
+
+**ClientHello**
+
+Supported algorithms, key share
+
+Receives hello
+
+Receives server parameters and certificate
+
+**ServerHello**
+
+Key share, certificate and handshake proof
+
+**Certificate validation**
+
+Browser verifies server identity
+
+Handshake completion
+
+Encrypted application communication
+
+Let's understand the sequence.
+
+**ClientHello**
+
+The browser sends information such as:
+
+- Supported TLS versions.
+- Supported cipher suites.
+- Random value.
+- Key share for key exchange.
+- Server name indication (SNI), when used.
+
+**ServerHello**
+
+The server selects the protocol parameters and sends its key share.
+
+Both sides derive shared traffic secrets.
+
+**Server authentication**
+
+The server sends its certificate and proves possession of the corresponding private key through the handshake.
+
+The browser validates the certificate chain and domain identity.
+
+**Finished messages**
+
+Both sides verify the handshake transcript and confirm that they have derived matching keys.
+
+Now encrypted application data can be exchanged.
+
+Important: TLS 1.3 normally completes its handshake in one round trip after the initial ClientHello and ServerHello exchange. A resumed connection can use a shorter handshake. TLS 1.2 has a different handshake sequence.
+
+## **Cookies and Sessions**
+
+HTTP is stateless.
+
+This means each HTTP request is independent at the protocol level. HTTP itself does not automatically remember that a user logged in during an earlier request.
+
+Cookies and sessions help applications maintain user state across requests.
+
+### **What is a cookie?**
+
+A cookie is a small piece of data stored by the browser and associated with a website.
+
+The server sends a cookie using the `Set-Cookie` response header.
+
+Example:
+
+```
+HTTP/1.1 200 OK
+Set-Cookie: sessionId=abc123; HttpOnly; Secure; SameSite=Lax
+```
+
+The browser stores the cookie according to its attributes and policies.
+
+For later matching requests, the browser sends:
+
+```
+GET /profile HTTP/1.1
+Host: example.com
+Cookie: sessionId=abc123
+```
+
+### **Important cookie attributes**
+
+| Attribute | Purpose                                             |
+| --------- | --------------------------------------------------- |
+| Secure    | Send cookie only over secure connections            |
+| HttpOnly  | Prevent JavaScript from reading the cookie          |
+| SameSite  | Controls cross-site cookie sending                  |
+| Expires   | Sets a specific expiry time                         |
+| Max-Age   | Sets lifetime in seconds                            |
+| Domain    | Controls which hosts receive the cookie             |
+| Path      | Controls the request paths where the cookie is sent |
+
+`HttpOnly` helps protect cookies from being read by JavaScript. It does not prevent all forms of cross-site scripting or stop malicious scripts from making requests.
+
+### **What is a session?**
+
+A session is server-side state associated with a client.
+
+Example:
+
+The user logs in.
+
+The server creates a session:
+
+```
+Session ID: abc123
+
+User ID: 101
+Username: Ravi
+Role: Admin
+```
+
+The server sends the session ID to the browser as a cookie.
+
+For future requests:
+
+1. Browser sends the session cookie.
+2. Server reads the session ID.
+3. Server finds the matching session data.
+4. Server identifies the logged-in user.
+
+**Browser**
+
+Stores session ID cookie
+
+Sends session ID
+
+**Application server**
+
+Looks up the session
+
+**Session storage**
+
+Contains user and session information
+
+Session storage might be held in memory, Redis or a database.
+
+### **Cookie vs session**
+
+| Cookie                          | Session                                        |
+| ------------------------------- | ---------------------------------------------- |
+| Stored in the browser           | Usually stored on the server                   |
+| Sent with matching requests     | Identified using a session ID or another token |
+| Has configurable expiry         | Has server-managed lifecycle                   |
+| Can store small values          | Can store application state                    |
+| Often used to carry session IDs | Often used to maintain login state             |
+
+Important: A session ID is sensitive. If an attacker steals it, they might impersonate the user. Use HTTPS, secure cookie attributes, session rotation and proper expiry.
+
+## **HTTP caching**
+
+Caching stores copies of responses so clients do not need to fetch the same resources repeatedly.
+
+For example, your browser downloads a logo.
+
+On the next visit, it might use the cached copy rather than downloading it again.
+
+Benefits:
+
+- Faster page loading.
+- Reduced network traffic.
+- Lower server workload.
+- Better application performance.
+
+### **Cache-Control**
+
+The `Cache-Control` header controls HTTP caching behavior.
+
+Example:
+
+```
+Cache-Control: public, max-age=3600
+```
+
+This means a response can be stored by shared caches and browser caches, and is fresh for 3600 seconds.
+
+Common directives:
+
+| Directive       | Meaning                                                    |
+| --------------- | ---------------------------------------------------------- |
+| public          | Shared caches are allowed to store the response            |
+| private         | Only private caches, such as a browser cache, may store it |
+| no-cache        | Revalidate before reusing a stored response                |
+| no-store        | Do not store the response                                  |
+| max-age         | Maximum freshness lifetime in seconds                      |
+| must-revalidate | Revalidate once the response becomes stale                 |
+
+Important distinction:
+
+- `no-cache` does not mean the response cannot be stored.
+- `no-store` tells caches not to store the response.
+
+### **ETag and conditional requests**
+
+ETag is a response header containing a validator for a resource representation.
+
+Example response:
+
+```
+HTTP/1.1 200 OK
+ETag: "employee-v5"
+Cache-Control: max-age=0
+```
+
+Later, the browser sends:
+
+```
+GET /employees/101 HTTP/1.1
+If-None-Match: "employee-v5"
+```
+
+If the resource has not changed, the server can respond:
+
+```
+HTTP/1.1 304 Not Modified
+```
+
+The browser can reuse its stored copy.
+
+If the resource has changed, the server returns the updated representation, often with `200 OK` and a new ETag.
+
+## **HTTP versions**
+
+HTTP has evolved to improve performance and connection handling.
+
+| Version  | Main feature                                                             | Transport |
+| -------- | ------------------------------------------------------------------------ | --------- |
+| HTTP/1.0 | Early HTTP version                                                       | TCP       |
+| HTTP/1.1 | Persistent connections by default                                        | TCP       |
+| HTTP/2   | Binary framing, multiplexing, header compression                         | TCP       |
+| HTTP/3   | QUIC, independent streams, reduced transport-level head-of-line blocking | UDP       |
+
+### **HTTP/1.1**
+
+HTTP/1.1 supports persistent connections.
+
+This allows multiple requests and responses to use the same TCP connection, rather than opening a new connection for every resource.
+
+However, HTTP/1.1 has limitations around concurrent request handling on a single connection.
+
+### **HTTP/2**
+
+HTTP/2 introduced:
+
+- Binary framing.
+- Multiplexing.
+- Header compression using HPACK.
+- Stream prioritization mechanisms.
+
+Multiplexing allows multiple request and response streams to share one TCP connection.
+
+However, TCP packet loss can delay delivery of data across all HTTP/2 streams using that connection.
+
+This is transport-level head-of-line blocking.
+
+### **HTTP/3**
+
+HTTP/3 uses QUIC over UDP.
+
+QUIC provides:
+
+- Reliable delivery for its streams.
+- Congestion control.
+- Encryption through TLS 1.3 integration.
+- Independent stream delivery.
+
+If data in one QUIC stream is delayed by packet loss, unrelated streams are not blocked in the same way as HTTP/2 streams sharing a TCP connection.
+
+## **Proxies and reverse proxies**
+
+A proxy is an intermediary between clients and servers.
+
+There are two important types.
+
+### **Forward proxy**
+
+A forward proxy acts on behalf of clients.
+
+Example:
+
+An organization routes employee internet traffic through a proxy server.
+
+```
+Employee laptop
+       |
+       v
+Forward proxy
+       |
+       v
+Internet website
+```
+
+Common uses:
+
+- Access control.
+- Content filtering.
+- Traffic monitoring.
+- Privacy and network policy enforcement.
+
+### **Reverse proxy**
+
+A reverse proxy acts on behalf of backend servers.
+
+Example:
+
+Your application has several backend servers.
+
+The reverse proxy receives client requests and forwards them to suitable backend servers.
+
+```
+Browser
+   |
+   v
+Reverse proxy
+   |
+   +------> Backend server 1
+   |
+   +------> Backend server 2
+   |
+   +------> Backend server 3
+```
+
+Common uses:
+
+- Load balancing.
+- TLS termination.
+- Caching.
+- Routing requests to backend services.
+- Hiding internal server details.
+
+Popular reverse proxy software includes Nginx and HAProxy.
+
+### **Forward proxy vs reverse proxy**
+
+| Forward proxy                               | Reverse proxy                                     |
+| ------------------------------------------- | ------------------------------------------------- |
+| Represents clients                          | Represents servers                                |
+| Sits in front of clients                    | Sits in front of backend servers                  |
+| Controls outbound requests                  | Manages incoming requests                         |
+| Often used for filtering and access control | Often used for load balancing and TLS termination |
+
+## **Practical browser and Windows exercises**
+
+### **Inspect HTTP requests in Chrome**
+
+1. Open Chrome.
+2. Press `F12`.
+3. Select the Network tab.
+4. Open a website.
+5. Select one request.
+6. Inspect Headers, Payload, Preview and Response.
+
+You'll see information such as:
+
+```
+Request URL
+Request Method
+Status Code
+Remote Address
+Response Headers
+Request Headers
+```
+
+This is useful when debugging frontend API problems.
+
+### **Test an HTTP request using PowerShell**
+
+```
+curl.exe -I https://example.com
+```
+
+This sends a request for response headers.
+
+Example output:
+
+```
+HTTP/2 200
+content-type: text/html
+cache-control: max-age=...
+```
+
+Actual output depends on the server.
+
+### **Inspect a certificate**
+
+Open a website in Chrome.
+
+- Select the site information icon beside the address.
+- Open connection or security details.
+- View the certificate information.
+
+Check the domain, issuer and validity dates.
+
+## **Interview questions with answers**
+
+**What is HTTP?**
+
+HTTP is an application-layer protocol used for communication between clients and servers.
+
+**What is HTTPS?**
+
+HTTPS is HTTP protected using TLS.
+
+**What is the difference between HTTP and HTTPS?**
+
+HTTPS provides encryption, integrity protection and server authentication through TLS. Ordinary HTTP does not provide these protections by itself.
+
+**What is the difference between GET and POST?**
+
+GET requests a resource representation. POST submits data for processing or resource creation, depending on the application.
+
+**What is the difference between PUT and PATCH?**
+
+PUT generally replaces a resource representation. PATCH applies a partial modification.
+
+**What is the difference between 401 and 403?**
+
+401 indicates missing or invalid authentication credentials. 403 indicates the server refuses access to the requested resource.
+
+**What is a TLS certificate?**
+
+A digital certificate associates a public key with an identity, such as a domain name. Browsers validate the certificate before trusting the server identity.
+
+**What is the purpose of the TLS handshake?**
+
+It establishes security parameters, authenticates the server and derives shared encryption keys.
+
+**Why does HTTP need cookies?**
+
+HTTP is stateless. Cookies help applications maintain information across requests, such as session identifiers and preferences.
+
+**What is a session?**
+
+A session is application state associated with a client, commonly maintained on the server and identified through a session ID.
+
+**What is ETag?**
+
+ETag is a validator used to determine whether a cached resource representation has changed.
+
+**What is the difference between no-cache and no-store?**
+
+`no-cache` allows storage but requires revalidation before reuse. `no-store` instructs caches not to store the response.
+
+**What is the difference between HTTP/2 and HTTP/3?**
+
+HTTP/2 uses multiplexed streams over TCP. HTTP/3 uses QUIC over UDP, providing independent stream delivery and avoiding TCP-level head-of-line blocking between streams.
+
+**What is a reverse proxy?**
+
+A reverse proxy receives client requests and forwards them to backend servers. It often provides load balancing, caching and TLS termination.
+
+## **Quick revision**
+
+| Topic         | Key point                                   |
+| ------------- | ------------------------------------------- |
+| HTTP          | Application-layer request/response protocol |
+| HTTPS         | HTTP protected by TLS                       |
+| GET           | Retrieve resource                           |
+| POST          | Submit data                                 |
+| PUT           | Replace resource                            |
+| PATCH         | Partially modify resource                   |
+| 200           | Success                                     |
+| 201           | Created                                     |
+| 401           | Authentication problem                      |
+| 403           | Access forbidden                            |
+| 404           | Resource not found                          |
+| TLS           | Encryption, integrity and authentication    |
+| Cookie        | Browser-stored data                         |
+| Session       | Application state                           |
+| ETag          | Resource validator                          |
+| HTTP/2        | Multiplexing over TCP                       |
+| HTTP/3        | QUIC over UDP                               |
+| Forward proxy | Represents clients                          |
+| Reverse proxy | Represents servers                          |
+
+## **Computer Networks: Routing and Switching**
+
+Let's start with the difference between a switch and a router.
+
+Both devices help move data across networks, but they perform different jobs.
+
+## **Switch**
+
+A network switch connects multiple devices within a local area network (LAN).
+
+Examples:
+
+- Desktop computers.
+- Printers.
+- Servers.
+- Wireless access points.
+- Other network switches.
+
+A traditional Layer 2 switch forwards Ethernet frames using MAC addresses.
+
+### **How does a switch work?**
+
+A switch maintains a MAC address table.
+
+This table records which MAC addresses are reachable through which switch ports.
+
+Example network:
+
+**Switch**
+
+MAC address table
+
+PC A
+
+Port 1
+
+PC B
+
+Port 2
+
+Server
+
+Port 3
+
+Suppose PC A sends an Ethernet frame to PC B.
+
+The switch performs these operations:
+
+1. Receives the frame on Port 1.
+2. Reads the source MAC address.
+3. Learns that the source MAC is reachable through Port 1.
+4. Reads the destination MAC address.
+5. Searches its MAC address table.
+6. Finds PC B on Port 2.
+7. Forwards the frame through Port 2.
+
+The switch does not need to send the frame to every port because it already knows where PC B is connected.
+
+### **How does a switch learn MAC addresses?**
+
+Suppose PC A has MAC address:
+
+```
+AA:AA:AA:AA:AA:AA
+```
+
+PC B has MAC address:
+
+```
+BB:BB:BB:BB:BB:BB
+```
+
+PC A sends a frame to PC B.
+
+The switch sees the source MAC address and incoming port.
+
+It learns:
+
+| MAC address       | Switch port |
+| ----------------- | ----------- |
+| AA:AA:AA:AA:AA:AA | Port 1      |
+
+The switch does not learn PC B's location from the destination address alone.
+
+It learns PC B's MAC address when it receives a frame from PC B.
+
+Once PC B sends a frame through Port 2, the switch learns:
+
+| MAC address       | Switch port |
+| ----------------- | ----------- |
+| AA:AA:AA:AA:AA:AA | Port 1      |
+| BB:BB:BB:BB:BB:BB | Port 2      |
+
+This process is called MAC address learning.
+
+### **What happens when the destination MAC is unknown?**
+
+Suppose the switch receives a frame for a MAC address not present in its table.
+
+It performs unknown unicast flooding.
+
+It forwards the frame through all eligible ports in the same VLAN, except the port where the frame arrived.
+
+When the destination device responds, the switch learns its source MAC address and port.
+
+### **Broadcast frames**
+
+Suppose PC A sends an ARP request to find the MAC address associated with an IPv4 address.
+
+The ARP request uses the Ethernet broadcast destination:
+
+```
+FF:FF:FF:FF:FF:FF
+```
+
+The switch forwards the broadcast frame through eligible ports in the same VLAN, except the incoming port.
+
+Routers do not normally forward Layer 2 broadcasts between separate networks.
+
+### **MAC address table**
+
+A typical MAC address table looks like this:
+
+| MAC address       | VLAN | Port  |
+| ----------------- | ---- | ----- |
+| AA:AA:AA:AA:AA:AA | 10   | Gi0/1 |
+| BB:BB:BB:BB:BB:BB | 10   | Gi0/2 |
+| CC:CC:CC:CC:CC:CC | 20   | Gi0/3 |
+
+MAC entries are usually learned dynamically and age out after a period of inactivity. Administrators can also configure static entries.
+
+## **Router**
+
+A router connects different IP networks.
+
+It forwards IP packets based on destination IP addresses.
+
+Example:
+
+- Network A: `192.168.1.0/24`
+- Network B: `192.168.2.0/24`
+
+A router connects both networks.
+
+**Network A**
+
+192.168.1.0/24
+
+PC A: 192.168.1.10
+
+**Router**
+
+Connects both IP networks
+
+**Network B**
+
+192.168.2.0/24
+
+PC B: 192.168.2.10
+
+Suppose PC A wants to communicate with PC B.
+
+PC A checks whether the destination IP belongs to its own subnet.
+
+Its own network is:
+
+```
+192.168.1.0/24
+```
+
+Destination:
+
+```
+192.168.2.10
+```
+
+The destination belongs to another network.
+
+Therefore, PC A sends the packet to its default gateway, the router's IP address on Network A.
+
+The router examines the destination IP address and selects an appropriate route.
+
+It then forwards the packet through its interface connected to Network B.
+
+### **What is a default gateway?**
+
+A default gateway is the router or Layer 3 device a host uses to reach destinations outside its local IP subnet.
+
+Example:
+
+```
+PC IP address:    192.168.1.10
+Subnet mask:      255.255.255.0
+Default gateway:  192.168.1.1
+```
+
+When PC A wants to reach `192.168.2.10`, it sends the packet to `192.168.1.1`.
+
+But how does PC A know the gateway's MAC address?
+
+It uses ARP to resolve `192.168.1.1` to its MAC address.
+
+The Ethernet frame is addressed to the gateway's MAC address, while the IP packet retains the destination IP `192.168.2.10`.
+
+This distinction is important:
+
+- Destination MAC: next-hop router interface.
+- Destination IP: final destination device.
+
+### **What happens at the router?**
+
+When the router receives the frame:
+
+1. It checks the incoming Ethernet frame.
+2. Removes the incoming Layer 2 header and trailer.
+3. Examines the destination IP address.
+4. Looks up the destination in its routing table.
+5. Selects the outgoing interface and next hop.
+6. Decreases the IPv4 TTL by one, or the IPv6 Hop Limit by one.
+7. Updates relevant packet checksums where applicable.
+8. Creates a new Layer 2 frame for the outgoing network.
+9. Sends the frame.
+
+The source and destination IP addresses generally remain the same across routed hops, unless a function such as NAT changes them.
+
+The Layer 2 MAC addresses change on each Ethernet hop.
+
+## **Switch vs Router**
+
+| Feature            | Switch                   | Router                                       |
+| ------------------ | ------------------------ | -------------------------------------------- |
+| Main purpose       | Connect devices in a LAN | Connect different IP networks                |
+| Common layer       | Layer 2                  | Layer 3                                      |
+| Forwarding address | MAC address              | IP address                                   |
+| Main table         | MAC address table        | Routing table                                |
+| Data unit          | Ethernet frame           | IP packet                                    |
+| Broadcast handling | Forwards within VLAN     | Does not normally forward Layer 2 broadcasts |
+| Example            | Connect office computers | Connect office LAN to internet               |
+
+Important: Modern Layer 3 switches can also perform routing. The distinction above describes traditional Layer 2 switches and routers.
+
+## **Routing tables**
+
+A routing table contains information a router uses to decide where to forward packets.
+
+Example:
+
+| Destination network | Next hop           | Interface |
+| ------------------- | ------------------ | --------- |
+| 192.168.1.0/24      | Directly connected | G0/0      |
+| 192.168.2.0/24      | Directly connected | G0/1      |
+| 10.0.0.0/8          | 192.168.1.2        | G0/0      |
+| 0.0.0.0/0           | 192.168.1.254      | G0/0      |
+
+Let's understand the entries.
+
+- `192.168.1.0/24`: Network directly connected to the router.
+- `192.168.2.0/24`: Another directly connected network.
+- `10.0.0.0/8`: Reach this network through next-hop router `192.168.1.2`.
+- `0.0.0.0/0`: Default route. Use it when no more specific route matches.
+
+### **What is longest prefix match?**
+
+A router might have several routes matching a destination IP.
+
+It chooses the route with the longest matching network prefix.
+
+Example:
+
+| Route       | Prefix  |
+| ----------- | ------- |
+| 10.0.0.0/8  | 8 bits  |
+| 10.1.0.0/16 | 16 bits |
+| 10.1.2.0/24 | 24 bits |
+
+Destination:
+
+```
+10.1.2.50
+```
+
+All three routes match this destination.
+
+The router chooses:
+
+```
+10.1.2.0/24
+```
+
+Because `/24` is the longest, most specific matching prefix.
+
+This is called longest prefix match.
+
+It is a common networking interview question.
+
+## **Static routing**
+
+Static routing means an administrator manually configures routes.
+
+Example:
+
+```
+Destination: 10.0.0.0/8
+Next hop:    192.168.1.2
+```
+
+The administrator tells the router to send traffic for `10.0.0.0/8` through `192.168.1.2`.
+
+Advantages:
+
+- Simple in small networks.
+- Predictable routing.
+- No routing protocol overhead.
+- Useful for fixed routes.
+
+Disadvantages:
+
+- Manual configuration.
+- Harder to maintain in large networks.
+- Does not automatically adapt to topology changes.
+
+## **Dynamic routing**
+
+Dynamic routing allows routers to exchange routing information using routing protocols.
+
+Routers learn routes from neighboring routers and update their routing tables as network conditions change.
+
+Examples:
+
+- RIP.
+- OSPF.
+- IS-IS.
+- EIGRP.
+- BGP.
+
+Advantages:
+
+- Adapts to network changes.
+- Scales better in large networks.
+- Reduces manual route configuration.
+
+Disadvantages:
+
+- More complex configuration.
+- Uses CPU, memory and network resources.
+- Requires routing protocol knowledge and management.
+
+### **Static vs dynamic routing**
+
+| Static routing               | Dynamic routing               |
+| ---------------------------- | ----------------------------- |
+| Manually configured          | Learned through protocols     |
+| Does not automatically adapt | Can adapt to topology changes |
+| Suitable for simple networks | Suitable for larger networks  |
+| No routing updates           | Exchanges routing information |
+
+## **OSPF**
+
+OSPF stands for Open Shortest Path First.
+
+It is a link-state interior gateway routing protocol.
+
+It is used to exchange routes within an organization's autonomous system.
+
+### **How OSPF works**
+
+1. Routers discover neighboring OSPF routers.
+2. They establish neighbor relationships.
+3. They exchange link-state information.
+4. Each router builds a link-state database.
+5. Each router runs the shortest-path-first algorithm.
+6. Routers calculate the best routes and install them in their routing tables.
+
+OSPF uses cost as its routing metric.
+
+The cost is commonly based on interface bandwidth, depending on the configured reference bandwidth.
+
+Example:
+
+**Router A**
+
+Cost 10
+
+**Router B**
+
+Alternative paths are compared using their total costs
+
+OSPF chooses the lowest-cost path among the available paths.
+
+Important OSPF facts:
+
+- It is an interior gateway protocol (IGP).
+- It uses areas to support scalable network design.
+- Area 0 is the backbone area.
+- It uses the SPF algorithm, also called Dijkstra's algorithm.
+- It uses IP protocol number 89, not TCP or UDP port 89.
+
+## **BGP**
+
+BGP stands for Border Gateway Protocol.
+
+It is the main inter-domain routing protocol used to exchange routing information between autonomous systems.
+
+An autonomous system (AS) is a network or group of networks operated under a common routing policy.
+
+Examples include large internet service providers, cloud providers and enterprise networks.
+
+### **How BGP works**
+
+Imagine three autonomous systems:
+
+```
+AS 100  ----  AS 200  ----  AS 300
+```
+
+BGP allows them to exchange information about which IP prefixes they can reach.
+
+BGP uses path attributes and routing policies to select routes.
+
+Important BGP facts:
+
+- It is an exterior gateway protocol (EGP).
+- It uses TCP port 179.
+- It exchanges reachability information between autonomous systems.
+- It uses AS-PATH, NEXT-HOP and other path attributes.
+- It is policy-based, not simply a shortest-distance algorithm.
+
+### **OSPF vs BGP**
+
+| OSPF                             | BGP                               |
+| -------------------------------- | --------------------------------- |
+| Interior gateway protocol        | Inter-domain routing protocol     |
+| Used within an autonomous system | Used between autonomous systems   |
+| Link-state protocol              | Path-vector protocol              |
+| Uses cost                        | Uses path attributes and policies |
+| Uses SPF algorithm               | Uses BGP route selection rules    |
+| IP protocol 89                   | TCP port 179                      |
+
+## **VLANs**
+
+VLAN stands for Virtual Local Area Network.
+
+A VLAN logically separates a physical switch network into multiple Layer 2 broadcast domains.
+
+Suppose an office has one physical switch connecting:
+
+- HR computers.
+- Engineering computers.
+- Finance computers.
+
+You want to separate their broadcast traffic.
+
+You create three VLANs.
+
+
+Example:
+
+| Department  | VLAN ID | Network         |
+| ----------- | ------- | --------------- |
+| HR          | 10      | 192.168.10.0/24 |
+| Engineering | 20      | 192.168.20.0/24 |
+| Finance     | 30      | 192.168.30.0/24 |
+
+Even though the devices connect to the same physical switch, they belong to separate Layer 2 broadcast domains.
+
+### **Why use VLANs?**
+
+- Separate departments logically.
+- Reduce broadcast traffic within each broadcast domain.
+- Improve network organization.
+- Apply different security policies.
+- Separate guest and corporate networks.
+
+### **Can devices in different VLANs communicate?**
+
+Not through ordinary Layer 2 switching alone.
+
+Communication between different VLANs requires Layer 3 routing.
+
+This is called inter-VLAN routing.
+
+A router or Layer 3 switch performs this routing.
+
+Example:
+
+```
+VLAN 10: HR
+     |
+     v
+Layer 3 switch
+     |
+     v
+VLAN 20: Engineering
+```
+
+The Layer 3 device routes packets between the VLANs, subject to its routing and security configuration.
+
+## **Access ports and trunk ports**
+
+Switch ports commonly operate as access ports or trunk ports.
+
+### **Access port**
+
+An access port normally carries traffic for one configured VLAN.
+
+Example:
+
+A desktop computer connects to an access port assigned to VLAN 10.
+
+```
+PC
+ |
+ | Untagged Ethernet frames
+ |
+Switch access port
+VLAN 10
+```
+
+The switch associates incoming untagged frames with VLAN 10.
+
+### **Trunk port**
+
+A trunk port carries traffic for multiple VLANs.
+
+It is commonly used between:
+
+- Two switches.
+- A switch and a router.
+- A switch and a Layer 3 device.
+- A switch and a VLAN-aware server or access point.
+
+IEEE 802.1Q tagging identifies the VLAN associated with a frame on a trunk.
+
+Example:
+
+A trunk carries VLANs 10, 20 and 30 between two switches.
+
+This allows devices in VLAN 10 to remain in the same logical Layer 2 network across multiple physical switches.
+
+Important: Some traffic, such as traffic belonging to a configured native VLAN, might be sent untagged on an 802.1Q trunk.
+
+## **Spanning Tree Protocol (STP)**
+
+STP prevents Layer 2 switching loops.
+
+Why are loops a problem?
+
+Suppose two switches have multiple redundant connections.
+
+**Switch A**
+
+Link 1
+
+Link 2
+
+**Switch B**
+
+**Switch C**
+
+Redundant paths between switches need loop prevention.
+
+Without loop prevention, broadcast frames can circulate repeatedly.
+
+This causes:
+
+- Broadcast storms.
+- Duplicate frame delivery.
+- MAC address table instability.
+
+### **How does STP solve this?**
+
+STP creates a loop-free logical topology.
+
+It does this by:
+
+1. Electing a root bridge.
+2. Calculating the best paths to the root bridge.
+3. Selecting forwarding ports.
+4. Placing certain redundant ports into a non-forwarding state.
+
+The redundant physical links remain available. STP blocks selected paths to prevent loops and can activate them if the active topology changes.
+
+### **Important STP terms**
+
+| Term            | Meaning                                                    |
+| --------------- | ---------------------------------------------------------- |
+| Root bridge     | Reference switch for the STP topology                      |
+| Root port       | Best path from a non-root switch toward the root           |
+| Designated port | Forwarding port for a network segment                      |
+| Alternate port  | Backup path, normally non-forwarding in classic STP        |
+| BPDU            | Bridge Protocol Data Unit used to exchange STP information |
+
+RSTP, or Rapid Spanning Tree Protocol, converges faster than classic STP.
+
+## **How switches and routers work together**
+
+Let's connect everything.
+
+An office network contains:
+
+- HR computers in VLAN 10.
+- Engineering computers in VLAN 20.
+- A Layer 3 switch.
+- A router connected to the internet.
+- An access point for wireless clients.
+
+Suppose an HR employee wants to access an application hosted on another network.
+
+The communication works like this:
+
+1. The computer checks the destination IP.
+2. It identifies the destination as outside its local subnet.
+3. It sends the packet to its default gateway.
+4. ARP resolves the gateway IP to a MAC address if needed.
+5. The switch forwards the Ethernet frame toward the gateway.
+6. The Layer 3 device routes the packet.
+7. The router forwards it toward the destination network.
+8. The response returns through the network.
+
+This combines switching, MAC learning, ARP, routing tables, VLANs and default gateways.
+
+## **Interview questions with answers**
+
+**What is a MAC address table?**
+
+A switch table that maps learned MAC addresses to VLANs and switch ports.
+
+**What happens when a switch receives a frame with an unknown destination MAC?**
+
+It floods the frame through eligible ports in the same VLAN, except the incoming port.
+
+**What is a default gateway?**
+
+A router or Layer 3 device a host uses to reach destinations outside its local subnet.
+
+**What is the difference between a MAC address and an IP address?**
+
+A MAC address identifies a network interface at the data-link layer. An IP address provides logical addressing at the network layer.
+
+**What is a routing table?**
+
+A table containing destination prefixes and forwarding information used to select the next hop or outgoing interface.
+
+**What is longest prefix match?**
+
+The router selects the most specific matching route, meaning the matching route with the greatest prefix length.
+
+**What is static routing?**
+
+Routes configured manually by an administrator.
+
+**What is dynamic routing?**
+
+Routers exchange routing information using protocols and update routes as network conditions change.
+
+**What is OSPF?**
+
+A link-state interior gateway protocol that uses the shortest-path-first algorithm to calculate routes within an autonomous system.
+
+**What is BGP?**
+
+A path-vector routing protocol used to exchange reachability information between autonomous systems.
+
+**What is a VLAN?**
+
+A logical Layer 2 network that creates a separate broadcast domain.
+
+**What is inter-VLAN routing?**
+
+Routing IP packets between different VLANs using a router or Layer 3 switch.
+
+**What is the difference between an access port and a trunk port?**
+
+An access port normally carries one VLAN. A trunk carries multiple VLANs using VLAN identification, commonly IEEE 802.1Q.
+
+**Why is STP needed?**
+
+It prevents Layer 2 loops in networks with redundant switch connections.
+
+**What is a root bridge?**
+
+The switch elected as the reference point for an STP topology.
+
+## **Practical commands**
+
+You can inspect network information on Windows using PowerShell or Command Prompt.
+
+```
+ipconfig /all
+```
+
+Displays network interface configuration, IP addresses, gateways and DNS information.
+
+```
+route print
+```
+
+Displays the computer's routing table.
+
+```
+arp -a
+```
+
+Displays the ARP cache.
+
+```
+tracert google.com
+```
+
+Shows the route taken by packets toward a destination, subject to network filtering and router responses.
+
+```
+ping 192.168.1.1
+```
+
+Tests IP reachability to the specified address.
+
+## **Quick revision**
+
+| Concept              | Remember                            |
+| -------------------- | ----------------------------------- |
+| Switch               | Forwards frames using MAC addresses |
+| MAC learning         | Learns source MAC and incoming port |
+| Unknown unicast      | Flooded within the VLAN             |
+| Router               | Forwards packets using IP addresses |
+| Default gateway      | Exit point for other IP networks    |
+| Routing table        | Determines packet forwarding        |
+| Longest prefix match | Selects most specific route         |
+| Static routing       | Manually configured                 |
+| Dynamic routing      | Learned through protocols           |
+| OSPF                 | Link-state IGP                      |
+| BGP                  | Inter-domain path-vector protocol   |
+| VLAN                 | Separate Layer 2 broadcast domain   |
+| Access port          | Normally one VLAN                   |
+| Trunk port           | Carries multiple VLANs              |
+| STP                  | Prevents Layer 2 loops              |
+
+## **Computer Networks: Network Security Fundamentals**
+
+Network security protects devices, applications, data and communication from unauthorized access and attacks.
+
+Whenever you connect to a website, access an office network or use an API, several security mechanisms protect the communication.
+
+We'll cover the main concepts from the ground up.
+
+## **What is network security?**
+
+Network security involves policies, technologies and practices used to protect network infrastructure and traffic.
+
+Its main goals are:
+
+- Confidentiality: Only authorized parties should access information.
+- Integrity: Information should not be modified without authorization.
+- Availability: Services should remain accessible when needed.
+
+These three goals are known as the CIA triad.
+
+## **CIA Triad**
+
+**Confidentiality**
+
+Prevent unauthorized access
+
+**Integrity**
+
+Prevent unauthorized changes
+
+**Availability**
+
+Keep services accessible
+
+Example: Consider an online banking application.
+
+- Confidentiality protects account details from unauthorized users.
+- Integrity prevents unauthorized changes to transaction information.
+- Availability ensures customers can access banking services.
+
+## **Firewalls**
+
+A firewall monitors and controls network traffic based on configured security rules.
+
+It acts as a security barrier between networks or between devices and networks.
+
+Example:
+
+An organization wants to allow employees to access websites but prevent unauthorized external connections to internal servers.
+
+A firewall enforces rules to control this traffic.
+
+### **Types of firewalls**
+
+**Packet-filtering firewall**
+
+Examines packet information such as:
+
+- Source IP address.
+- Destination IP address.
+- Protocol.
+- Source port.
+- Destination port.
+
+Example rule:
+
+```
+Allow:
+Source: Any
+Destination: Web server
+Protocol: TCP
+Port: 443
+```
+
+This allows matching HTTPS traffic.
+
+**Stateful firewall**
+
+Tracks the state of network connections.
+
+It understands whether a packet belongs to an established connection or is attempting to create a new one.
+
+Example:
+
+1. Your computer initiates an HTTPS connection.
+2. The firewall records the connection state.
+3. It recognizes the returning traffic as part of that connection.
+4. It permits the matching response traffic.
+
+This is more context-aware than basic stateless packet filtering.
+
+**Next-Generation Firewall (NGFW)**
+
+An NGFW combines traditional firewall capabilities with advanced security features such as:
+
+- Application awareness.
+- Intrusion prevention.
+- Deep packet inspection.
+- Threat intelligence integration.
+- User-based access policies.
+
+The exact feature set depends on the product.
+
+### **Stateful vs stateless firewall**
+
+| Stateless firewall                 | Stateful firewall                              |
+| ---------------------------------- | ---------------------------------------------- |
+| Evaluates packets individually     | Tracks connection state                        |
+| Uses packet header information     | Uses header information and connection context |
+| Does not maintain connection state | Maintains connection tables                    |
+| Simpler processing                 | More context-aware filtering                   |
+
+## **Access Control Lists (ACLs)**
+
+An ACL is a set of rules that permits or denies network traffic.
+
+Network devices such as routers and switches use ACLs to control traffic.
+
+Example:
+
+An organization wants to:
+
+- Allow HR computers to access a server.
+- Block guest devices from accessing internal servers.
+- Allow HTTPS traffic.
+
+A simplified ACL might look like:
+
+```
+Permit TCP from HR subnet to server port 443
+Deny IP from Guest subnet to internal subnet
+Permit other approved traffic
+```
+
+ACLs are processed according to the device's rule ordering and matching behavior.
+
+Many ACL implementations use a first-match approach.
+
+If no rule matches, an implicit deny often applies.
+
+### **Standard vs extended ACLs**
+
+| Standard ACL                  | Extended ACL                         |
+| ----------------------------- | ------------------------------------ |
+| Commonly filters by source IP | Filters by source and destination IP |
+| Limited traffic matching      | Can match protocol and ports         |
+| Simpler                       | More flexible                        |
+
+The exact ACL capabilities and syntax depend on the networking platform.
+
+### **Example**
+
+Suppose:
+
+```
+HR network:    192.168.10.0/24
+Guest network: 192.168.30.0/24
+Server:        192.168.20.10
+```
+
+You want to prevent guest devices from reaching the internal server.
+
+An ACL could deny traffic from the guest subnet to the internal server network.
+
+This provides network-level access control.
+
+## **Encryption**
+
+Encryption converts readable information into an unreadable form using cryptographic algorithms and keys.
+
+Example:
+
+Original message:
+
+```
+Account balance: 50000
+```
+
+Encrypted message:
+
+```
+8f2a...encrypted-data...
+```
+
+Only an authorized party with the appropriate key material can recover the original information.
+
+### **Symmetric encryption**
+
+The same secret key encrypts and decrypts data.
+
+**Plaintext**
+
+Hello
+
+**Encryption**
+
+Shared secret key
+
+**Ciphertext**
+
+Encrypted data
+
+The receiver uses the same secret key to decrypt the data.
+
+Common example: AES.
+
+Advantages:
+
+- Fast.
+- Suitable for large amounts of data.
+
+Challenge:
+
+- Both parties need access to the same secret key.
+- The key must be shared securely.
+
+### **Asymmetric encryption**
+
+Asymmetric cryptography uses a public key and a private key.
+
+- Public key: Shared with others.
+- Private key: Kept secret.
+
+In a simplified public-key encryption example:
+
+1. Sender encrypts information using the receiver's public key.
+2. Receiver decrypts it using the corresponding private key.
+
+RSA is a common example.
+
+Asymmetric cryptography is generally more computationally expensive than symmetric encryption.
+
+### **Symmetric vs asymmetric cryptography**
+
+| Symmetric                    | Asymmetric                                      |
+| ---------------------------- | ----------------------------------------------- |
+| One shared secret key        | Public/private key pair                         |
+| Fast                         | Generally slower                                |
+| Suitable for bulk encryption | Useful for authentication and key establishment |
+| Example: AES                 | Example: RSA, elliptic-curve cryptography       |
+
+Important: Modern TLS uses both types of cryptography. It establishes shared secrets using key exchange and then uses symmetric authenticated encryption to protect application traffic.
+
+## **Hashing**
+
+Hashing converts input data into a fixed-length digest.
+
+Example:
+
+```
+Input:
+Hello
+
+SHA-256 digest:
+185f8db32271fe25...
+```
+
+A hash function is designed to be one-way. You should not expect to recover the original input from its digest.
+
+Common hashing algorithms:
+
+- SHA-256.
+- SHA-384.
+- SHA-512.
+
+### **Encryption vs hashing**
+
+| Encryption                          | Hashing                                          |
+| ----------------------------------- | ------------------------------------------------ |
+| Reversible with the appropriate key | Designed to be one-way                           |
+| Protects data confidentiality       | Produces a data fingerprint                      |
+| Used for secure communication       | Used for integrity checks and other applications |
+| Example: AES                        | Example: SHA-256                                 |
+
+Password storage needs a further distinction.
+
+Applications should not store passwords as plain text or use a fast general-purpose hash such as SHA-256 alone.
+
+They should use password-hashing algorithms such as:
+
+- Argon2id.
+- bcrypt.
+- scrypt.
+- PBKDF2.
+
+These algorithms use salts and configurable computational costs to make password guessing more expensive.
+
+## **VPN: Virtual Private Network**
+
+A VPN creates a protected communication tunnel across an untrusted network.
+
+For example, an employee working from home needs access to the company's internal network.
+
+Instead of exposing internal services directly to the internet, the employee connects through a VPN.
+
+Simplified flow:
+
+1. Employee starts the VPN client.
+2. Client authenticates with the VPN gateway.
+3. A secure tunnel is established.
+4. Traffic covered by the VPN configuration travels through the tunnel.
+5. The corporate network receives and processes the traffic.
+
+### **Types of VPNs**
+
+**Remote-access VPN**
+
+Connects an individual user or device to an organization's network.
+
+Example: An employee connecting from home.
+
+**Site-to-site VPN**
+
+Connects two or more networks.
+
+Example: A company's Hyderabad office connects securely to its Bengaluru office.
+
+### **Common VPN protocols**
+
+| Protocol  | Purpose                                          |
+| --------- | ------------------------------------------------ |
+| IPsec     | Secures IP communication                         |
+| OpenVPN   | VPN protocol using TLS-based security            |
+| WireGuard | Modern VPN protocol                              |
+| IKEv2     | Key management protocol commonly used with IPsec |
+
+### **What is tunneling?**
+
+Tunneling means encapsulating one network packet inside another packet so it can travel across an intermediate network.
+
+A VPN commonly uses tunneling along with encryption and authentication.
+
+Remember: Tunneling alone does not guarantee encryption. Security depends on the VPN protocol and its configuration.
+
+## **Intrusion Detection and Prevention Systems**
+
+Two important security technologies are IDS and IPS.
+
+### **IDS: Intrusion Detection System**
+
+An IDS monitors network or system activity to identify suspicious behavior.
+
+When it detects a possible attack, it generates an alert.
+
+Example:
+
+An IDS detects repeated connection attempts to a server from an unusual source.
+
+It alerts the security team.
+
+### **IPS: Intrusion Prevention System**
+
+An IPS detects suspicious activity and takes action to block or prevent it.
+
+Example:
+
+An IPS detects traffic matching a known attack pattern and drops the malicious packets.
+
+**IDS**
+
+Detects and alerts
+
+**IPS**
+
+Detects and blocks
+
+### **IDS vs IPS**
+
+| IDS                                    | IPS                                      |
+| -------------------------------------- | ---------------------------------------- |
+| Detects suspicious activity            | Detects and prevents suspicious activity |
+| Typically monitors traffic passively   | Commonly sits inline with traffic        |
+| Generates alerts                       | Can block or drop traffic                |
+| Does not normally block traffic itself | Actively enforces prevention rules       |
+
+An IPS can block legitimate traffic if its rules are incorrect. Proper tuning is important.
+
+## **Common network attacks**
+
+Let's understand the attacks you should recognize in interviews.
+
+### **DoS and DDoS attacks**
+
+DoS means Denial of Service.
+
+An attacker attempts to make a service unavailable by overwhelming it or exhausting its resources.
+
+DDoS means Distributed Denial of Service.
+
+It uses multiple sources to generate attack traffic.
+
+Example:
+
+A website normally handles 10,000 requests per minute.
+
+A large number of compromised devices generate excessive traffic, overwhelming the website's infrastructure.
+
+Difference:
+
+- DoS: Attack traffic comes from one source or a limited number of sources.
+- DDoS: Attack traffic comes from multiple distributed sources.
+
+Common defenses include traffic filtering, rate limiting, traffic scrubbing, CDN protection and scalable infrastructure.
+
+### **Man-in-the-Middle (MITM) attack**
+
+A MITM attack occurs when an attacker positions themselves between two communicating parties and intercepts or manipulates communication.
+
+Example:
+
+An attacker controls a malicious Wi-Fi access point.
+
+A user connects to it and accesses a website.
+
+If the connection lacks proper security, the attacker might observe or modify traffic.
+
+HTTPS with properly validated TLS certificates helps protect against this type of interception.
+
+### **DNS spoofing**
+
+DNS spoofing involves providing false DNS information to direct a user to an unintended IP address.
+
+Example:
+
+You enter:
+
+```
+bank.example
+```
+
+A malicious DNS response directs you to an attacker-controlled server instead of the legitimate website.
+
+DNSSEC helps authenticate DNS data and protect against certain forms of DNS response manipulation.
+
+HTTPS certificate validation also helps detect a server that cannot prove its identity for the requested domain.
+
+### **IP spoofing**
+
+IP spoofing means falsifying the source IP address in a packet.
+
+Attackers might use it to hide the origin of traffic or support certain network attacks.
+
+Network ingress and egress filtering help reduce spoofed traffic.
+
+### **ARP spoofing**
+
+ARP spoofing involves sending forged ARP messages to associate an attacker's MAC address with another device's IP address.
+
+Example:
+
+A victim believes the gateway's IP address maps to the attacker's MAC address.
+
+Traffic intended for the gateway might then pass through the attacker.
+
+Possible defenses include:
+
+- Dynamic ARP Inspection.
+- DHCP snooping.
+- Static ARP entries in limited cases.
+- Network segmentation.
+
+### **Port scanning**
+
+Port scanning checks which network ports on a host are open, closed or filtered.
+
+Example:
+
+An administrator scans a server to identify exposed services.
+
+Attackers also use scanning to identify potential targets.
+
+Security teams use firewall rules, monitoring and service hardening to reduce unnecessary exposure.
+
+## **Network segmentation**
+
+Network segmentation divides a larger network into smaller, isolated sections.
+
+Example:
+
+An organization separates:
+
+- Employee network.
+- Guest Wi-Fi.
+- Server network.
+- Management network.
+- Finance systems.
+
+Why segment a network?
+
+- Limits unauthorized access.
+- Reduces the spread of attacks.
+- Separates sensitive systems.
+- Makes security policies easier to enforce.
+
+VLANs provide Layer 2 segmentation. Firewalls and Layer 3 ACLs help enforce communication restrictions between segments.
+
+A VLAN alone does not guarantee strong security. Inter-VLAN access policies still matter.
+
+## **Zero Trust Security**
+
+Traditional network security often relied heavily on a trusted internal network boundary.
+
+Zero Trust follows a different principle:
+
+Never automatically trust a user or device simply because it is inside the corporate network.
+
+Every access request should be evaluated using identity, device condition, context and policy.
+
+Core principles:
+
+- Verify explicitly.
+- Apply least-privilege access.
+- Assume a breach is possible.
+- Continuously evaluate access and risk.
+
+Example:
+
+An employee connects to the corporate network using a company laptop.
+
+The system checks:
+
+1. User identity.
+2. Multi-factor authentication.
+3. Device compliance.
+4. Requested application.
+5. Access permissions.
+
+Only then does it grant the permitted access.
+
+Zero Trust is a security architecture and strategy, not a single product.
+
+## **Practical security scenarios**
+
+Let's apply these concepts.
+
+**Scenario: Employees should access the internet, but outsiders should not access internal servers.**
+
+Use:
+
+- Firewall rules.
+- Network ACLs.
+- Private addressing.
+- Network segmentation.
+
+**Scenario: Employees need secure access from home.**
+
+Use:
+
+- Remote-access VPN.
+- Strong authentication.
+- MFA.
+- Least-privilege access.
+
+**Scenario: A company wants to detect suspicious network traffic.**
+
+Use:
+
+- IDS.
+- Network monitoring.
+- Security logs.
+
+**Scenario: A company wants to automatically block malicious traffic.**
+
+Use:
+
+- IPS.
+- Firewall rules.
+- Threat detection and prevention.
+
+**Scenario: Guest Wi-Fi should not access employee systems.**
+
+Use:
+
+- Separate guest VLAN.
+- Firewall rules between VLANs.
+- Restricted access policies.
+
+## **Interview questions with answers**
+
+**What are the three principles of the CIA triad?**
+
+Confidentiality, Integrity and Availability.
+
+**What is a firewall?**
+
+A security system that monitors and controls network traffic using configured rules.
+
+**What is the difference between a stateful and stateless firewall?**
+
+A stateless firewall evaluates packets individually. A stateful firewall tracks connection state and evaluates packets in connection context.
+
+**What is an ACL?**
+
+An Access Control List is a set of rules that permits or denies traffic based on configured conditions.
+
+**What is the difference between encryption and hashing?**
+
+Encryption protects confidentiality and is reversible with the appropriate key. Hashing produces a fixed-length digest and is designed to be one-way.
+
+**What is a VPN?**
+
+A VPN creates a protected communication tunnel across an untrusted network.
+
+**What is the difference between IDS and IPS?**
+
+IDS detects suspicious activity and alerts. IPS detects suspicious activity and can block it.
+
+**What is a DDoS attack?**
+
+An attack that uses multiple distributed sources to overwhelm a target service or network.
+
+**What is a MITM attack?**
+
+An attack in which an attacker intercepts or manipulates communication between two parties.
+
+**What is ARP spoofing?**
+
+An attack involving forged ARP messages to associate an incorrect MAC address with an IP address.
+
+**What is network segmentation?**
+
+Dividing a network into smaller sections to control communication and limit security risks.
+
+**What is Zero Trust?**
+
+A security approach that continuously verifies access requests rather than automatically trusting devices or users based on network location.
+
+## **Quick revision**
+
+| Topic             | Key point                                |
+| ----------------- | ---------------------------------------- |
+| CIA triad         | Confidentiality, Integrity, Availability |
+| Firewall          | Controls network traffic                 |
+| Stateful firewall | Tracks connections                       |
+| ACL               | Permit/deny rules                        |
+| AES               | Symmetric encryption                     |
+| RSA               | Asymmetric cryptography                  |
+| SHA-256           | Hash function                            |
+| VPN               | Protected network tunnel                 |
+| IDS               | Detects and alerts                       |
+| IPS               | Detects and blocks                       |
+| DoS               | Denial of Service                        |
+| DDoS              | Distributed Denial of Service            |
+| MITM              | Intercepts communication                 |
+| ARP spoofing      | Sends forged ARP information             |
+| Segmentation      | Separates network sections               |
+| Zero Trust        | Verify every access request              |
+
+## **Computer Networks: Network Troubleshooting and Diagnostic Tools**
+
+Network troubleshooting means identifying, analyzing and fixing problems that prevent devices from communicating correctly.
+
+As a frontend developer, you'll encounter network issues such as:
+
+- API requests failing.
+- Websites loading slowly.
+- DNS resolution errors.
+- Connection timeouts.
+- CORS errors.
+- SSL certificate errors.
+- Backend servers becoming unreachable.
+
+You need to understand how to investigate these problems systematically.
+
+## **Start with a troubleshooting approach**
+
+Suppose your employee management application cannot retrieve employee data.
+
+You see this error:
+
+```
+GET https://api.example.com/employees
+
+net::ERR_CONNECTION_TIMED_OUT
+```
+
+Don't immediately assume the backend is broken.
+
+Check the communication path step by step.
+
+## **Network troubleshooting flow**
+
+1. **Check local network connection**
+
+   Is the device connected to Wi-Fi or Ethernet?
+2. **Check IP configuration**
+
+   Does the device have a valid IP address and default gateway?
+3. **Check local connectivity**
+
+   Can the device reach its gateway?
+4. **Check DNS resolution**
+
+   Does the hostname resolve to an IP address?
+5. **Check network path**
+
+   Can the device reach the destination?
+6. **Check the service**
+
+   Is the server listening on the expected port?
+7. **Check application communication**
+
+   Are HTTP status codes, TLS, authentication or CORS causing the problem?
+
+Now let's understand the tools.
+
+## **ipconfig**
+
+`ipconfig` displays the network configuration of your Windows computer.
+
+Open PowerShell or Command Prompt.
+
+Run:
+
+```
+ipconfig
+```
+
+Example output:
+
+```
+Ethernet adapter Ethernet:
+
+IPv4 Address. . . . . . : 192.168.1.10
+Subnet Mask . . . . . . : 255.255.255.0
+Default Gateway . . . . : 192.168.1.1
+```
+
+What do these values mean?
+
+| Field           | Meaning                                  |
+| --------------- | ---------------------------------------- |
+| IPv4 Address    | Your device's IP address                 |
+| Subnet Mask     | Identifies the network and host portions |
+| Default Gateway | Router used to reach other networks      |
+
+### **ipconfig /all**
+
+Run:
+
+```
+ipconfig /all
+```
+
+This displays additional information:
+
+- MAC address.
+- DHCP enabled status.
+- DHCP server.
+- DNS servers.
+- Lease obtained and expiry times.
+- IPv4 and IPv6 configuration.
+
+Example:
+
+```
+Physical Address:  AA-BB-CC-DD-EE-FF
+DHCP Enabled:      Yes
+IPv4 Address:      192.168.1.10
+Default Gateway:   192.168.1.1
+DNS Servers:       8.8.8.8
+```
+
+### **Other useful ipconfig commands**
+
+| Command                | Purpose                             |
+| ---------------------- | ----------------------------------- |
+| `ipconfig /release`    | Releases DHCP IPv4 configuration    |
+| `ipconfig /renew`      | Requests DHCP IPv4 configuration    |
+| `ipconfig /flushdns`   | Clears the local DNS resolver cache |
+| `ipconfig /displaydns` | Displays cached DNS records         |
+
+Example:
+
+Your computer has an incorrect DHCP configuration.
+
+You can try:
+
+```
+ipconfig /release
+ipconfig /renew
+```
+
+Your computer releases its current DHCP IPv4 configuration and requests a new lease.
+
+Note: These commands affect DHCP-configured interfaces. Avoid using `/release` on a connection you need to maintain during remote troubleshooting.
+
+## **ping**
+
+`ping` checks whether a destination responds to ICMP Echo Requests.
+
+Example:
+
+```
+ping google.com
+```
+
+Possible output:
+
+```
+Pinging google.com [142.250.x.x]
+
+Reply from 142.250.x.x:
+bytes=32 time=25ms TTL=117
+```
+
+Let's understand the output.
+
+| Field | Meaning                                  |
+| ----- | ---------------------------------------- |
+| bytes | Data size                                |
+| time  | Round-trip time                          |
+| TTL   | Remaining IPv4 time to live in the reply |
+
+### **What is round-trip time?**
+
+Round-trip time (RTT) measures how long it takes for a request to reach the destination and its response to return.
+
+If ping reports:
+
+```
+time=25ms
+```
+
+The round trip took approximately 25 milliseconds.
+
+Lower RTT generally indicates less network delay, but the acceptable value depends on the connection and application.
+
+### **Ping your default gateway**
+
+Run:
+
+```
+ping 192.168.1.1
+```
+
+Replace the address with your actual default gateway.
+
+If it succeeds, your device receives responses from the gateway.
+
+If it fails, possible causes include:
+
+- Incorrect IP configuration.
+- Wi-Fi or Ethernet connectivity problems.
+- Firewall filtering.
+- Gateway unavailable.
+
+A failed ping does not always prove the destination is unreachable. Some devices block ICMP traffic.
+
+### **Ping an IP address directly**
+
+```
+ping 8.8.8.8
+```
+
+This tests IP connectivity without requiring DNS resolution for the destination hostname.
+
+Compare:
+
+```
+ping google.com
+ping 8.8.8.8
+```
+
+If the IP address responds but the hostname does not resolve, investigate DNS.
+
+### **Important ping options**
+
+```
+ping -t 8.8.8.8
+```
+
+Continuously sends ping requests until stopped with `Ctrl + C`.
+
+```
+ping -n 5 8.8.8.8
+```
+
+Sends five requests.
+
+```
+ping -4 google.com
+```
+
+Uses IPv4.
+
+```
+ping -6 google.com
+```
+
+Uses IPv6.
+
+## **tracert**
+
+`tracert` identifies the intermediate network hops between your computer and a destination.
+
+Run:
+
+```
+tracert google.com
+```
+
+Example:
+
+```
+Tracing route to google.com
+
+1    2 ms    1 ms    2 ms    192.168.1.1
+2   10 ms   12 ms   11 ms    10.20.0.1
+3   18 ms   20 ms   19 ms    203.0.113.1
+4   25 ms   24 ms   26 ms    Destination
+```
+
+Each numbered line represents a hop, typically a router that responds to the probe.
+
+### **How does tracert work?**
+
+It uses packets with progressively increasing TTL values.
+
+First probe:
+
+```
+TTL = 1
+```
+
+The first router decreases TTL to zero and normally returns an ICMP Time Exceeded message.
+
+Second probe:
+
+```
+TTL = 2
+```
+
+The second router responds.
+
+This continues until the destination is reached or the trace stops.
+
+## **Example traceroute**
+
+**Your computer**
+
+Hop 1
+
+**Router 1**
+
+Hop 2
+
+**Router 2**
+
+Hop 3
+
+**Destination server**
+
+### **What does&#x20;**`* * * Request timed out`**&#x20;mean?**
+
+Example:
+
+```
+1    2 ms    2 ms    1 ms    192.168.1.1
+2    *       *       *       Request timed out
+3   20 ms   21 ms   19 ms    203.0.113.1
+```
+
+It means the second hop did not respond to the probes within the timeout.
+
+It does not necessarily mean traffic stopped there.
+
+The router might be filtering or rate-limiting ICMP responses while continuing to forward traffic.
+
+### **tracert vs ping**
+
+| ping                                 | tracert                                    |
+| ------------------------------------ | ------------------------------------------ |
+| Tests reachability using ICMP Echo   | Identifies intermediate hops               |
+| Reports RTT to destination           | Reports responses from individual hops     |
+| Useful for basic connectivity checks | Useful for locating possible path problems |
+
+## **nslookup**
+
+DNS converts domain names into IP addresses.
+
+`nslookup` helps investigate DNS resolution.
+
+Run:
+
+```
+nslookup google.com
+```
+
+Example:
+
+```
+Server:  dns.example.local
+Address: 192.168.1.1
+
+Name:    google.com
+Address: 142.250.x.x
+```
+
+This shows:
+
+- DNS server used.
+- Resolved hostname.
+- Returned IP address.
+
+### **Query a specific DNS server**
+
+```
+nslookup google.com 8.8.8.8
+```
+
+This asks Google's public DNS resolver to resolve the hostname.
+
+### **Query specific record types**
+
+A record:
+
+```
+nslookup -type=A google.com
+```
+
+AAAA record:
+
+```
+nslookup -type=AAAA google.com
+```
+
+MX record:
+
+```
+nslookup -type=MX gmail.com
+```
+
+NS record:
+
+```
+nslookup -type=NS example.com
+```
+
+### **Practical DNS problem**
+
+Suppose:
+
+```
+ping 8.8.8.8
+```
+
+Works.
+
+But:
+
+```
+ping google.com
+```
+
+Reports:
+
+```
+Ping request could not find host google.com.
+```
+
+Likely issue: DNS resolution.
+
+Investigate with:
+
+```
+nslookup google.com
+```
+
+Then check your DNS configuration.
+
+## **arp**
+
+ARP resolves an IPv4 address to a MAC address on the local network.
+
+The `arp` command helps inspect the ARP cache.
+
+Run:
+
+```
+arp -a
+```
+
+Example:
+
+```
+Interface: 192.168.1.10
+
+Internet Address     Physical Address
+192.168.1.1          aa-bb-cc-dd-ee-ff
+192.168.1.20         11-22-33-44-55-66
+```
+
+Meaning:
+
+| IP address   | MAC address       |
+| ------------ | ----------------- |
+| 192.168.1.1  | aa-bb-cc-dd-ee-ff |
+| 192.168.1.20 | 11-22-33-44-55-66 |
+
+Your computer has learned which MAC addresses correspond to those local IPv4 addresses.
+
+### **Other ARP commands**
+
+```
+arp -d *
+```
+
+Attempts to delete dynamic ARP cache entries.
+
+```
+arp -a
+```
+
+Displays the updated cache.
+
+Useful troubleshooting scenario:
+
+Your computer cannot communicate with its local gateway.
+
+Check:
+
+```
+ipconfig
+arp -a
+ping 192.168.1.1
+```
+
+Inspect whether the gateway has a resolved MAC address and whether the gateway responds.
+
+## **netstat**
+
+`netstat` displays network connections, listening ports and network statistics.
+
+Run:
+
+```
+netstat -ano
+```
+
+This is one of the most useful Windows troubleshooting commands.
+
+Example:
+
+```
+Proto   Local Address       Foreign Address       State       PID
+TCP     0.0.0.0:8080        0.0.0.0:0             LISTENING   1234
+TCP     192.168.1.10:52000  93.184.216.34:443     ESTABLISHED 5678
+```
+
+Let's understand the columns.
+
+| Column          | Meaning                          |
+| --------------- | -------------------------------- |
+| Proto           | Protocol                         |
+| Local Address   | Your computer's address and port |
+| Foreign Address | Remote address and port          |
+| State           | TCP connection state             |
+| PID             | Process ID                       |
+
+### **Important TCP states**
+
+| State        | Meaning                                                         |
+| ------------ | --------------------------------------------------------------- |
+| LISTENING    | Waiting for incoming connections                                |
+| ESTABLISHED  | Connection is active                                            |
+| TIME_WAIT    | Waiting before closing connection state completely              |
+| CLOSE_WAIT   | Remote side closed, local application has not completed closing |
+| SYN_SENT     | Connection attempt sent                                         |
+| SYN_RECEIVED | Connection request received                                     |
+
+### **Find which process uses a port**
+
+Suppose your Vite application should run on port 5173, but the port is already in use.
+
+Run:
+
+```
+netstat -ano | findstr :5173
+```
+
+Example:
+
+```
+TCP    0.0.0.0:5173    0.0.0.0:0    LISTENING    1234
+```
+
+The PID is `1234`.
+
+Find the process:
+
+```
+tasklist /FI "PID eq 1234"
+```
+
+This identifies the process using that PID.
+
+### **Other netstat options**
+
+| Command      | Purpose                                              |
+| ------------ | ---------------------------------------------------- |
+| `netstat -a` | Displays listening ports and connections             |
+| `netstat -n` | Displays numeric addresses and ports                 |
+| `netstat -o` | Displays process IDs                                 |
+| `netstat -b` | Displays executable involved, subject to permissions |
+| `netstat -r` | Displays routing table                               |
+
+## **curl**
+
+`curl` is a command-line tool used to communicate with servers using HTTP, HTTPS and other protocols.
+
+It is particularly useful for testing APIs.
+
+Since you work with Vue, this tool is directly relevant.
+
+### **Send a GET request**
+
+```
+curl.exe https://jsonplaceholder.typicode.com/users
+```
+
+This sends a GET request and displays the response.
+
+### **Display only response headers**
+
+```
+curl.exe -I https://example.com
+```
+
+This sends a HEAD request.
+
+### **Send a POST request**
+
+```
+curl.exe -X POST https://jsonplaceholder.typicode.com/posts `
+  -H "Content-Type: application/json" `
+  -d '{"title":"Test","body":"Hello","userId":1}'
+```
+
+This sends JSON data to the API.
+
+### **Display detailed connection information**
+
+```
+curl.exe -v https://example.com
+```
+
+Verbose mode displays information about:
+
+- DNS resolution.
+- Connection establishment.
+- TLS negotiation.
+- Request headers.
+- Response headers.
+
+This helps investigate connection and HTTPS problems.
+
+Note: In Windows PowerShell, `curl` can be an alias for `Invoke-WebRequest`. Using `curl.exe` explicitly runs the actual curl executable.
+
+## **Wireshark**
+
+Wireshark is a network protocol analyzer.
+
+It captures and displays packets travelling through a network interface.
+
+It helps you investigate:
+
+- DNS queries and responses.
+- TCP handshakes.
+- Retransmissions.
+- HTTP communication.
+- TLS handshakes.
+- Packet loss indicators.
+- Protocol behavior.
+
+### **How Wireshark works**
+
+1. Open Wireshark.
+2. Select the network interface.
+3. Start packet capture.
+4. Generate network traffic.
+5. Stop capture.
+6. Apply filters.
+7. Inspect packets.
+
+For example, visit a website while capturing traffic.
+
+You might see:
+
+```
+DNS Query
+DNS Response
+TCP SYN
+TCP SYN-ACK
+TCP ACK
+TLS ClientHello
+TLS ServerHello
+Encrypted Application Data
+```
+
+This gives you a practical view of how network protocols work together.
+
+### **Useful Wireshark display filters**
+
+| Filter                          | Purpose                    |
+| ------------------------------- | -------------------------- |
+| `dns`                           | DNS packets                |
+| `tcp`                           | TCP packets                |
+| `udp`                           | UDP packets                |
+| `http`                          | HTTP packets               |
+| `tls`                           | TLS packets                |
+| `icmp`                          | ICMP packets               |
+| `ip.addr == 192.168.1.10`       | Packets involving an IP    |
+| `tcp.port == 443`               | TCP traffic on port 443    |
+| `tcp.flags.syn == 1`            | TCP packets with SYN set   |
+| `dns.qry.name == "example.com"` | DNS queries for a hostname |
+
+Important: HTTPS application data is encrypted. Wireshark can still show useful connection metadata and parts of the TLS handshake, but it generally cannot display protected application content without appropriate decryption secrets.
+
+Only capture traffic on networks and devices where you have authorization.
+
+## **TCP connection troubleshooting**
+
+Suppose your frontend calls:
+
+```
+https://api.example.com:443
+```
+
+You want to check whether the destination port is reachable.
+
+On Windows, use:
+
+```
+Test-NetConnection api.example.com -Port 443
+```
+
+Example output:
+
+```
+ComputerName     : api.example.com
+RemotePort       : 443
+TcpTestSucceeded : True
+```
+
+If `TcpTestSucceeded` is `True`, the TCP connection to that port succeeded.
+
+It does not prove that the HTTP API works correctly.
+
+The API might still return 401, 403, 404 or 500.
+
+### **Check a local development server**
+
+Suppose Vite runs on port 5173.
+
+```
+Test-NetConnection localhost -Port 5173
+```
+
+If the test succeeds, a TCP connection to that local port was established.
+
+If it fails, check whether the development server is running and listening on that port.
+
+## **Frontend developer troubleshooting scenarios**
+
+These scenarios connect networking concepts to actual application work.
+
+### **Scenario: API request returns 404**
+
+Browser console:
+
+```
+GET /api/employees 404 Not Found
+```
+
+Possible causes:
+
+- Incorrect API endpoint.
+- Incorrect route configuration.
+- Resource does not exist.
+- Reverse proxy routes to the wrong backend.
+
+Check the request URL and response in Chrome DevTools Network tab.
+
+### **Scenario: API request returns 401**
+
+```
+401 Unauthorized
+```
+
+Possible causes:
+
+- Missing authentication token.
+- Expired token.
+- Invalid token.
+- Incorrect authorization header.
+
+Inspect request headers and authentication flow.
+
+### **Scenario: API request returns 500**
+
+```
+500 Internal Server Error
+```
+
+The server encountered an unexpected condition.
+
+Check server logs and backend processing.
+
+A frontend developer should report the failing endpoint, request details and response information to the backend team.
+
+### **Scenario: Website hostname does not resolve**
+
+Error:
+
+```
+DNS_PROBE_FINISHED_NXDOMAIN
+```
+
+Possible cause: DNS could not resolve the hostname.
+
+Investigate:
+
+```
+nslookup example.com
+ipconfig /displaydns
+```
+
+### **Scenario: Website is slow**
+
+Possible causes:
+
+- High DNS lookup time.
+- High network latency.
+- Packet loss.
+- Slow server response.
+- Large response payload.
+- Inefficient frontend resources.
+
+Use:
+
+- Chrome DevTools Network tab.
+- `ping`.
+- `tracert`.
+- `curl.exe -v`.
+- Wireshark, when needed.
+
+### **Scenario: Port 5173 is already in use**
+
+Run:
+
+```
+netstat -ano | findstr :5173
+```
+
+Identify the PID and process.
+
+Then stop the correct process if it is safe to do so.
+
+## **Complete troubleshooting example**
+
+Suppose your computer cannot open `https://example.com`.
+
+Follow this sequence.
+
+| Step | Command                                    | What it checks                    |
+| ---- | ------------------------------------------ | --------------------------------- |
+| 1    | `ipconfig /all`                            | IP, gateway and DNS configuration |
+| 2    | `ping 192.168.1.1`                         | Gateway response                  |
+| 3    | `ping 8.8.8.8`                             | External IP connectivity          |
+| 4    | `nslookup example.com`                     | DNS resolution                    |
+| 5    | `tracert example.com`                      | Network path                      |
+| 6    | `Test-NetConnection example.com -Port 443` | TCP connectivity to HTTPS port    |
+| 7    | `curl.exe -v https://example.com`          | HTTP and TLS communication        |
+
+This sequence helps narrow down the problem.
+
+It does not guarantee that every failure is located at the exact step where a test fails. Firewalls, ICMP filtering, routing policies and proxy configurations can affect the results.
+
+## **Interview questions with answers**
+
+**What is the purpose of ping?**
+
+It tests IP connectivity using ICMP Echo Request and Echo Reply messages.
+
+**What is RTT?**
+
+Round-trip time is the time taken for a packet to reach a destination and for its response to return.
+
+**What is tracert?**
+
+A Windows command that identifies intermediate network hops using probes with progressively increasing TTL values.
+
+**What is nslookup?**
+
+A command-line utility used to query DNS records and investigate hostname resolution.
+
+**What is the difference between ipconfig and ipconfig /all?**
+
+`ipconfig` displays basic IP configuration. `/all` displays detailed configuration, including MAC address, DHCP and DNS information.
+
+**What does arp -a display?**
+
+It displays the local ARP cache, which maps IPv4 addresses to MAC addresses.
+
+**What does netstat -ano display?**
+
+It displays network connections, listening ports, numeric addresses and associated process IDs.
+
+**What does LISTENING mean?**
+
+A local TCP endpoint is waiting for incoming connection requests.
+
+**What is Wireshark?**
+
+A network protocol analyzer used to capture and inspect network packets.
+
+**How do you check whether port 443 is reachable on Windows?**
+
+```
+Test-NetConnection example.com -Port 443
+```
+
+**What is the difference between ping and Test-NetConnection?**
+
+Ping checks ICMP reachability. `Test-NetConnection -Port` checks TCP connectivity to a specified port.
+
+**How do you find which process is using port 5173?**
+
+```
+netstat -ano | findstr :5173
+```
+
+Then use:
+
+```
+tasklist /FI "PID eq <PID>"
+```
+
+Replace `<PID>` with the process ID returned by netstat.
+
+## **Quick revision**
+
+| Tool               | Main purpose                    |
+| ------------------ | ------------------------------- |
+| ipconfig           | IP configuration                |
+| ping               | ICMP connectivity               |
+| tracert            | Network path                    |
+| nslookup           | DNS resolution                  |
+| arp                | IP-to-MAC cache                 |
+| netstat            | Connections and listening ports |
+| curl               | HTTP/API testing                |
+| Wireshark          | Packet analysis                 |
+| Test-NetConnection | TCP port connectivity           |
+| route print        | Routing table                   |
+
+## **Computer Networks: Wireless Networking and Enterprise Wi-Fi**
+
+Wireless networking allows devices to communicate over radio waves instead of physical network cables.
+
+Examples include:
+
+- Connecting your laptop to office Wi-Fi.
+- Using a smartphone on a wireless network.
+- Connecting wireless printers.
+- Connecting enterprise access points to a corporate network.
+
+Wi-Fi is based on the IEEE 802.11 family of standards.
+
+Let's understand how it works.
+
+## **Wireless network architecture**
+
+A typical wireless network contains:
+
+- Wireless clients: laptops, phones, tablets and other devices.
+- Wireless access points (APs): provide wireless connectivity.
+- Switches: connect access points to the wired network.
+- Routers: connect different IP networks.
+- Wireless LAN controllers (WLCs): centrally manage multiple access points in some enterprise designs.
+
+### **What is a wireless access point?**
+
+An access point provides wireless connectivity to client devices.
+
+It connects wireless clients to a wired network.
+
+Example:
+
+Your laptop connects to an office access point using Wi-Fi.
+
+The access point forwards traffic through its wired Ethernet connection to the network switch.
+
+The switch forwards the traffic toward the router or other network devices.
+
+A wireless access point is not necessarily a router.
+
+A standalone AP typically bridges wireless clients into a wired LAN. A wireless router combines multiple functions, commonly an access point, router, Ethernet switch and firewall.
+
+### **Access point vs router**
+
+| Access Point                               | Router                                       |
+| ------------------------------------------ | -------------------------------------------- |
+| Provides wireless network access           | Connects different IP networks               |
+| Bridges wireless clients to a network      | Forwards packets using IP addresses          |
+| Commonly operates at Layer 2 when bridging | Operates at Layer 3                          |
+| Does not necessarily provide DHCP or NAT   | Often provides DHCP and NAT in home networks |
+
+## **SSID and BSSID**
+
+These are two important wireless networking terms.
+
+### **SSID: Service Set Identifier**
+
+SSID is the name of a Wi-Fi network.
+
+Example:
+
+```
+Office-WiFi
+Guest-WiFi
+Home-WiFi
+```
+
+When you open the Wi-Fi list on your phone, you see SSIDs.
+
+An SSID helps users identify the wireless network they want to join.
+
+### **BSSID: Basic Service Set Identifier**
+
+BSSID identifies a particular Basic Service Set, commonly using the MAC address of the access point's wireless interface.
+
+Example:
+
+An office has three access points broadcasting the same SSID:
+
+```
+SSID: Office-WiFi
+
+AP 1 BSSID: AA:AA:AA:AA:AA:01
+AP 2 BSSID: AA:AA:AA:AA:AA:02
+AP 3 BSSID: AA:AA:AA:AA:AA:03
+```
+
+All three access points provide access to the same named wireless network, but each has its own BSSID.
+
+### **SSID vs BSSID**
+
+| SSID                               | BSSID                                             |
+| ---------------------------------- | ------------------------------------------------- |
+| Wi-Fi network name                 | Identifies a particular wireless BSS              |
+| Can be shared across access points | Typically identifies an individual AP radio's BSS |
+| Example: Office-WiFi               | Example: AA:AA:AA:AA:AA:01                        |
+
+## **Wi-Fi frequency bands**
+
+Wi-Fi commonly operates in three frequency bands:
+
+- 2.4 GHz
+- 5 GHz
+- 6 GHz
+
+Each band has different characteristics.
+
+**2.4 GHz**
+
+Longer range, more interference
+
+**5 GHz**
+
+Higher speeds, shorter range
+
+**6 GHz**
+
+More spectrum, newer devices
+
+### **2.4 GHz**
+
+Characteristics:
+
+- Longer range than 5 GHz and 6 GHz under comparable conditions.
+- Better ability to pass through some obstacles.
+- More susceptible to interference.
+- Fewer non-overlapping 20 MHz channels in common regulatory configurations.
+
+Common sources of interference include Bluetooth devices, microwave ovens and neighboring Wi-Fi networks.
+
+### **5 GHz**
+
+Characteristics:
+
+- Generally supports higher data rates than 2.4 GHz.
+- Offers more channel capacity.
+- Usually has shorter range than 2.4 GHz.
+- Has less congestion in many environments.
+
+Some 5 GHz channels are DFS channels.
+
+DFS stands for Dynamic Frequency Selection.
+
+Access points using DFS channels must detect certain radar signals and follow regulatory rules. They might need to change channels when radar is detected.
+
+### **6 GHz**
+
+The 6 GHz band is used by Wi-Fi 6E and Wi-Fi 7 devices.
+
+Characteristics:
+
+- Provides additional spectrum.
+- Offers more wide-channel options.
+- Often has less congestion.
+- Requires compatible access points and client devices.
+- Has shorter propagation range than lower frequencies under comparable conditions.
+
+Availability and permitted channel usage depend on country regulations.
+
+### **Frequency band comparison**
+
+| Feature              | 2.4 GHz          | 5 GHz            | 6 GHz                 |
+| -------------------- | ---------------- | ---------------- | --------------------- |
+| Range                | Generally longer | Medium           | Generally shorter     |
+| Interference         | Often higher     | Often lower      | Often lower           |
+| Capacity             | Lower            | Higher           | Higher                |
+| Obstacle penetration | Generally better | Lower            | Lower                 |
+| Compatible devices   | Widely supported | Widely supported | Requires 6E/7 support |
+
+Important: Actual Wi-Fi speed and range depend on channel width, interference, signal strength, access point design, client capabilities and regulatory limits.
+
+## **Wi-Fi standards**
+
+The IEEE 802.11 family defines wireless LAN standards.
+
+You will encounter these names in enterprise networking products.
+
+| IEEE standard | Wi-Fi name         | Frequency bands                        |
+| ------------- | ------------------ | -------------------------------------- |
+| 802.11b       | Wi-Fi 1, legacy    | 2.4 GHz                                |
+| 802.11a       | Legacy             | 5 GHz                                  |
+| 802.11g       | Legacy             | 2.4 GHz                                |
+| 802.11n       | Wi-Fi 4            | 2.4 and 5 GHz                          |
+| 802.11ac      | Wi-Fi 5            | 5 GHz                                  |
+| 802.11ax      | Wi-Fi 6 / Wi-Fi 6E | 2.4, 5 and 6 GHz, depending on product |
+| 802.11be      | Wi-Fi 7            | 2.4, 5 and 6 GHz, depending on product |
+
+### **Wi-Fi 4**
+
+Introduced major improvements such as:
+
+- MIMO.
+- Channel bonding.
+- Higher data rates.
+
+MIMO stands for Multiple Input Multiple Output.
+
+It uses multiple transmit and receive antennas to improve wireless performance.
+
+### **Wi-Fi 5**
+
+Introduced improvements such as:
+
+- Wider channels.
+- Higher data rates.
+- Downlink MU-MIMO.
+
+MU-MIMO stands for Multi-User Multiple Input Multiple Output.
+
+It allows an access point to communicate with multiple clients using multiple spatial streams.
+
+### **Wi-Fi 6**
+
+Introduced improvements such as:
+
+- OFDMA.
+- Improved multi-user communication.
+- Better performance in dense environments.
+- Target Wake Time.
+
+OFDMA stands for Orthogonal Frequency Division Multiple Access.
+
+It divides a channel into smaller resource units so an access point can serve multiple clients more efficiently.
+
+Target Wake Time helps compatible devices schedule when they wake up to communicate, reducing unnecessary radio activity.
+
+### **Wi-Fi 6E**
+
+Wi-Fi 6E extends Wi-Fi 6 operation into the 6 GHz band.
+
+It is not a completely new IEEE generation. It extends Wi-Fi 6 capabilities into additional spectrum.
+
+### **Wi-Fi 7**
+
+Wi-Fi 7 introduces features such as:
+
+- Multi-Link Operation (MLO).
+- Wider channel support, including up to 320 MHz in supported 6 GHz deployments.
+- 4096-QAM.
+- Improved multi-user performance.
+
+MLO allows compatible devices to use multiple links across supported bands.
+
+## **Wi-Fi channels**
+
+A channel is a portion of radio-frequency spectrum used for wireless communication.
+
+Think of channels as separate communication lanes.
+
+Multiple access points using the same or overlapping channels in the same area can interfere with each other.
+
+
+### **2.4 GHz channels**
+
+In many regions, channels 1, 6 and 11 are used as a common non-overlapping 20 MHz channel plan.
+
+For example:
+
+| Channel | Center frequency |
+| ------- | ---------------- |
+| 1       | 2412 MHz         |
+| 6       | 2437 MHz         |
+| 11      | 2462 MHz         |
+
+Regulatory rules differ by country. Some regions permit additional channels.
+
+### **Channel width**
+
+Channel width determines how much spectrum a Wi-Fi transmission occupies.
+
+Common widths include:
+
+- 20 MHz
+- 40 MHz
+- 80 MHz
+- 160 MHz
+- 320 MHz, supported by Wi-Fi 7 in suitable 6 GHz deployments.
+
+Wider channels offer higher peak data rates but consume more spectrum.
+
+In a crowded environment, a narrower channel often provides more reliable performance.
+
+### **Same-channel interference vs adjacent-channel interference**
+
+Same-channel interference occurs when multiple devices or access points use the same channel and compete for airtime.
+
+Adjacent-channel interference occurs when overlapping channels interfere with each other.
+
+Good wireless planning aims to reduce interference through suitable channel selection, channel width and access point placement.
+
+## **Wireless security: WEP, WPA, WPA2 and WPA3**
+
+Wireless security protects Wi-Fi communication from unauthorized access and interception.
+
+These are the main security generations you should recognize.
+
+| Standard | Security                                      | Status                      |
+| -------- | --------------------------------------------- | --------------------------- |
+| WEP      | Weak encryption                               | Obsolete and insecure       |
+| WPA      | Transitional security                         | Deprecated                  |
+| WPA2     | AES-based security commonly using CCMP        | Widely deployed             |
+| WPA3     | Stronger modern authentication and protection | Recommended where supported |
+
+### **WEP**
+
+WEP stands for Wired Equivalent Privacy.
+
+It was an early Wi-Fi security mechanism.
+
+It has serious cryptographic weaknesses and is considered insecure.
+
+It should not be used.
+
+### **WPA**
+
+WPA was introduced as an improvement over WEP.
+
+It commonly used TKIP.
+
+TKIP is now obsolete and should not be selected for modern networks.
+
+### **WPA2**
+
+WPA2 commonly uses AES with CCMP for data protection.
+
+It supports two common authentication modes:
+
+- WPA2-Personal.
+- WPA2-Enterprise.
+
+WPA2-Personal typically uses a shared Wi-Fi password.
+
+WPA2-Enterprise uses an authentication infrastructure, commonly based on 802.1X and an authentication server.
+
+### **WPA3**
+
+WPA3 improves Wi-Fi security.
+
+Important features include:
+
+- SAE authentication for WPA3-Personal.
+- Stronger protection against offline password guessing.
+- Protected Management Frames requirements in WPA3 modes.
+- Enterprise security options, including a 192-bit security mode.
+
+SAE stands for Simultaneous Authentication of Equals.
+
+It replaces the traditional WPA2-Personal pre-shared-key authentication handshake with a password-authenticated key exchange.
+
+### **WPA2-Personal vs WPA2-Enterprise**
+
+| WPA2-Personal                             | WPA2-Enterprise                                |
+| ----------------------------------------- | ---------------------------------------------- |
+| Uses a shared Wi-Fi password              | Uses individual user/device authentication     |
+| Suitable for homes and small networks     | Suitable for organizations                     |
+| No separate RADIUS server required        | Commonly uses RADIUS                           |
+| Everyone shares the same network password | Access credentials can be managed individually |
+
+## **802.1X authentication and RADIUS**
+
+Enterprise Wi-Fi often uses 802.1X authentication.
+
+It provides port-based network access control.
+
+Example:
+
+An employee connects a laptop to corporate Wi-Fi.
+
+The network requires the employee to authenticate before granting access.
+
+Three important components are involved.
+
+1. Supplicant: The client device requesting access.
+2. Authenticator: The access point or switch controlling access.
+3. Authentication server: Commonly a RADIUS server that verifies credentials.
+
+**Supplicant**
+
+Employee laptop
+
+**Authenticator**
+
+Access point
+
+Authentication request
+
+**RADIUS server**
+
+Verifies credentials
+
+### **How authentication works**
+
+1. The laptop requests access to the wireless network.
+2. The access point controls network access.
+3. The client and authentication server exchange authentication information through the access point.
+4. The RADIUS server validates the credentials.
+5. The server sends an accept or reject decision.
+6. If accepted, the network grants the permitted access.
+
+EAP stands for Extensible Authentication Protocol.
+
+It supports different authentication methods.
+
+Examples include:
+
+- EAP-TLS.
+- PEAP.
+- EAP-TTLS.
+
+EAP-TLS uses certificates for mutual authentication and is widely used in enterprise environments.
+
+### **What is RADIUS?**
+
+RADIUS stands for Remote Authentication Dial-In User Service.
+
+It is a centralized authentication, authorization and accounting protocol.
+
+It helps organizations manage network access centrally.
+
+Traditional RADIUS commonly uses UDP ports 1812 for authentication and 1813 for accounting.
+
+## **Wireless controllers**
+
+Managing hundreds of access points individually is difficult.
+
+Enterprise networks often use Wireless LAN Controllers (WLCs).
+
+A WLC centrally manages multiple access points.
+
+Typical responsibilities include:
+
+- Access point configuration.
+- SSID management.
+- Radio frequency management.
+- Channel and transmit power configuration.
+- Security policy management.
+- Client monitoring.
+- Roaming assistance.
+
+### **Autonomous vs controller-based access points**
+
+| Autonomous AP                    | Controller-based AP                      |
+| -------------------------------- | ---------------------------------------- |
+| Configured individually          | Centrally managed                        |
+| Suitable for smaller deployments | Suitable for larger deployments          |
+| Configuration maintained locally | Configuration often pushed by controller |
+| Less centralized management      | Centralized visibility and policy        |
+
+Some modern enterprise deployments use cloud-managed access points instead of a traditional on-premises controller.
+
+### **CAPWAP**
+
+CAPWAP stands for Control And Provisioning of Wireless Access Points.
+
+It is a protocol used for communication between access points and wireless LAN controllers.
+
+It supports centralized control and management of access points.
+
+CAPWAP commonly uses UDP port 5246 for control traffic and UDP port 5247 for data traffic.
+
+Some architectures tunnel client traffic through the controller. Others allow local switching, so the exact traffic path depends on deployment design.
+
+## **Wireless roaming**
+
+Roaming happens when a wireless client moves from one access point to another while remaining connected to the wireless network.
+
+Example:
+
+You walk from one office floor to another while using your laptop.
+
+Initially:
+
+```
+Laptop → Access Point 1
+```
+
+As you move farther away, Access Point 1's signal becomes weaker.
+
+The laptop connects to another suitable access point:
+
+```
+Laptop → Access Point 2
+```
+
+Both access points might broadcast the same SSID.
+
+### **How roaming works**
+
+1. The client monitors available access points.
+2. It detects that another access point offers a more suitable connection.
+3. It selects a candidate access point.
+4. It performs the required authentication and reassociation.
+5. Traffic continues through the new access point.
+
+Important: The client usually makes the roaming decision. Access points and wireless controllers can provide information and assistance.
+
+### **802.11k, 802.11v and 802.11r**
+
+These standards help improve roaming.
+
+| Standard | Purpose                                           |
+| -------- | ------------------------------------------------- |
+| 802.11k  | Helps clients discover nearby access points       |
+| 802.11v  | Provides network-assisted roaming recommendations |
+| 802.11r  | Enables faster transition between access points   |
+
+**802.11k**
+
+Provides neighbor reports that help a client identify nearby access points without scanning every channel.
+
+**802.11v**
+
+Allows the network to suggest a more suitable access point to a client.
+
+The client generally decides whether to follow the recommendation.
+
+**802.11r**
+
+Fast BSS Transition reduces authentication overhead when moving between compatible access points in a network.
+
+This helps applications such as voice and video calls maintain connectivity during movement.
+
+### **What is sticky client behavior?**
+
+A sticky client remains connected to an access point even when another access point offers a stronger signal.
+
+This can cause:
+
+- Slow performance.
+- Poor signal quality.
+- Increased retransmissions.
+- Unstable voice or video calls.
+
+Possible improvements include better AP placement, transmit power planning and roaming assistance.
+
+## **Wireless performance concepts**
+
+Let's understand a few terms used in enterprise Wi-Fi troubleshooting.
+
+### **RSSI**
+
+RSSI stands for Received Signal Strength Indicator.
+
+It represents the received signal strength.
+
+It is commonly displayed in dBm.
+
+Example:
+
+| RSSI    | General interpretation                            |
+| ------- | ------------------------------------------------- |
+| -30 dBm | Very strong                                       |
+| -50 dBm | Strong                                            |
+| -60 dBm | Good                                              |
+| -67 dBm | Often a useful target for voice-oriented coverage |
+| -75 dBm | Weak                                              |
+| -85 dBm | Very weak                                         |
+
+These are approximate guidelines, not universal thresholds. Application requirements and noise levels matter.
+
+Remember:
+
+- -40 dBm is stronger than -70 dBm.
+- Values closer to zero represent stronger received signals.
+
+### **SNR**
+
+SNR stands for Signal-to-Noise Ratio.
+
+It compares the desired signal strength with background noise.
+
+It is measured in decibels (dB).
+
+A higher SNR generally means better signal quality.
+
+Example:
+
+```
+Signal: -50 dBm
+Noise:  -90 dBm
+
+SNR = 40 dB
+```
+
+Calculation:
+
+SNR = -50 - (-90) = 40 dB
+
+A strong signal does not always mean a good connection. High interference or noise can still reduce performance.
+
+### **Channel utilization**
+
+Channel utilization measures how much of the available wireless airtime is occupied.
+
+High channel utilization means the channel is busy.
+
+Possible causes:
+
+- Many connected clients.
+- Neighboring access points.
+- High traffic volume.
+- Interference.
+- Slow clients consuming excessive airtime.
+
+### **MIMO and spatial streams**
+
+MIMO uses multiple antennas to transmit and receive data.
+
+Spatial streams are independent data streams transmitted through a wireless connection.
+
+Example:
+
+An AP supports 4×4 MIMO.
+
+It has four transmit and four receive radio chains for the relevant configuration.
+
+A client might support only 2×2 MIMO.
+
+The actual number of usable streams depends on both devices and the negotiated connection.
+
+More spatial streams can increase data capacity, but they do not automatically guarantee higher speed.
+
+## **Wireless troubleshooting**
+
+Suppose an employee reports:
+
+"My laptop connects to office Wi-Fi, but internet access is slow."
+
+Investigate these areas.
+
+**Signal strength**
+
+Check RSSI.
+
+A weak signal might indicate excessive distance or physical obstacles.
+
+**Signal quality**
+
+Check SNR and interference.
+
+A strong RSSI with poor SNR suggests noise or interference.
+
+**Channel utilization**
+
+Check whether the access point's channel is congested.
+
+**Client capability**
+
+Check whether the laptop supports the access point's Wi-Fi standard and frequency band.
+
+**IP configuration**
+
+Check whether the client received a valid IP address, subnet mask, gateway and DNS server.
+
+**Authentication**
+
+Check whether 802.1X or RADIUS authentication is failing.
+
+**Roaming**
+
+Check whether the client is connected to an unsuitable or distant access point.
+
+### **Useful Windows commands**
+
+```
+netsh wlan show interfaces
+```
+
+Displays wireless interface details, including:
+
+- SSID.
+- BSSID.
+- Signal percentage.
+- Radio type.
+- Channel.
+- Receive and transmit rates.
+
+```
+netsh wlan show networks mode=bssid
+```
+
+Displays nearby wireless networks and their BSSIDs.
+
+```
+netsh wlan show drivers
+```
+
+Displays wireless adapter and driver capabilities, including supported radio types.
+
+```
+netsh wlan show profiles
+```
+
+Displays saved wireless profiles.
+
+```
+netsh wlan show wlanreport
+```
+
+Generates a wireless network diagnostic report.
+
+Windows displays the report location after creating it.
+
+These commands are useful when investigating connectivity, signal strength and roaming problems.
+
+## **Enterprise wireless architecture example**
+
+Consider a company with three floors.
+
+Each floor has several access points.
+
+All access points broadcast:
+
+```
+SSID: Company-WiFi
+```
+
+The company configures:
+
+- WPA2-Enterprise or WPA3-Enterprise.
+- RADIUS authentication.
+- Wireless LAN controller management.
+- Separate employee and guest networks.
+- VLAN assignment.
+- Roaming support.
+- Firewall rules.
+
+A simplified connection flow:
+
+1. Employee opens the laptop.
+2. Laptop detects `Company-WiFi`.
+3. Employee connects.
+4. Access point initiates enterprise authentication.
+5. RADIUS validates the employee.
+6. Network grants the authorized access.
+7. Laptop receives network configuration through DHCP.
+8. Laptop communicates with internal applications and permitted internet services.
+9. As the employee moves, roaming transfers the wireless connection to a suitable AP.
+
+This combines wireless standards, authentication, VLANs, DHCP, switching, routing and network security.
+
+## **Interview questions with answers**
+
+**What is a wireless access point?**
+
+A device that provides Wi-Fi connectivity and bridges wireless clients to a wired network.
+
+**What is an SSID?**
+
+The name of a wireless network, such as `Office-WiFi`.
+
+**What is a BSSID?**
+
+An identifier for a particular wireless Basic Service Set, commonly based on the AP radio's MAC address.
+
+**What is the difference between 2.4 GHz and 5 GHz?**
+
+2.4 GHz generally offers longer range but more interference. 5 GHz generally offers higher capacity and less interference, but shorter range.
+
+**What is Wi-Fi 6?**
+
+Wi-Fi 6 is based on IEEE 802.11ax. It improves wireless efficiency, particularly in environments with many connected devices.
+
+**What is OFDMA?**
+
+A wireless technology that divides a channel into smaller resource units, allowing an access point to serve multiple clients more efficiently.
+
+**What is a Wi-Fi channel?**
+
+A portion of radio spectrum used for wireless communication.
+
+**Why are channels 1, 6 and 11 commonly used in 2.4 GHz networks?**
+
+They are a common combination of non-overlapping 20 MHz channels in regions where all three are permitted.
+
+**What is WPA2-Enterprise?**
+
+A Wi-Fi security mode that uses individual authentication, commonly through 802.1X and a RADIUS server.
+
+**What is RADIUS?**
+
+A centralized protocol for authentication, authorization and accounting. Enterprise Wi-Fi commonly uses it to verify users.
+
+**What are the three components of 802.1X authentication?**
+
+- Supplicant: Client requesting access.
+- Authenticator: Access point or switch controlling access.
+- Authentication server: Commonly a RADIUS server.
+
+**What is a wireless LAN controller?**
+
+A centralized system used to configure and manage multiple wireless access points.
+
+**What is CAPWAP?**
+
+A protocol used for communication and centralized management between access points and wireless LAN controllers.
+
+**What is wireless roaming?**
+
+The process of a wireless client moving from one access point to another while maintaining network connectivity.
+
+**What are 802.11k, 802.11v and 802.11r?**
+
+- 802.11k: Neighbor information.
+- 802.11v: Network-assisted roaming recommendations.
+- 802.11r: Faster transition between access points.
+
+**What is RSSI?**
+
+Received Signal Strength Indicator. It represents the received wireless signal strength.
+
+**What is SNR?**
+
+Signal-to-Noise Ratio. It compares the desired signal strength with background noise.
+
+**What causes poor Wi-Fi performance?**
+
+Weak signals, interference, high channel utilization, congestion, poor roaming, unsuitable channel selection or client limitations.
+
+## **Quick revision**
+
+| Concept      | Remember                                 |
+| ------------ | ---------------------------------------- |
+| Wi-Fi        | IEEE 802.11 family                       |
+| Access point | Connects wireless clients to a network   |
+| SSID         | Wireless network name                    |
+| BSSID        | Identifies a particular wireless BSS     |
+| 2.4 GHz      | Longer range, often more interference    |
+| 5 GHz        | Higher capacity, generally shorter range |
+| 6 GHz        | Additional spectrum for Wi-Fi 6E/7       |
+| Wi-Fi 6      | 802.11ax                                 |
+| Wi-Fi 7      | 802.11be                                 |
+| OFDMA        | Divides channel resources among clients  |
+| WPA2         | Commonly uses AES-CCMP                   |
+| WPA3         | Modern Wi-Fi security                    |
+| 802.1X       | Port-based network access control        |
+| RADIUS       | Centralized authentication               |
+| WLC          | Centralized AP management                |
+| CAPWAP       | AP-controller communication              |
+| RSSI         | Received signal strength                 |
+| SNR          | Signal compared with noise               |
+| 802.11k      | Neighbor reports                         |
+| 802.11v      | Roaming assistance                       |
+| 802.11r      | Fast roaming                             |
+
+## **IPv4 Subnetting and VLSM: Advanced Numerical Practice**
+
+Subnetting divides a large IP network into smaller networks.
+
+VLSM (Variable Length Subnet Masking) allows you to create subnets of different sizes within the same network.
+
+These topics are important for networking interviews and practical network design.
+
+## **Subnetting foundations**
+
+An IPv4 address contains 32 bits.
+
+Example:
+
+```
+192.168.1.70
+```
+
+Binary representation:
+
+```
+11000000.10101000.00000001.01000110
+```
+
+A subnet mask separates the address into:
+
+- Network portion: Identifies the network.
+- Host portion: Identifies a device inside that network.
+
+Example:
+
+```
+IP address:  192.168.1.70
+Subnet mask: 255.255.255.0
+CIDR:        /24
+```
+
+The `/24` means 24 bits belong to the network portion.
+
+The remaining 8 bits belong to the host portion.
+
+### **Important formulas**
+
+Let `h` represent the number of host bits.
+
+Number of total addresses:
+
+2^h
+
+Usable host addresses for conventional IPv4 subnets:
+
+2^h-2
+
+The two reserved addresses are:
+
+- Network address.
+- Broadcast address.
+
+| CIDR | Subnet mask     | Host bits | Usable hosts |
+| ---- | --------------- | --------- | ------------ |
+| /24  | 255.255.255.0   | 8         | 254          |
+| /25  | 255.255.255.128 | 7         | 126          |
+| /26  | 255.255.255.192 | 6         | 62           |
+| /27  | 255.255.255.224 | 5         | 30           |
+| /28  | 255.255.255.240 | 4         | 14           |
+| /29  | 255.255.255.248 | 3         | 6            |
+| /30  | 255.255.255.252 | 2         | 2            |
+
+## **Understand block size**
+
+Block size tells you how many addresses belong to each subnet in the changing octet.
+
+Formula:
+
+Block size = 256-Subnet mask value
+
+Example:
+
+```
+Subnet mask: 255.255.255.192
+CIDR:        /26
+```
+
+The changing octet is the fourth octet.
+
+256-192=64
+
+Therefore, subnet ranges increase by 64.
+
+```
+Subnet 1: 192.168.1.0   - 192.168.1.63
+Subnet 2: 192.168.1.64  - 192.168.1.127
+Subnet 3: 192.168.1.128 - 192.168.1.191
+Subnet 4: 192.168.1.192 - 192.168.1.255
+```
+
+Each subnet contains 64 addresses.
+
+Each has 62 usable host addresses.
+
+## **Solved problem: Find the subnet details**
+
+Question:
+
+Given:
+
+```
+IP address: 192.168.10.75/26
+```
+
+Find:
+
+1. Subnet mask.
+2. Network address.
+3. First usable IP.
+4. Last usable IP.
+5. Broadcast address.
+6. Number of usable hosts.
+
+### **Step 1: Find the subnet mask**
+
+`/26` means 26 network bits.
+
+```
+255.255.255.192
+```
+
+### **Step 2: Calculate block size**
+
+256-192=64
+
+### **Step 3: Identify the subnet range**
+
+The ranges are:
+
+| Subnet | Address range      |
+| ------ | ------------------ |
+| 1      | 192.168.10.0–63    |
+| 2      | 192.168.10.64–127  |
+| 3      | 192.168.10.128–191 |
+| 4      | 192.168.10.192–255 |
+
+The given IP ends in `.75`.
+
+It belongs to the second range, `.64–127`.
+
+### **Step 4: Identify the addresses**
+
+# **192.168.10.64**
+
+Network address
+
+First usable IP
+
+**192.168.10.65**
+
+Given IP
+
+**192.168.10.75**
+
+Last usable IP
+
+**192.168.10.126**
+
+# **192.168.10.127**
+
+Broadcast address
+
+Total addresses
+
+**64**
+
+Usable hosts
+
+**62**
+
+### **Step 5: Verify usable hosts**
+
+There are 6 host bits.
+
+2^6-2=64-2=62 
+
+Answer: 62 usable host addresses.
+
+## **Solved problem: Subnetting a /24 network into eight subnets**
+
+Question:
+
+You have:
+
+```
+Network: 192.168.1.0/24
+```
+
+You need eight equal-sized subnets.
+
+Find the new CIDR and subnet ranges.
+
+### **Step 1: Calculate the required borrowed bits**
+
+We need 8 subnets.
+
+2^n=8 
+
+n=3 
+
+Borrow 3 bits from the host portion.
+
+Original prefix:
+
+```
+/24
+```
+
+New prefix:
+
+24+3=27
+
+New subnet mask:
+
+```
+255.255.255.224
+```
+
+### **Step 2: Calculate block size**
+
+ 256-224=32 
+
+Each subnet contains 32 addresses.
+
+### **Step 3: Calculate the subnet ranges**
+
+| Subnet | Network address | Usable range | Broadcast |
+| ------ | --------------- | ------------ | --------- |
+| 1      | 192.168.1.0     | .1–.30       | .31       |
+| 2      | 192.168.1.32    | .33–.62      | .63       |
+| 3      | 192.168.1.64    | .65–.94      | .95       |
+| 4      | 192.168.1.96    | .97–.126     | .127      |
+| 5      | 192.168.1.128   | .129–.158    | .159      |
+| 6      | 192.168.1.160   | .161–.190    | .191      |
+| 7      | 192.168.1.192   | .193–.222    | .223      |
+| 8      | 192.168.1.224   | .225–.254    | .255      |
+
+Each subnet has:
+
+2^5-2=30
+
+30 usable host addresses.
+
+**Important:** Borrowing more bits creates more subnets but leaves fewer host bits per subnet.
+
+## **Solved problem: Find the subnet from a /20 address**
+
+Question:
+
+```
+IP address: 172.16.35.120/20
+```
+
+Find the network address and usable range.
+
+### **Step 1: Find the subnet mask**
+
+`/20` means:
+
+```
+255.255.240.0
+```
+
+### **Step 2: Find the changing octet**
+
+The third octet is the changing octet.
+
+Its mask value is 240.
+
+256-240=16
+
+Block size = 16.
+
+### **Step 3: Find the range**
+
+The third-octet ranges are:
+
+```
+0–15
+16–31
+32–47
+48–63
+64–79
+...
+```
+
+The given third octet is 35.
+
+It belongs to the range 32–47.
+
+### **Step 4: Find the addresses**
+
+- Network: `172.16.32.0`
+- First usable: `172.16.32.1`
+- Last usable: `172.16.47.254`
+- Broadcast: `172.16.47.255`
+
+Host bits:
+
+32-20=12
+
+Usable hosts:
+
+2^{12}-2=4094
+
+Answer: 4094 usable host addresses.
+
+## **What is VLSM?**
+
+VLSM stands for Variable Length Subnet Masking.
+
+Normal fixed-length subnetting gives every subnet the same size.
+
+VLSM allows each subnet to have a different size based on the number of devices required.
+
+### **Real-world example**
+
+Suppose a company receives this network:
+
+```
+192.168.10.0/24
+```
+
+It has four departments:
+
+| Department  | Required hosts |
+| ----------- | -------------- |
+| Engineering | 100            |
+| HR          | 50             |
+| Finance     | 25             |
+| Management  | 10             |
+
+Giving every department a `/24` network would waste addresses.
+
+Instead, allocate different subnet sizes.
+
+### **Step 1: Sort departments by host requirement**
+
+Always start with the largest department.
+
+```
+Engineering: 100
+HR:           50
+Finance:      25
+Management:   10
+```
+
+### **Step 2: Calculate the required subnet size**
+
+Remember to include the network and broadcast addresses.
+
+| Department  | Required hosts | Total addresses needed | Suitable CIDR |
+| ----------- | -------------- | ---------------------- | ------------- |
+| Engineering | 100            | 102                    | /25           |
+| HR          | 50             | 52                     | /26           |
+| Finance     | 25             | 27                     | /27           |
+| Management  | 10             | 12                     | /28           |
+
+Why these prefixes?
+
+- `/25` provides 126 usable hosts.
+- `/26` provides 62 usable hosts.
+- `/27` provides 30 usable hosts.
+- `/28` provides 14 usable hosts.
+
+### **Step 3: Allocate the subnets**
+
+Start from `192.168.10.0`.
+
+Engineering
+
+**192.168.10.0/25**
+
+Mask: 255.255.255.128
+
+- Network: `192.168.10.0`
+- Usable: `192.168.10.1–126`
+- Broadcast: `192.168.10.127`
+- Capacity: 126 hosts
+
+HR
+
+**192.168.10.128/26**
+
+Mask: 255.255.255.192
+
+- Network: `192.168.10.128`
+- Usable: `192.168.10.129–190`
+- Broadcast: `192.168.10.191`
+- Capacity: 62 hosts
+
+Finance
+
+**192.168.10.192/27**
+
+Mask: 255.255.255.224
+
+- Network: `192.168.10.192`
+- Usable: `192.168.10.193–222`
+- Broadcast: `192.168.10.223`
+- Capacity: 30 hosts
+
+Management
+
+**192.168.10.224/28**
+
+Mask: 255.255.255.240
+
+- Network: `192.168.10.224`
+- Usable: `192.168.10.225–238`
+- Broadcast: `192.168.10.239`
+- Capacity: 14 hosts
+
+Remaining addresses:
+
+```
+192.168.10.240–192.168.10.255
+```
+
+These can be reserved for future requirements, subject to further subnet planning.
+
+### **Why is VLSM useful?**
+
+- Reduces address wastage.
+- Supports departments with different sizes.
+- Makes network allocation more flexible.
+- Helps organizations manage IP address space efficiently.
+
+## **More solved interview problems**
+
+### **Problem: How many subnets and hosts?**
+
+Given:
+
+```
+172.16.0.0/16
+```
+
+The network is divided into `/20` subnets.
+
+How many subnets are created, and how many usable hosts exist in each?
+
+**Solution**
+
+Borrowed bits:
+
+20-16=4
+
+Number of subnets:
+
+2^4=16
+
+Host bits:
+
+32-20=12
+
+Usable hosts per subnet:
+
+2^{12}-2=4094
+
+Answer: 16 subnets, 4094 usable hosts per subnet.
+
+### **Problem: Is an IP inside a subnet?**
+
+Given:
+
+```
+Network: 192.168.5.64/26
+IP:      192.168.5.120
+```
+
+Is the IP inside this subnet?
+
+**Solution**
+
+Block size:
+
+256-192=64
+
+Subnet range:
+
+```
+192.168.5.64–192.168.5.127
+```
+
+Usable range:
+
+```
+192.168.5.65–192.168.5.126
+```
+
+The given IP `.120` falls inside the usable range.
+
+Answer: Yes.
+
+### **Problem: Find the number of host bits**
+
+Given:
+
+```
+10.20.30.40/28
+```
+
+Host bits:
+
+32-28=4
+
+Usable hosts:
+
+2^4-2=14
+
+Answer: 14 usable hosts.
+
+## **Special cases: /31 and /32**
+
+The normal usable-host formula has exceptions.
+
+`/31` is commonly used for point-to-point links between two routers. Under RFC 3021, both addresses are usable as endpoint addresses.
+
+`/32` identifies a single IPv4 address. It is commonly used for host routes and loopback addresses.
+
+| CIDR | Total addresses | Typical use         |
+| ---- | --------------- | ------------------- |
+| /31  | 2               | Point-to-point link |
+| /32  | 1               | Single-host route   |
+
+## **Interview questions with answers**
+
+**What is subnetting?**
+
+Dividing a larger IP network into smaller logical networks.
+
+**What is VLSM?**
+
+Using different subnet masks within the same larger network to allocate different subnet sizes.
+
+**What is CIDR?**
+
+Classless Inter-Domain Routing. It represents an IP network using prefix notation such as `/24`.
+
+**What happens when you increase the prefix length?**
+
+The network portion becomes larger, more subnets are possible, and fewer host addresses remain per subnet.
+
+**What happens when you decrease the prefix length?**
+
+The network portion becomes smaller, and the subnet contains more host addresses.
+
+**Why do we subtract two from the total IPv4 addresses?**
+
+In conventional subnets, one address identifies the network and another is the directed broadcast address.
+
+**What is the difference between FLSM and VLSM?**
+
+FLSM uses the same subnet size everywhere. VLSM allows different subnet sizes.
+
+**Which subnet should you allocate first in VLSM?**
+
+The subnet requiring the most host addresses.
+
+**Can two subnets overlap?**
+
+No. Their address ranges must not overlap.
+
+**Why must a subnet network address be aligned to its block size?**
+
+Subnet boundaries follow prefix-based address boundaries. An arbitrary starting address does not necessarily identify a valid network boundary.
+
+## **Computer Networks: Distributed Networking and Cloud Networking**
+
+Modern applications rarely run on a single server.
+
+A company might host its frontend, backend, database and file storage across multiple servers and cloud regions.
+
+These systems need networking components to distribute traffic, reduce latency, handle failures and protect resources.
+
+We'll start with the architecture behind a typical large web application.
+
+## **How a distributed application works**
+
+Suppose you open an online shopping website.
+
+A simplified architecture looks like this:
+
+**Users**
+
+Browser and mobile applications
+
+**DNS and CDN**
+
+Name resolution and nearby content delivery
+
+**Load Balancer**
+
+Distributes incoming requests
+
+**Server 1**
+
+**Server 2**
+
+**Server 3**
+
+**Database and Cache**
+
+Persistent data and frequently accessed data
+
+Each component has a different responsibility.
+
+## **CDN: Content Delivery Network**
+
+A CDN is a geographically distributed network of servers that delivers content closer to users.
+
+Examples include:
+
+- Images.
+- CSS files.
+- JavaScript bundles.
+- Videos.
+- Downloadable files.
+
+Suppose your application is hosted in Mumbai, but a user accesses it from Hyderabad.
+
+Without a CDN, static files might need to travel from the origin server in Mumbai.
+
+With a CDN, cached files might be served from a nearby edge location.
+
+
+### **How a CDN works**
+
+1. A user requests an image.
+2. DNS directs the request to an appropriate CDN endpoint.
+3. The CDN checks whether the requested content exists in its cache.
+4. If cached, the CDN serves the content.
+5. If not cached, the CDN retrieves it from the origin server.
+6. The CDN might store a copy for future requests, according to its caching rules.
+
+### **What is an origin server?**
+
+The origin server is the original source of the content.
+
+Example:
+
+```
+https://example.com/assets/logo.png
+```
+
+If the CDN does not have the image cached, it retrieves the image from the configured origin.
+
+### **What is an edge server?**
+
+An edge server is a CDN server located closer to users.
+
+It handles requests near the user's geographic location.
+
+### **CDN cache concepts**
+
+| Term               | Meaning                               |
+| ------------------ | ------------------------------------- |
+| Cache hit          | Requested content exists in cache     |
+| Cache miss         | Requested content is not in cache     |
+| TTL                | How long cached content remains fresh |
+| Cache invalidation | Removing or updating cached content   |
+| Origin             | Original content source               |
+| Edge location      | Location serving content near users   |
+
+### **Example**
+
+Your Vue application has:
+
+```
+index.html
+assets/app.js
+assets/style.css
+assets/logo.png
+```
+
+The CDN caches JavaScript, CSS and images.
+
+When you release a new application version, you need a cache strategy.
+
+A common approach:
+
+- Use content-hashed filenames for JavaScript and CSS.
+- Give those assets long cache lifetimes.
+- Keep `index.html` on a shorter cache lifetime so users receive updated asset references.
+
+This prevents users from loading an old application bundle after deployment.
+
+### **CDN vs reverse proxy**
+
+A CDN distributes content across edge locations.
+
+A reverse proxy receives requests on behalf of backend servers.
+
+Some CDN products also provide reverse proxy functionality.
+
+They are related, but they are not identical concepts.
+
+## **Load balancers**
+
+A load balancer distributes incoming requests across multiple backend servers.
+
+Why is this needed?
+
+Suppose an application runs on one server.
+
+```
+1000 users → Server 1
+```
+
+If too many users access the application, the server might become overloaded.
+
+Instead, deploy multiple servers:
+
+```
+             Load Balancer
+              /    |    \
+             /     |     \
+        Server 1 Server 2 Server 3
+```
+
+The load balancer distributes traffic across available servers.
+
+### **Load balancing algorithms**
+
+**Round Robin**
+
+Requests are distributed one after another.
+
+```
+Request 1 → Server 1
+Request 2 → Server 2
+Request 3 → Server 3
+Request 4 → Server 1
+```
+
+**Weighted Round Robin**
+
+Servers receive traffic based on assigned weights.
+
+Example:
+
+| Server   | Weight |
+| -------- | ------ |
+| Server 1 | 5      |
+| Server 2 | 3      |
+| Server 3 | 2      |
+
+Server 1 receives a larger share of traffic.
+
+This is useful when servers have different capacities.
+
+**Least Connections**
+
+The load balancer sends a new request to the server with the fewest active connections.
+
+**IP Hash**
+
+The load balancer uses the client's IP address to select a backend server.
+
+This can help keep a client mapped to the same server, but it does not guarantee session persistence in every deployment.
+
+### **Health checks**
+
+A load balancer periodically checks whether backend servers are healthy.
+
+Example:
+
+```
+Server 1: Healthy
+Server 2: Unhealthy
+Server 3: Healthy
+```
+
+The load balancer stops sending new traffic to Server 2 until it passes its health checks again.
+
+### **Layer 4 vs Layer 7 load balancing**
+
+| Layer 4                             | Layer 7                                  |
+| ----------------------------------- | ---------------------------------------- |
+| Transport layer                     | Application layer                        |
+| Uses IP addresses and ports         | Understands HTTP details                 |
+| Does not need to inspect HTTP paths | Can inspect paths, headers and hostnames |
+| Often lower processing overhead     | Supports application-aware routing       |
+
+Example:
+
+A Layer 7 load balancer can route:
+
+```
+/api/products → Product service
+/api/orders   → Order service
+/images       → Image service
+```
+
+A Layer 4 load balancer generally distributes traffic based on transport-level information such as IP addresses and ports.
+
+### **What is session persistence?**
+
+Session persistence, sometimes called sticky sessions, keeps a client associated with the same backend server for a period.
+
+Example:
+
+```
+User A → Server 1
+User A → Server 1
+User A → Server 1
+```
+
+This is useful when application session state is stored locally on a server.
+
+However, distributed applications often store session state in a shared database or cache. This reduces dependence on sticky sessions.
+
+## **Reverse proxy and forward proxy**
+
+A proxy acts as an intermediary between network participants.
+
+But forward and reverse proxies serve different purposes.
+
+### **Forward proxy**
+
+A forward proxy acts on behalf of clients.
+
+Example:
+
+An organization routes employee internet traffic through a corporate proxy.
+
+```
+Employee Laptop
+       |
+       v
+Forward Proxy
+       |
+       v
+Internet Website
+```
+
+The website sees the proxy as the immediate network client.
+
+Common purposes:
+
+- Access control.
+- Content filtering.
+- Monitoring.
+- Privacy and network policy enforcement.
+
+### **Reverse proxy**
+
+A reverse proxy acts on behalf of backend servers.
+
+```
+Internet Client
+       |
+       v
+Reverse Proxy
+       |
+       v
+Backend Servers
+```
+
+Common purposes:
+
+- Request routing.
+- TLS termination.
+- Load balancing.
+- Caching.
+- Hiding internal server details.
+
+### **Forward proxy vs reverse proxy**
+
+| Forward Proxy                     | Reverse Proxy                          |
+| --------------------------------- | -------------------------------------- |
+| Represents clients                | Represents servers                     |
+| Sits between clients and websites | Sits between users and backend servers |
+| Controls outbound client requests | Controls inbound application requests  |
+| Common in corporate networks      | Common in web application architecture |
+
+### **What is TLS termination?**
+
+Suppose a user accesses:
+
+```
+https://example.com
+```
+
+The reverse proxy receives the HTTPS connection and decrypts it.
+
+It then forwards the request to the backend server.
+
+The connection between proxy and backend might use HTTP or HTTPS, depending on the security design.
+
+This process is called TLS termination.
+
+## **DNS-based traffic routing and Anycast**
+
+DNS does more than translate domain names into IP addresses.
+
+It also supports traffic distribution.
+
+### **DNS-based load balancing**
+
+A DNS service can return different IP addresses for the same domain.
+
+Example:
+
+```
+example.com
+
+Request 1 → 203.0.113.10
+Request 2 → 203.0.113.20
+Request 3 → 203.0.113.30
+```
+
+Different users might receive different server addresses.
+
+DNS-based routing can use:
+
+- Geographic location.
+- Server health.
+- Latency estimates.
+- Weighted distribution.
+
+Important limitation: DNS responses are cached. A change in DNS records does not immediately redirect every client.
+
+### **What is Anycast?**
+
+Anycast allows multiple servers in different locations to advertise the same IP address.
+
+The network routing system directs traffic to an appropriate route, often the nearest location according to routing policy.
+
+Example:
+
+```
+                Same IP address
+                  203.0.113.50
+                    /     \
+                   /       \
+             Server A     Server B
+             Hyderabad    Singapore
+```
+
+A user in India might reach one location, while a user in Singapore reaches another.
+
+The routing system selects a path based on routing information, not necessarily physical distance.
+
+### **DNS routing vs Anycast**
+
+| DNS-based routing                       | Anycast                                   |
+| --------------------------------------- | ----------------------------------------- |
+| DNS returns an IP address               | Multiple locations advertise the same IP  |
+| Selection happens through DNS responses | Selection happens through network routing |
+| DNS caching affects changes             | Routing convergence affects changes       |
+| Can return different server IPs         | Often uses one shared service IP          |
+
+## **Cloud networking fundamentals**
+
+Cloud platforms provide virtual networking resources.
+
+Examples:
+
+- Amazon Web Services (AWS).
+- Microsoft Azure.
+- Google Cloud.
+
+A cloud network connects virtual machines, databases, application services and external users.
+
+### **What is a VPC?**
+
+VPC stands for Virtual Private Cloud.
+
+It is an isolated virtual network within a cloud environment.
+
+In Google Cloud, the equivalent core service is called a Virtual Private Cloud network.
+
+A VPC provides a logical networking boundary for cloud resources.
+
+Example:
+
+A company creates a VPC:
+
+```
+VPC: Company-Network
+CIDR: 10.0.0.0/16
+```
+
+Inside it, the company creates different subnets.
+
+### **What is a subnet in a VPC?**
+
+A subnet divides a VPC address range into smaller IP networks.
+
+Example:
+
+```
+VPC: 10.0.0.0/16
+
+Public subnet:  10.0.1.0/24
+Private subnet: 10.0.2.0/24
+Database subnet: 10.0.3.0/24
+```
+
+Possible resource placement:
+
+| Subnet   | Resources                     |
+| -------- | ----------------------------- |
+| Public   | Internet-facing load balancer |
+| Private  | Application servers           |
+| Database | Database servers              |
+
+A subnet is not automatically public or private because of its name or CIDR. Its routes and network configuration determine its connectivity.
+
+### **Public subnet vs private subnet**
+
+A public subnet typically has a route to an internet gateway.
+
+A private subnet does not have a direct route for general inbound internet access through an internet gateway.
+
+Example:
+
+```
+Internet
+   |
+Internet Gateway
+   |
+Public Subnet
+   |
+Private Application Subnet
+   |
+Private Database Subnet
+```
+
+A private application server might still access the internet through a NAT gateway for outbound connections.
+
+The database subnet generally has no need for direct internet access.
+
+### **What is an Internet Gateway?**
+
+An Internet Gateway connects a cloud VPC to the public internet.
+
+In AWS, an Internet Gateway is attached to a VPC.
+
+A subnet's route table needs an appropriate route through the gateway.
+
+Example:
+
+```
+Destination: 0.0.0.0/0
+Target:      Internet Gateway
+```
+
+This is the IPv4 default route.
+
+An internet gateway alone does not make every resource publicly reachable. Routing, public IP addressing and security rules also matter.
+
+### **What is a NAT Gateway?**
+
+NAT stands for Network Address Translation.
+
+A NAT gateway allows resources in a private subnet to initiate outbound internet connections without exposing those resources as directly reachable from the public internet.
+
+Example:
+
+A private application server needs to download a software update.
+
+```
+Private Server
+      |
+      v
+NAT Gateway
+      |
+      v
+Internet
+```
+
+The NAT gateway translates the private source address for outbound communication.
+
+The server can receive responses for connections it initiated.
+
+A NAT gateway does not normally allow unsolicited inbound internet connections to the private server.
+
+### **Internet Gateway vs NAT Gateway**
+
+| Internet Gateway                                              | NAT Gateway                                             |
+| ------------------------------------------------------------- | ------------------------------------------------------- |
+| Provides VPC internet connectivity                            | Provides outbound internet access for private resources |
+| Used by resources with suitable public routing and addressing | Used by private subnet resources                        |
+| Supports inbound and outbound communication when configured   | Does not allow unsolicited inbound connections          |
+| Associated with a VPC                                         | Commonly placed in a public subnet in AWS               |
+
+## **Cloud route tables**
+
+A route table determines where network traffic should go.
+
+It contains destination networks and their next-hop targets.
+
+Example:
+
+| Destination | Target           |
+| ----------- | ---------------- |
+| 10.0.0.0/16 | Local VPC        |
+| 0.0.0.0/0   | Internet Gateway |
+
+The first route allows communication within the VPC.
+
+The second route sends unmatched IPv4 traffic toward the internet gateway.
+
+### **Longest prefix match**
+
+Routers select the most specific matching route.
+
+Example:
+
+| Destination | Target           |
+| ----------- | ---------------- |
+| 10.0.0.0/16 | Target A         |
+| 10.0.2.0/24 | Target B         |
+| 0.0.0.0/0   | Internet Gateway |
+
+A packet going to `10.0.2.50` matches all three routes.
+
+The `/24` route is the most specific.
+
+Therefore, the packet follows Target B.
+
+This is the same longest-prefix-match principle you learned in routing.
+
+## **Cloud network security**
+
+Cloud platforms provide controls to decide which traffic is allowed or denied.
+
+Two important AWS examples are Security Groups and Network ACLs.
+
+### **Security Groups**
+
+A security group acts as a virtual firewall for supported cloud resources, such as virtual machine network interfaces.
+
+It controls inbound and outbound traffic.
+
+Example:
+
+```
+Application Server Security Group
+
+Inbound:
+TCP 443 from Internet-facing load balancer
+TCP 22  from approved administration network
+
+Outbound:
+TCP 5432 to database security group
+```
+
+Security groups are stateful.
+
+This means if an allowed connection is established, response traffic is automatically permitted, regardless of the reverse direction's separate rule.
+
+### **Network ACLs**
+
+A Network Access Control List (NACL) controls traffic at the subnet boundary in AWS.
+
+It supports inbound and outbound rules.
+
+NACLs are stateless.
+
+This means you must allow both the request and the corresponding response traffic.
+
+NACL rules are evaluated in rule-number order. The first matching rule determines the result.
+
+### **Security Groups vs Network ACLs**
+
+| Security Group                                               | Network ACL                         |
+| ------------------------------------------------------------ | ----------------------------------- |
+| Applied to network interfaces/resources                      | Applied at subnet boundary          |
+| Stateful                                                     | Stateless                           |
+| Allow rules only                                             | Allow and deny rules                |
+| Rules evaluated together as a set                            | Rules evaluated by number           |
+| Return traffic automatically allowed for tracked connections | Return traffic needs matching rules |
+
+### **Example**
+
+A user connects to a web application over HTTPS.
+
+```
+User → Load Balancer → Application Server → Database
+```
+
+A sensible policy might be:
+
+- Load balancer accepts TCP 443 from permitted internet sources.
+- Application server accepts traffic only from the load balancer.
+- Database accepts traffic only from the application server on its database port.
+
+This follows the principle of least privilege.
+
+The application server should not accept unrestricted inbound connections from the internet.
+
+## **VPC Peering**
+
+VPC peering connects two VPC networks so resources can communicate using private IP addresses.
+
+Example:
+
+```
+VPC A: 10.0.0.0/16
+       |
+       | Peering connection
+       |
+VPC B: 10.1.0.0/16
+```
+
+A route must be configured in both directions.
+
+The address ranges must not overlap for standard VPC peering.
+
+Important: VPC peering is generally non-transitive.
+
+If VPC A peers with VPC B, and VPC B peers with VPC C, this does not automatically allow VPC A to communicate with VPC C through VPC B.
+
+## **VPN and dedicated cloud connections**
+
+Companies often connect their office networks to cloud networks.
+
+Two common approaches are VPN and dedicated private connectivity.
+
+### **Site-to-site VPN**
+
+A site-to-site VPN securely connects two networks over an existing IP network, often the public internet.
+
+Example:
+
+```
+Company Office
+      |
+VPN Gateway
+      |
+Encrypted VPN tunnel
+      |
+Cloud VPN Gateway
+      |
+Cloud VPC
+```
+
+IPsec is commonly used to protect site-to-site VPN traffic.
+
+### **Remote-access VPN**
+
+A remote-access VPN connects an individual user's device to an organization's private network.
+
+Example:
+
+An employee working from home connects to the corporate VPN before accessing internal systems.
+
+### **Dedicated private connectivity**
+
+Cloud providers offer dedicated connectivity options.
+
+Examples:
+
+- AWS Direct Connect.
+- Azure ExpressRoute.
+- Google Cloud Interconnect.
+
+These provide private network connectivity between an organization's network and a cloud provider.
+
+They are not automatically encrypted. Organizations often add encryption where required.
+
+### **VPN vs dedicated connectivity**
+
+| VPN                                          | Dedicated connectivity                               |
+| -------------------------------------------- | ---------------------------------------------------- |
+| Uses an existing network, often the internet | Uses a dedicated connectivity service                |
+| Commonly encrypted using IPsec               | Encryption depends on the design                     |
+| Often quicker to establish                   | Requires provider and network setup                  |
+| Performance depends on the underlying path   | Offers more predictable connectivity characteristics |
+
+## **Cloud networking example**
+
+Let's combine the concepts.
+
+A company deploys an online shopping application on AWS.
+
+Its network looks like this:
+
+The company creates:
+
+```
+VPC: 10.0.0.0/16
+
+Public subnet:
+10.0.1.0/24
+
+Private application subnet:
+10.0.2.0/24
+
+Private database subnet:
+10.0.3.0/24
+```
+
+Traffic flow:
+
+1. A customer opens the shopping website.
+2. DNS resolves the domain.
+3. The CDN serves cached static files where available.
+4. Dynamic requests reach the public load balancer.
+5. The load balancer forwards requests to private application servers.
+6. Application servers query the private database.
+7. Private servers use a NAT gateway for required outbound internet connections.
+8. Security groups restrict traffic between the layers.
+
+The database is not directly exposed to the public internet.
+
+This architecture improves security and supports scaling.
+
+## **Network reliability and high availability**
+
+A distributed application should continue operating when individual components fail.
+
+### **Redundancy**
+
+Redundancy means having additional resources available if a component fails.
+
+Example:
+
+Instead of one application server:
+
+```
+Load Balancer
+     |
+  Server 1
+```
+
+Deploy multiple servers:
+
+```
+       Load Balancer
+         /       \
+    Server 1   Server 2
+```
+
+If Server 1 fails, the load balancer sends new requests to Server 2.
+
+### **High availability**
+
+High availability means designing a system to minimize downtime.
+
+Common techniques:
+
+- Multiple application servers.
+- Multiple availability zones.
+- Health checks.
+- Database replication.
+- Redundant network paths.
+- Automatic failover.
+
+### **Availability calculation**
+
+Availability is commonly expressed as a percentage.
+
+Availability = (Uptime/Uptime+Downtime)* 100 
+
+Example:
+
+A service operates for 99 hours and experiences 1 hour of downtime.
+
+Availability= (99/100) * 100=99%
+
+Common availability targets:
+
+| Availability | Approximate downtime per year   |
+| ------------ | ------------------------------- |
+| 99%          | 3 days, 15 hours, 36 minutes    |
+| 99.9%        | 8 hours, 45 minutes, 36 seconds |
+| 99.99%       | 52 minutes, 34 seconds          |
+| 99.999%      | 5 minutes, 15 seconds           |
+
+These are theoretical annual figures using a 365-day year.
+
+### **Availability Zone vs Region**
+
+A cloud region is a geographic area containing cloud infrastructure.
+
+An availability zone is an isolated infrastructure location within a region.
+
+Example:
+
+```
+Region: Asia Pacific (Hyderabad)
+
+    Availability Zone A
+    Availability Zone B
+    Availability Zone C
+```
+
+Deploying an application across multiple availability zones helps protect it from a failure affecting one zone.
+
+A multi-region design offers additional protection against regional failures, but introduces more complexity around data replication, consistency and traffic routing.
+
+### **Active-active vs active-passive**
+
+Active-active:
+
+Multiple instances serve traffic simultaneously.
+
+```
+          Load Balancer
+           /        \
+       Server A   Server B
+        Active     Active
+```
+
+Active-passive:
+
+One instance serves traffic while another waits to take over.
+
+```
+       Primary Server
+          Active
+             |
+       Standby Server
+          Passive
+```
+
+Active-active offers simultaneous capacity. Active-passive offers a standby resource. The best design depends on cost, recovery requirements and application behavior.
+
+## **Latency, packet loss and reliability**
+
+Three networking measurements matter when investigating application performance.
+
+### **Latency**
+
+Latency measures the time taken for data to travel between endpoints.
+
+Example:
+
+A request takes 40 milliseconds to reach a server and its response takes another 40 milliseconds.
+
+The approximate round-trip time is 80 milliseconds.
+
+### **Packet loss**
+
+Packet loss occurs when transmitted packets fail to reach their destination.
+
+Causes include:
+
+- Network congestion.
+- Faulty cables.
+- Wireless interference.
+- Hardware problems.
+- Misconfigured network devices.
+
+TCP can retransmit lost data. UDP applications need their own recovery mechanisms if delivery is required.
+
+### **Jitter**
+
+Jitter measures variation in packet delay.
+
+Example:
+
+```
+Packet 1: 20 ms
+Packet 2: 22 ms
+Packet 3: 65 ms
+Packet 4: 24 ms
+```
+
+The varying delays indicate jitter.
+
+Jitter is especially important for:
+
+- Voice calls.
+- Video conferencing.
+- Live streaming.
+- Real-time gaming.
+
+## **Interview questions with answers**
+
+**What is a CDN?**
+
+A Content Delivery Network uses distributed edge servers to deliver content closer to users, reducing latency and origin-server load.
+
+**What is an origin server?**
+
+The original source of the content delivered through a CDN or proxy.
+
+**What is a cache hit?**
+
+A requested object is found in the cache and served without retrieving it from the origin.
+
+**What is a load balancer?**
+
+A component that distributes incoming traffic across multiple backend servers.
+
+**What happens if a backend server fails?**
+
+A load balancer with suitable health checks stops sending new requests to that unhealthy server.
+
+**What is the difference between Layer 4 and Layer 7 load balancing?**
+
+Layer 4 uses transport-level information such as IP addresses and ports. Layer 7 can route based on application information such as HTTP paths and headers.
+
+**What is a reverse proxy?**
+
+A server that receives requests on behalf of backend servers and forwards them to appropriate destinations.
+
+**What is TLS termination?**
+
+The process of decrypting an incoming TLS connection at an endpoint such as a reverse proxy or load balancer.
+
+**What is Anycast?**
+
+A routing approach where multiple locations advertise the same IP address, allowing network routing to select an appropriate destination.
+
+**What is a VPC?**
+
+A logically isolated virtual network in a cloud environment.
+
+**What makes a cloud subnet public?**
+
+In AWS, a subnet is considered public when its route table has a route to an internet gateway. Resources also need suitable addressing and security configuration for internet communication.
+
+**What is a NAT gateway?**
+
+A service that allows private subnet resources to initiate outbound connections without being directly exposed to unsolicited inbound internet connections.
+
+**What is a route table?**
+
+A collection of destination prefixes and corresponding targets that determines where network traffic is forwarded.
+
+**What is a Security Group?**
+
+An AWS virtual firewall applied to supported network interfaces. It is stateful and contains allow rules.
+
+**What is a Network ACL?**
+
+An AWS subnet-level traffic filter. It is stateless and supports both allow and deny rules.
+
+**What is VPC peering?**
+
+A private network connection between two VPCs. Standard VPC peering does not provide transitive routing.
+
+**What is a site-to-site VPN?**
+
+An encrypted connection between two networks, commonly using IPsec.
+
+**What is high availability?**
+
+Designing systems to minimize downtime through redundancy, health checks and failover.
+
+**What is the difference between an availability zone and a region?**
+
+A region is a geographic cloud location. An availability zone is an isolated infrastructure location within a region.
+
+**What is the difference between active-active and active-passive?**
+
+Active-active systems serve traffic from multiple instances simultaneously. Active-passive systems keep a standby instance ready to take over.
+
+
+Computer Networks: Comprehensive Interview Assessment
+
+Section 1: Network fundamentals
+What is a computer network?
+A computer network is a group of interconnected devices that communicate and exchange data.
+
+Examples:
+- Office LAN.
+- Home Wi-Fi.
+- The internet.
+- A company's cloud network.
+Networks allow devices to share resources, communicate and access services.
+What is the difference between a switch and a router?
+Switch	Router
+Connects devices within a LAN	Connects different IP networks
+Primarily operates at Layer 2	Operates at Layer 3
+Uses MAC addresses for forwarding	Uses IP addresses for routing
+Maintains a MAC address table	Maintains a routing table
+
+A Layer 3 switch can also perform routing.
+What is the difference between bandwidth and throughput?
+Bandwidth is the maximum theoretical data transfer capacity of a connection.
+
+Throughput is the actual amount of data transferred per unit of time.
+
+Example:
+- Bandwidth: 100 Mbps.
+- Actual throughput: 75 Mbps.
+The difference might result from congestion, protocol overhead, interference or other limitations.
+What are latency, jitter and packet loss?
+- Latency: Time taken for data to travel between endpoints.
+- Jitter: Variation in packet delay.
+- Packet loss: Packets that fail to reach their destination.
+These affect video calls, online gaming and other real-time applications.
+What is packet switching?
+Packet switching divides data into packets and sends them through a network.
+
+Packets belonging to the same communication might follow different paths and arrive at different times.
+
+The receiving system reassembles the data when the protocol requires it.
+What is the difference between unicast, broadcast, multicast and anycast?
+Type	Meaning
+Unicast	One sender to one receiver
+Broadcast	One sender to all devices in a broadcast domain
+Multicast	One sender to a subscribed group
+Anycast	One sender to an appropriate member of a group sharing an address
+
+
+Section 2: OSI and TCP/IP models
+Name the seven OSI layers.
+Layer	Name	Main responsibility
+7	Application	Network services for applications
+6	Presentation	Data representation, encryption and compression
+5	Session	Session management
+4	Transport	End-to-end transport, ports and reliability
+3	Network	IP addressing and routing
+2	Data Link	Frames and MAC addressing
+1	Physical	Transmission of bits
+
+Mnemonic:
+
+All People Seem To Need Data Processing.
+Which OSI layer does a router operate at?
+Layer 3, the Network layer.
+
+A router forwards packets using destination IP addresses and routing information.
+Which OSI layer does a traditional Ethernet switch operate at?
+Layer 2, the Data Link layer.
+
+It uses MAC addresses to forward Ethernet frames.
+At which layer does TCP operate?
+Layer 4, the Transport layer.
+
+TCP provides reliable, ordered byte-stream communication.
+What is encapsulation?
+Encapsulation is the process of adding protocol information as data moves down the networking layers.
+
+Example:
+Application data
+       ↓
+TCP segment
+       ↓
+IP packet
+       ↓
+Ethernet frame
+       ↓
+Bits
+
+
+The receiving device performs decapsulation in the reverse direction.
+What is the difference between a packet and a frame?
+A packet is a Layer 3 data unit. A frame is a Layer 2 data unit.
+
+An IP packet is carried inside a Layer 2 frame.
+What is the difference between OSI and TCP/IP?
+OSI is a seven-layer reference model.
+
+The commonly taught TCP/IP model has four layers:
+TCP/IP	Corresponding OSI layers
+Application	7, 6, 5
+Transport	4
+Internet	3
+Network Access	2, 1
+
+
+Section 3: MAC, IP and ARP
+What is a MAC address?
+A MAC address is a link-layer identifier assigned to a network interface.
+
+A typical Ethernet MAC address is 48 bits.
+
+Example:
+00:1A:2B:3C:4D:5E
+
+
+What is an IP address?
+An IP address is a logical network-layer address used to identify an interface within an IP network.
+
+IPv4 uses 32 bits.
+
+IPv6 uses 128 bits.
+What is the difference between a MAC address and an IP address?
+MAC	IP
+Link-layer identifier	Network-layer address
+Used for local-link frame delivery	Used for routing between networks
+Typically 48 bits for Ethernet	32 bits for IPv4, 128 bits for IPv6
+Usually changes at each routed link's frame header	Generally remains the same end-to-end, except for translation or other network functions
+
+What is ARP?
+ARP stands for Address Resolution Protocol.
+
+It resolves an IPv4 address into a MAC address on the local network.
+
+Example:
+
+A computer wants to send data to its default gateway at 192.168.1.1.
+
+It checks its ARP cache.
+
+If no entry exists, it broadcasts an ARP request asking which device owns that IPv4 address.
+
+The gateway replies with its MAC address.
+Does ARP work with IPv6?
+No.
+
+IPv6 uses Neighbor Discovery Protocol (NDP), which operates using ICMPv6.
+What are private IPv4 address ranges?
+Range	CIDR
+10.0.0.0–10.255.255.255	10.0.0.0/8
+172.16.0.0–172.31.255.255	172.16.0.0/12
+192.168.0.0–192.168.255.255	192.168.0.0/16
+
+These addresses are used inside private networks and are not globally routed on the public internet.
+What is a default gateway?
+A default gateway is the router or Layer 3 device a host uses to send traffic to destinations outside its local subnet when no more specific route applies.
+
+Section 4: IPv4 subnetting
+Question: How many usable hosts exist in a /26 subnet?
+Host bits:
+\[
+32-26=6
+\]
+
+Total addresses:
+\[
+2^6=64
+\]
+
+Usable hosts:
+\[
+64-2=\boxed{62}
+\]
+
+Question: Find the network and broadcast addresses.
+Given:
+IP: 192.168.1.100/27
+
+
+Subnet mask:
+255.255.255.224
+
+
+Block size:
+\[
+256-224=32
+\]
+
+Ranges:
+0–31
+32–63
+64–95
+96–127
+128–159
+...
+
+
+The IP .100 belongs to the 96–127 range.
+
+Answer:
+Item	Address
+Network	192.168.1.96
+First usable	192.168.1.97
+Last usable	192.168.1.126
+Broadcast	192.168.1.127
+Usable hosts	30
+
+Question: How many /26 subnets fit inside a /24?
+Borrowed bits:
+\[
+26-24=2
+\]
+
+Number of subnets:
+\[
+2^2=\boxed{4}
+\]
+
+Each subnet has 62 usable host addresses.
+Question: What is VLSM?
+VLSM allows different subnet sizes within one address block.
+
+Example:
+
+A company allocates:
+- Engineering: 100 hosts, /25.
+- HR: 50 hosts, /26.
+- Finance: 25 hosts, /27.
+- Management: 10 hosts, /28.
+This avoids allocating unnecessarily large networks to smaller departments.
+Question: What is the difference between a /31 and a /32?
+- /31: Commonly used for point-to-point IPv4 links, with both addresses usable as endpoints under RFC 3021.
+- /32: Represents one IPv4 address, commonly used for host routes.
+
+Section 5: IPv6
+Why was IPv6 introduced?
+IPv4 provides approximately 4.3 billion unique addresses.
+
+The growth of internet-connected devices created pressure on the available IPv4 address space.
+
+IPv6 provides a 128-bit address space.
+What is the size of an IPv6 address?
+128 bits, represented as eight groups of hexadecimal digits.
+
+Example:
+2001:0db8:0000:0000:0000:ff00:0042:8329
+
+
+Compressed form:
+2001:db8::ff00:42:8329
+
+
+What is SLAAC?
+SLAAC stands for Stateless Address Autoconfiguration.
+
+It allows an IPv6 device to configure its own address using information advertised by a router.
+What is NDP?
+Neighbor Discovery Protocol helps IPv6 devices:
+- Discover neighboring devices.
+- Resolve IPv6 addresses to link-layer addresses.
+- Discover routers.
+- Detect duplicate addresses.
+It uses ICMPv6.
+What is the difference between IPv4 and IPv6?
+IPv4	IPv6
+32-bit address	128-bit address
+Decimal notation	Hexadecimal notation
+Broadcast supported	No broadcast, uses multicast
+ARP	NDP
+NAT commonly used	NAT generally not required for address conservation
+
+
+Section 6: DHCP, DNS, NAT and PAT
+What is DHCP?
+DHCP automatically provides network configuration to devices.
+
+It commonly supplies:
+- IP address.
+- Subnet mask.
+- Default gateway.
+- DNS server.
+- Lease duration.
+Explain the DHCP DORA process.
+D
+
+Discover
+
+Client broadcasts a request for a DHCP server.
+
+
+O
+
+Offer
+
+Server offers an IP configuration.
+
+
+R
+
+Request
+
+Client requests the offered configuration.
+
+
+A
+
+Acknowledgment
+
+Server confirms the lease.
+
+
+
+DHCP commonly uses UDP port 67 on the server and UDP port 68 on the client.
+What is DNS?
+DNS translates domain names into IP addresses.
+
+Example:
+www.example.com
+       ↓
+DNS resolution
+       ↓
+93.184.216.34
+
+
+Explain DNS resolution.
+1. The client checks its local DNS cache.
+2. It asks a recursive DNS resolver.
+3. If needed, the resolver queries a root DNS server.
+4. It queries the appropriate TLD server.
+5. It queries the authoritative DNS server.
+6. The resolver returns the answer to the client.
+The answer is cached according to its TTL.
+What are common DNS records?
+Record	Purpose
+A	Maps a name to an IPv4 address
+AAAA	Maps a name to an IPv6 address
+CNAME	Alias for another domain name
+MX	Mail server information
+NS	Authoritative name server
+TXT	Text information, often used for verification and email security
+PTR	Reverse DNS lookup
+
+What is NAT?
+Network Address Translation changes IP address information in packets.
+
+It commonly allows private IPv4 devices to communicate through a public IP address.
+What is PAT?
+Port Address Translation allows multiple private devices to share one public IPv4 address by using different transport-layer port mappings.
+
+Example:
+Laptop A: 192.168.1.10:5000
+Laptop B: 192.168.1.11:5000
+                 |
+                 v
+             NAT/PAT
+                 |
+                 v
+Public IP: 203.0.113.5
+
+Laptop A → 203.0.113.5:40001
+Laptop B → 203.0.113.5:40002
+
+
+NAT vs firewall
+NAT translates addresses.
+
+A firewall enforces traffic security policies.
+
+They often work together, but they perform different jobs.
+
+Section 7: TCP and UDP
+What is TCP?
+TCP is a connection-oriented transport protocol.
+
+It provides:
+- Reliable delivery.
+- Ordered byte-stream communication.
+- Error detection.
+- Retransmission.
+- Flow control.
+- Congestion control.
+What is UDP?
+UDP is a connectionless transport protocol.
+
+It provides:
+- Datagram-based communication.
+- Low protocol overhead.
+- No built-in delivery guarantee.
+- No built-in ordering guarantee.
+- No built-in retransmission.
+TCP vs UDP
+TCP	UDP
+Connection-oriented	Connectionless
+Reliable delivery	No built-in delivery guarantee
+Ordered byte stream	Independent datagrams
+20-byte minimum header	8-byte header
+Flow and congestion control	No built-in transport-level flow or congestion control
+Common for HTTP/1.1 and HTTP/2	Common for DNS and real-time traffic
+
+Important: HTTP/3 uses QUIC over UDP. QUIC implements reliability, congestion control and encryption above UDP.
+Explain the TCP three-way handshake.
+Client
+Server
+
+SYN
+Requests connection
+
+
+Acknowledges and synchronizes
+SYN-ACK
+
+
+ACK
+Confirms connection
+
+
+Connection established
+
+The handshake synchronizes initial sequence numbers and establishes the connection.
+What is TCP flow control?
+Flow control prevents a sender from overwhelming the receiver.
+
+TCP uses the receiver's advertised window to communicate how much data it is prepared to accept.
+What is TCP congestion control?
+Congestion control prevents a sender from overwhelming the network.
+
+TCP adjusts its congestion window based on network conditions.
+
+The sender's effective transmission window is constrained by both receiver flow control and congestion control.
+What is MSS?
+Maximum Segment Size is the maximum TCP payload size carried in a segment, excluding TCP and IP headers.
+
+For a typical Ethernet MTU of 1500 bytes:
+IPv4 header: 20 bytes
+TCP header:  20 bytes
+MTU:        1500 bytes
+
+MSS = 1500 - 20 - 20
+    = 1460 bytes
+
+
+TCP options, IPv6 and tunnels affect the calculation.
+What is a socket?
+A socket is a communication endpoint.
+
+A TCP connection is commonly identified by a four-tuple:
+- Source IP.
+- Source port.
+- Destination IP.
+- Destination port.
+
+Section 8: HTTP, HTTPS and TLS
+What is HTTP?
+HTTP is an application-layer protocol used for communication between clients and servers.
+
+A request commonly contains:
+GET /products HTTP/1.1
+Host: example.com
+Accept: application/json
+
+
+The server sends a response containing a status code, headers and possibly a response body.
+What is the difference between GET and POST?
+GET retrieves a resource.
+
+POST submits data for processing or resource creation.
+
+GET is defined as a safe method. POST is not generally idempotent.
+What is idempotency?
+An operation is idempotent when repeating it produces the same intended effect as performing it once.
+
+For example, setting a user's email address to a specific value with a PUT request is generally idempotent.
+
+A payment-creation POST request is not automatically idempotent. An application often uses an idempotency key to prevent duplicate payments.
+Explain common HTTP status codes.
+Code	Meaning
+200	OK
+201	Created
+204	No Content
+301	Moved Permanently
+304	Not Modified
+400	Bad Request
+401	Unauthorized, authentication required or failed
+403	Forbidden
+404	Not Found
+409	Conflict
+429	Too Many Requests
+500	Internal Server Error
+502	Bad Gateway
+503	Service Unavailable
+504	Gateway Timeout
+
+What is HTTPS?
+HTTPS is HTTP protected by TLS.
+
+TLS provides:
+- Confidentiality.
+- Integrity.
+- Authentication.
+What is a TLS certificate?
+A digital certificate binds a public key to an identity, such as a domain name.
+
+A browser validates the certificate chain, hostname and validity period before trusting the connection.
+What is the difference between symmetric and asymmetric encryption?
+Symmetric	Asymmetric
+Uses a shared secret key	Uses a public/private key pair
+Efficient for bulk encryption	Commonly used for authentication and key establishment
+Example: AES	Examples: RSA, elliptic-curve cryptography
+
+Modern TLS uses asymmetric cryptography for authentication and key establishment, then symmetric keys for application data encryption.
+What is the difference between HTTP/1.1, HTTP/2 and HTTP/3?
+Version	Main feature
+HTTP/1.1	Persistent TCP connections
+HTTP/2	Binary framing, multiplexing and header compression
+HTTP/3	QUIC over UDP, independent streams and integrated TLS 1.3
+
+
+Section 9: Routing and switching
+How does a switch learn MAC addresses?
+A switch examines the source MAC address of incoming frames.
+
+It records the source MAC address and the port on which the frame arrived.
+
+Example:
+MAC Address          Switch Port
+AA:AA:AA:AA:AA:01    Port 1
+BB:BB:BB:BB:BB:02    Port 2
+CC:CC:CC:CC:CC:03    Port 3
+
+
+It uses this MAC address table to forward future frames.
+What happens when a switch receives an unknown unicast frame?
+It floods the frame out of the other eligible ports in the same VLAN, excluding the incoming port.
+What is a VLAN?
+A VLAN is a logical Layer 2 broadcast domain.
+
+It separates devices into different logical networks, even when they share physical switching infrastructure.
+
+Example:
+VLAN 10: Engineering
+VLAN 20: HR
+VLAN 30: Finance
+
+
+Communication between VLANs requires Layer 3 routing.
+What is the difference between an access port and a trunk port?
+Access port	Trunk port
+Normally carries one data VLAN	Carries multiple VLANs
+Commonly connects end devices	Commonly connects switches and routers
+Frames are normally untagged on the endpoint link	Uses VLAN tagging, commonly IEEE 802.1Q
+
+What is STP?
+Spanning Tree Protocol prevents Layer 2 switching loops.
+
+It selects a root bridge and places redundant paths into non-forwarding states where necessary.
+
+Without loop prevention, Ethernet broadcasts and flooded frames can circulate repeatedly, creating a broadcast storm.
+What is the difference between static and dynamic routing?
+Static routing is manually configured.
+
+Dynamic routing uses routing protocols to exchange network reachability information.
+
+Examples of dynamic routing protocols:
+- OSPF.
+- BGP.
+- RIP.
+What is OSPF?
+OSPF is a link-state interior gateway routing protocol.
+
+It builds a link-state database and calculates shortest paths using the Shortest Path First algorithm.
+What is BGP?
+BGP is a path-vector routing protocol used to exchange routing information between autonomous systems.
+
+It is fundamental to inter-domain internet routing.
+
+BGP uses TCP port 179.
+What is longest prefix match?
+When multiple routing entries match a destination IP, the router chooses the most specific matching prefix.
+
+Example:
+Route	Next hop
+10.0.0.0/8	A
+10.1.0.0/16	B
+10.1.2.0/24	C
+
+For destination 10.1.2.50, the router selects 10.1.2.0/24, next hop C.
+
+Section 10: Network security
+What is the CIA triad?
+Principle	Meaning
+Confidentiality	Prevent unauthorized access to information
+Integrity	Prevent unauthorized modification
+Availability	Keep systems and services accessible
+
+What is the difference between a stateful and stateless firewall?
+A stateful firewall tracks connection state.
+
+A stateless firewall evaluates individual packets against configured rules without maintaining the same connection context.
+What is an IDS?
+An Intrusion Detection System monitors traffic or activity and generates alerts when it detects suspicious behavior.
+What is an IPS?
+An Intrusion Prevention System detects suspicious activity and can actively block it.
+What is a VPN?
+A Virtual Private Network creates a logical private connection over an underlying network.
+
+VPNs commonly use encryption to protect traffic.
+
+Examples include:
+- Remote-access VPN.
+- Site-to-site VPN.
+- IPsec VPN.
+- WireGuard VPN.
+What is a DDoS attack?
+A Distributed Denial of Service attack attempts to make a service unavailable by overwhelming it with traffic or requests from multiple sources.
+
+Defenses include:
+- Rate limiting.
+- Traffic filtering.
+- CDN and DDoS protection services.
+- Capacity scaling.
+- Network-level mitigation.
+What is a Man-in-the-Middle attack?
+An attacker positions themselves between communicating parties and attempts to intercept or manipulate their communication.
+
+TLS certificate validation and secure network configuration help defend against these attacks.
+Why should passwords be hashed instead of encrypted?
+Password hashing is designed to be one-way.
+
+A password should be verified using a suitable password-hashing algorithm such as Argon2id, bcrypt or scrypt, with a unique salt.
+
+Encryption is reversible when the required key is available.
+What is Zero Trust?
+Zero Trust follows the principle of never automatically trusting a user or device based only on network location.
+
+It emphasizes:
+- Explicit authentication.
+- Authorization.
+- Least privilege.
+- Continuous verification.
+- Monitoring.
+
+Section 11: Wireless networking
+What is the difference between SSID and BSSID?
+SSID is the wireless network name.
+
+BSSID identifies a particular wireless Basic Service Set, commonly using the MAC address of an AP radio.
+What is the difference between 2.4 GHz, 5 GHz and 6 GHz?
+- 2.4 GHz generally provides longer range but faces more interference.
+- 5 GHz generally provides higher capacity with shorter range.
+- 6 GHz provides additional spectrum for compatible Wi-Fi 6E and Wi-Fi 7 devices.
+What is OFDMA?
+OFDMA divides a wireless channel into smaller resource units so an access point can communicate with multiple clients more efficiently.
+What is MIMO?
+Multiple Input Multiple Output uses multiple antennas and spatial streams to improve wireless capacity and performance.
+What is WPA3?
+WPA3 is a modern Wi-Fi security standard.
+
+WPA3-Personal uses SAE authentication, improving resistance to offline password guessing compared with WPA2-Personal's traditional PSK approach.
+What is 802.1X?
+802.1X provides port-based network access control.
+
+Enterprise Wi-Fi commonly uses it with EAP and a RADIUS authentication server.
+What is wireless roaming?
+Roaming occurs when a client moves from one access point to another while maintaining connectivity.
+What are 802.11k, 802.11v and 802.11r?
+- 802.11k: Neighbor reports.
+- 802.11v: Network-assisted roaming recommendations.
+- 802.11r: Faster roaming transitions.
+What is RSSI?
+RSSI indicates received wireless signal strength.
+
+A value of -45 dBm represents a stronger signal than -75 dBm.
+What is SNR?
+Signal-to-Noise Ratio compares the desired signal with background noise.
+
+Higher SNR generally indicates better signal quality.
+
+Section 12: Distributed and cloud networking
+What is a CDN?
+A Content Delivery Network uses distributed edge servers to deliver content closer to users.
+What is a load balancer?
+A load balancer distributes incoming requests across multiple backend servers.
+What is the difference between a forward proxy and reverse proxy?
+A forward proxy represents clients.
+
+A reverse proxy represents backend servers.
+What is Anycast?
+Multiple geographically distributed locations advertise the same IP address. Network routing directs traffic to an appropriate location.
+What is a VPC?
+A Virtual Private Cloud is an isolated virtual network in a cloud environment.
+What is the difference between a public and private subnet?
+In AWS, a public subnet has an appropriate route to an internet gateway.
+
+A private subnet lacks a direct route for general internet access through an internet gateway. It might still use a NAT gateway for outbound connections.
+What is the difference between an Internet Gateway and NAT Gateway?
+An Internet Gateway provides VPC internet connectivity.
+
+A NAT Gateway allows private resources to initiate outbound internet connections without exposing them to unsolicited inbound connections.
+What is the difference between Security Groups and Network ACLs?
+Security Groups are stateful resource-level controls.
+
+Network ACLs are stateless subnet-level controls.
+What is VPC peering?
+A private connection between two VPCs. Standard VPC peering is non-transitive.
+What is high availability?
+Designing a service to minimize downtime through redundancy, health checks, replication and failover.
+What is the difference between an availability zone and a region?
+A region is a geographic cloud area.
+
+An availability zone is an isolated infrastructure location within a region.
+
+Section 13: Practical troubleshooting scenarios
+These scenarios are especially important because interviewers often test how you investigate problems rather than how many definitions you remember.
+Scenario: You can access a website using its IP address but not its domain name.
+Likely problem: DNS resolution.
+
+Investigation:
+nslookup example.com
+ipconfig /displaydns
+ipconfig /flushdns
+
+
+Check DNS server configuration and whether the domain resolves correctly.
+Scenario: You can ping your gateway but cannot access the internet.
+Possible causes:
+- Router's WAN connection is down.
+- Incorrect routing.
+- NAT/PAT failure.
+- ISP outage.
+- Firewall restrictions.
+Investigation:
+ipconfig /all
+ping 8.8.8.8
+tracert 8.8.8.8
+
+
+If the gateway responds but external connectivity fails, investigate beyond the local LAN.
+Scenario: Your computer receives an IP address beginning with 169.254.
+Likely problem: The computer did not obtain a usable IPv4 address from DHCP and assigned itself an APIPA address.
+
+Check:
+ipconfig /all
+ipconfig /release
+ipconfig /renew
+
+
+Investigate DHCP server availability, VLAN configuration and network connectivity.
+Scenario: A website loads slowly, but your internet connection seems normal.
+Possible causes:
+- High latency.
+- Packet loss.
+- DNS delays.
+- Server overload.
+- CDN cache misses.
+- Application performance problems.
+Useful commands:
+ping example.com
+tracert example.com
+nslookup example.com
+curl.exe -I https://example.com
+
+
+Use browser developer tools to inspect request timing and response status.
+Scenario: Your laptop connects to Wi-Fi but cannot access internal company applications.
+Possible causes:
+- Wrong VLAN assignment.
+- Failed enterprise authentication.
+- Incorrect IP configuration.
+- Missing routes.
+- Firewall restrictions.
+- VPN or access-policy problems.
+Investigate:
+netsh wlan show interfaces
+ipconfig /all
+route print
+ping <gateway-ip>
+
+
+Then check enterprise authentication logs and access policies.
+Scenario: An application works locally but not from another computer.
+Suppose your Vue application runs at:
+http://localhost:5173
+
+
+Another computer cannot access it.
+
+Possible causes:
+- Development server listens only on loopback.
+- Firewall blocks inbound connections.
+- Computers are on different networks.
+- Incorrect IP address or port.
+For Vite, a development server bound to all interfaces can be started with:
+npm run dev -- --host 0.0.0.0
+
+
+The other computer should access the development machine's LAN IP and port, not its own localhost.
+
+Only do this on a trusted network with appropriate firewall restrictions.
+Scenario: TCP connection succeeds, but the application returns HTTP 500.
+Likely problem: The server-side application encountered an internal error.
+
+A successful TCP connection proves that the connection was established. It does not prove that the application processed the request successfully.
+
+Check backend logs, database connectivity, application exceptions and service dependencies.
+Scenario: A server is healthy, but users still experience failures.
+Possible causes:
+- DNS points to an incorrect endpoint.
+- Load balancer health checks are misconfigured.
+- Security policies block traffic.
+- TLS certificate problems.
+- Backend application dependencies are failing.
+- A routing issue affects only certain clients.
+Investigate the full request path rather than checking only the server.
+
+Section 14: Advanced interview questions
+These questions test whether you understand how networking concepts work together.
+Why does a router decrease TTL?
+TTL prevents packets from circulating indefinitely because of routing loops.
+
+Each router decreases the IPv4 TTL by at least one. If it reaches zero, the router discards the packet and typically sends an ICMP Time Exceeded message.
+
+IPv6 uses Hop Limit for the same purpose.
+Why does a switch flood an unknown unicast frame?
+The switch does not have a destination MAC address entry.
+
+It floods the frame within the relevant VLAN, excluding the incoming port, to locate the destination.
+Can two devices have the same private IP address?
+They should not have duplicate addresses within the same IP network.
+
+Duplicate IP addresses cause address conflicts and communication problems.
+
+The same private address range can exist in separate isolated networks, though overlapping networks complicate interconnection.
+Why does TCP use sequence numbers?
+Sequence numbers identify byte positions in the TCP stream.
+
+They help TCP provide ordered delivery, detect missing data and support retransmission.
+Why does UDP work well for DNS queries?
+Traditional DNS queries are often short and benefit from low transport overhead.
+
+DNS also supports TCP for cases such as larger responses, zone transfers and other requirements.
+
+DNS over HTTPS and DNS over TLS use different transport arrangements.
+Why does HTTP/3 use UDP instead of TCP?
+QUIC runs over UDP and implements reliable streams, congestion control and encryption itself.
+
+Its independent streams reduce transport-level head-of-line blocking between streams compared with HTTP/2 over a single TCP connection.
+What happens when you enter a website URL?
+A simplified sequence:
+1. Browser checks relevant caches.
+2. DNS resolves the hostname.
+3. The device determines whether the destination is local or remote.
+4. It resolves the next-hop MAC address when needed.
+5. It establishes a transport connection, using TCP or QUIC.
+6. TLS establishes a secure connection where HTTPS is used.
+7. The browser sends an HTTP request.
+8. The server processes it.
+9. The browser receives and renders the response.
+What happens if the default gateway is incorrectly configured?
+The device might communicate with devices on its own subnet but fail to reach external networks.
+Why is a database placed in a private subnet?
+To reduce its direct exposure to the public internet.
+
+Access is restricted to authorized application servers and administration paths.
+Why is redundancy important in cloud networking?
+It reduces dependence on a single network component, server or availability zone.
+
+It helps maintain service availability during failures.
